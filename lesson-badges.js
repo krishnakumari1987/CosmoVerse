@@ -1,6 +1,6 @@
 (function () {
     const lessonBadges = [
-        { path: "Home.html", name: "CosmoVerse Pathfinder", icon: "🌌" },
+        { path: "index.html", name: "CosmoVerse Pathfinder", icon: "🌌" },
         { path: "cosmic-basics.html", name: "Scale Seeker", icon: "📏", missionId: "scale-basics" },
         { path: "solar-system-map.html", name: "Orbit Cartographer", icon: "🗺️", missionId: "solar-map" },
         { path: "Solar System.html", name: "Solar Sentinel", icon: "☀️", missionId: "sun-study" },

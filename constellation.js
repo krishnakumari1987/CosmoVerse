@@ -4,7 +4,7 @@ const destinations = [
         title: "CosmoVerse Home",
         type: "Starting point",
         description: "Begin your journey at the heart of the universe.",
-        link: "Home.html",
+        link: "index.html",
         x: 48,
         y: 50,
         color: "#91efca"

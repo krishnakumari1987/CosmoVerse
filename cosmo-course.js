@@ -2,7 +2,7 @@
     "document mode";
 
     const course = [
-        ["Home", "Start here", "Meet CosmoVerse and choose a learning path.", "Home.html"],
+        ["Home", "Start here", "Meet CosmoVerse and choose a learning path.", "index.html"],
         ["Cosmic basics", "Foundations", "Move outward from fundamental scales to the Solar System.", "cosmic-basics.html"],
         ["Solar system map", "Interactive map", "Explore orbital positions and compare worlds.", "solar-system-map.html"],
         ["The Sun", "Star study", "Learn how our star creates and carries energy.", "Solar System.html"],
