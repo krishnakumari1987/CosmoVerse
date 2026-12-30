@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse - Rogue Planet Atlas</title>
+    <script src="mission-tracker.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

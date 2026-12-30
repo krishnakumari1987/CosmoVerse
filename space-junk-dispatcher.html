@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Sort drifting orbital debris into the right recovery route in this CosmoVerse arcade mission.">
+    <title>CosmoVerse | Space Junk Dispatcher</title>
+    <link rel="stylesheet" href="dispatch.css">
+    <script src="dispatch.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <a class="other-game" href="orbit-architect.html">Orbit Architect <span>↗</span></a>
+        </header>
+
+        <section class="layout" aria-label="Space Junk Dispatcher mission">
+            <aside class="mission-panel">
+                <p class="eyebrow">Orbital cleanup · SJD-03</p>
+                <h1>Space Junk<br><em>Dispatcher</em></h1>
+                <p class="intro">Keep the orbital lane safe. Select each piece of debris, then dispatch it to the correct recovery route.</p>
+
+                <div class="readouts" aria-live="polite">
+                    <div><span>Time left</span><strong id="timeReadout">60s</strong></div>
+                    <div><span>Lives</span><strong id="livesReadout">♥ ♥ ♥</strong></div>
+                    <div class="readout-wide"><span>Score</span><strong id="scoreReadout">0</strong></div>
+                    <div class="readout-wide"><span>Best shift</span><strong id="bestReadout">—</strong></div>
+                </div>
+
+                <p class="control-heading">Dispatch guide</p>
+                <div class="guide-row"><span class="object-chip metal">M</span><span><strong>METAL</strong><small>Reclaim station</small></span></div>
+                <div class="guide-row"><span class="object-chip satellite">S</span><span><strong>SATELLITE</strong><small>Controlled reentry</small></span></div>
+                <div class="guide-row"><span class="object-chip fragment">F</span><span><strong>FRAGMENT</strong><small>Tracking array</small></span></div>
+                <p class="physics-note">A simplified arcade model for learning orbital-debris categories. Real debris tracking and removal are much more complex.</p>
+            </aside>
+
+            <div class="game-area">
+                <div class="arena">
+                    <canvas id="gameCanvas" aria-label="Orbital debris sorting field"></canvas>
+                    <div class="arena-hud" aria-hidden="true">
+                        <span><i></i> LOW EARTH ORBIT · CLEANUP SECTOR</span>
+                        <span id="statusReadout">SHIFT READY</span>
+                    </div>
+                    <div class="overlay" id="overlay">
+                        <div class="overlay-card">
+                            <p class="eyebrow" id="overlayKicker">Cleanup shift · Earth orbit</p>
+                            <h2 id="overlayTitle">Clear the lane.</h2>
+                            <p id="overlayCopy">Select a drifting object, then choose its matching route. Missed objects and wrong dispatches cost a life.</p>
+                            <button id="startButton" type="button">Start dispatch <span>→</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dispatch-dock" aria-label="Dispatch routes">
+                    <button class="route-button" type="button" data-route="metal">
+                        <span class="route-icon">M</span><span class="route-text"><strong>Reclaim metal</strong><small>METAL · <kbd>1</kbd></small></span><span class="route-arrow">↗</span>
+                    </button>
+                    <button class="route-button" type="button" data-route="satellite">
+                        <span class="route-icon">S</span><span class="route-text"><strong>Controlled reentry</strong><small>SATELLITE · <kbd>2</kbd></small></span><span class="route-arrow">↓</span>
+                    </button>
+                    <button class="route-button" type="button" data-route="fragment">
+                        <span class="route-icon">F</span><span class="route-text"><strong>Track fragments</strong><small>FRAGMENT · <kbd>3</kbd></small></span><span class="route-arrow">◎</span>
+                    </button>
+                </div>
+                <p class="selection-hint" id="selectionHint" aria-live="polite">Click an object in the orbit field to select it.</p>
+            </div>
+        </section>
+    </main>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

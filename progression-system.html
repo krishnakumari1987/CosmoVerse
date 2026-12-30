@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track CosmoVerse XP, explorer ranks, streaks, and progression rewards.">
+    <title>CosmoVerse | Progression System</title>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="lesson-badges.js" defer></script>
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+    <link rel="stylesheet" href="progression.css">
+    <script src="progression.js" defer></script>
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <nav aria-label="Progression navigation">
+            <a href="Home.html">Home</a>
+            <a href="cosmic-passport.html">Cosmic Passport</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="progression-title">
+            <p class="eyebrow">Mission Control · Explorer progression</p>
+            <h1 id="progression-title">Explorer Progress</h1>
+            <p>Earn XP, build a streak, unlock ranks, and complete your next mission.</p>
+        </section>
+
+        <section class="progress-grid" aria-label="Explorer status">
+            <article class="rank-card">
+                <div class="rank-emblem" id="rank-emblem" aria-hidden="true">🚀</div>
+                <div>
+                    <p>Current rank</p>
+                    <h2 id="rank-name">Rookie Explorer</h2>
+                    <div class="rank-progress-track" role="progressbar" aria-label="Rank progress">
+                        <span id="rank-progress"></span>
+                    </div>
+                    <small id="rank-copy">0 XP to next rank</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon" aria-hidden="true">⚡</span>
+                <p>Total XP</p>
+                <strong id="total-xp">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon" aria-hidden="true">🔥</span>
+                <p>Current streak</p>
+                <strong><span id="streak-days">0</span> days</strong>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon" aria-hidden="true">🪐</span>
+                <p>Missions stamped</p>
+                <strong><span id="mission-count">0</span>/17</strong>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="panel challenge-panel">
+                <p class="eyebrow">Today's challenge</p>
+                <h2 id="challenge-title">Choose a mission</h2>
+                <p id="challenge-description">Complete a lesson quiz and stamp its mission.</p>
+                <a class="action-button" id="challenge-link" href="cosmic-passport.html">Open mission board →</a>
+            </article>
+
+            <article class="panel xp-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">XP breakdown</p>
+                        <h2>How you earned it</h2>
+                    </div>
+                </div>
+                <div class="xp-row">
+                    <span>Mission stamps</span>
+                    <strong id="mission-xp">0 XP</strong>
+                </div>
+                <div class="xp-row">
+                    <span>Lesson badges</span>
+                    <strong id="lesson-xp">0 XP</strong>
+                </div>
+                <div class="xp-row">
+                    <span>Streak bonus</span>
+                    <strong id="streak-xp">0 XP</strong>
+                </div>
+            </article>
+        </section>
+
+        <section class="rank-section" aria-labelledby="ranks-heading">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Explorer ranks</p>
+                    <h2 id="ranks-heading">Rank roadmap</h2>
+                </div>
+            </div>
+            <div class="rank-list" id="rank-list"></div>
+        </section>
+
+        <button class="reset-button" id="reset-progression" type="button">Reset progression system</button>
+    </main>
+</body>
+</html>

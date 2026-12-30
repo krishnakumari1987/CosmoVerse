@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Navigate CosmoVerse through an interactive constellation of cosmic destinations.">
+    <title>CosmoVerse | Constellation Navigation</title>
+    <link rel="stylesheet" href="constellation.css">
+    <script src="constellation.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="Home.html" aria-label="CosmoVerse home">
+            <span class="brand-mark" aria-hidden="true"></span>
+            CosmoVerse
+        </a>
+        <a class="back-link" href="Home.html">Return to home</a>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Choose your route through the unknown</p>
+            <h1 id="page-title">Constellation Navigation</h1>
+            <p>Follow a path between worlds, ideas, and missions. Move your pointer over a star to reveal its destination.</p>
+        </section>
+
+        <section class="constellation-shell" aria-label="Interactive constellation map">
+            <div class="map-status">
+                <span><i class="status-dot" aria-hidden="true"></i> Navigation map online</span>
+                <button id="reset-view" type="button">Reset view</button>
+            </div>
+
+            <div class="constellation-map" id="constellation-map">
+                <canvas id="starfield" aria-hidden="true"></canvas>
+                <svg id="constellation-lines" viewBox="0 0 1000 620" aria-hidden="true"></svg>
+                <div id="constellation-nodes"></div>
+                <div class="route-card" id="route-card" aria-live="polite">
+                    <p id="route-type">Current destination</p>
+                    <h2 id="route-title">CosmoVerse Home</h2>
+                    <p id="route-description">Begin your journey at the heart of the universe.</p>
+                    <a id="route-link" href="Home.html">Enter destination <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+
+            <p class="map-help">
+                <span aria-hidden="true">✦</span>
+                Hover or focus a star to inspect it. Activate it to travel.
+            </p>
+        </section>
+    </main>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

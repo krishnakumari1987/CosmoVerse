@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Drive a Mars rover, collect rock samples, and return safely to the lander in this CosmoVerse game.">
+    <meta name="theme-color" content="#141015">
+    <title>CosmoVerse | Rover Sample Run</title>
+    <link rel="stylesheet" href="rover.css">
+    <script src="rover.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <a class="other-game" href="mars-landing-challenge.html">Mars Landing Challenge <span>↗</span></a>
+        </header>
+        <section class="layout" aria-label="Rover Sample Run game">
+            <aside class="mission-panel">
+                <p class="eyebrow">Surface expedition · RSR-02</p>
+                <h1>Rover<br><em>Sample Run</em></h1>
+                <p class="intro">Explore the red planet, collect all three rock samples, then drive back to the lander before your battery runs out.</p>
+                <div class="readouts" aria-live="polite">
+                    <div><span>Samples</span><strong id="sampleReadout">0 / 3</strong></div>
+                    <div><span>Battery</span><strong id="batteryReadout">100%</strong></div>
+                </div>
+                <div class="battery-track" aria-hidden="true"><span id="batteryBar"></span></div>
+                <div class="sample-list" aria-label="Collected samples">
+                    <span class="sample-chip" data-sample="0">01 · BASALT</span>
+                    <span class="sample-chip" data-sample="1">02 · CLAY</span>
+                    <span class="sample-chip" data-sample="2">03 · ICE</span>
+                </div>
+                <p class="control-heading">Drive controls</p>
+                <div class="control-row"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Drive rover</span></div>
+                <div class="control-row"><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span>Or use arrows</span></div>
+                <p class="mission-status" id="missionStatus" aria-live="polite">Collect the samples and return to the lander.</p>
+                <p class="physics-note">A simplified surface expedition. Samples are fictional gameplay objectives, not real Mars locations.</p>
+            </aside>
+            <div class="arena">
+                <canvas id="roverCanvas" aria-label="Top-down Mars surface map with rover, lander, and rock sample sites"></canvas>
+                <div class="arena-hud" aria-hidden="true"><span><i></i> MARS SURFACE · EXPLORATION GRID</span><span>FIELD TEAM 02</span></div>
+                <div class="map-legend" aria-hidden="true">
+                    <span><i class="legend-lander"></i> Lander</span>
+                    <span><i class="legend-sample"></i> Sample site</span>
+                </div>
+                <div class="overlay" id="overlay">
+                    <div class="overlay-card">
+                        <p class="eyebrow" id="overlayKicker">Rover systems ready</p>
+                        <h2 id="overlayTitle">Bring the rocks home.</h2>
+                        <p id="overlayCopy">Collect basalt, clay, and ice samples. Return to the lander to complete the expedition.</p>
+                        <button id="startButton" type="button">Start expedition <span>→</span></button>
+                    </div>
+                </div>
+                <div class="touch-controls" aria-label="Touch rover controls">
+                    <div class="direction-pad">
+                        <button type="button" data-direction="up" aria-label="Drive up">↑</button>
+                        <button type="button" data-direction="left" aria-label="Drive left">←</button>
+                        <button type="button" data-direction="down" aria-label="Drive down">↓</button>
+                        <button type="button" data-direction="right" aria-label="Drive right">→</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <p class="copyright">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

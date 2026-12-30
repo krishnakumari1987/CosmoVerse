@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>CosmoVerse | Orbital Snake</title>
+    <link rel="stylesheet" href="snake.css">
+    <script src="snake.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <main class="shell">
+        <header>
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <p>Mission 08 · Orbital route</p>
+        </header>
+        <section class="game-layout">
+            <aside>
+                <p class="eyebrow">Vector navigation</p>
+                <h1>Orbital<br><em>Snake</em></h1>
+                <div class="stats">
+                    <div><span>Score</span><strong id="score">000</strong></div>
+                    <div><span>Best</span><strong id="best">000</strong></div>
+                </div>
+                <div class="controls">
+                    <span>Controls</span>
+                    <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+                    <small>or arrow keys</small>
+                </div>
+            </aside>
+            <div class="arena">
+                <canvas id="gameCanvas" aria-label="Orbital Snake game board"></canvas>
+                <div id="overlay" class="overlay">
+                    <p class="eyebrow" id="overlayLabel">Route ready</p>
+                    <h2 id="overlayTitle">Collect the orbs</h2>
+                    <button id="startButton" type="button">Begin flight →</button>
+                </div>
+                <div class="touch-pad">
+                    <button data-dir="up" aria-label="Move up">↑</button>
+                    <button data-dir="left" aria-label="Move left">←</button>
+                    <button data-dir="down" aria-label="Move down">↓</button>
+                    <button data-dir="right" aria-label="Move right">→</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

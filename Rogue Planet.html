@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <script src="mission-tracker.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse - Rogue Planets</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050515;
+    color: #e0e0ff;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 150px, cyan, transparent),
+    radial-gradient(1px 1px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 200px, #ff00ff, transparent);
+
+    background-size: 350px 350px;
+    animation: twinkle 8s linear infinite;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10,10,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,255,255,0.2);
+}
+
+.nav-brand {
+    color: cyan;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #b19cd9;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: cyan;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown summary {
+    color: #b19cd9;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: " ▾";
+    color: cyan;
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown[open] summary {
+    color: cyan;
+}
+
+.nav-links .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 110;
+    display: none;
+    min-width: 150px;
+    padding: 8px;
+    list-style: none;
+    background: rgba(10,10,30,0.96);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+}
+
+.nav-dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.nav-links > li:hover .dropdown-menu,
+.nav-links > li:focus-within .dropdown-menu {
+    display: block;
+}
+
+.nav-links .dropdown-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.nav-links .dropdown-menu li a:hover {
+    background: rgba(0,255,255,0.1);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+.hero h2 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #aaa;
+    letter-spacing: 3px;
+}
+
+/* 3D SUN */
+
+#sun-container {
+    width: 100%;
+    height: 420px;
+    position: relative;
+}
+
+#sun-container canvas {
+    display: block;
+}
+
+/* FACTS SECTION */
+
+.facts-section {
+    max-width: 1000px;
+    margin: 10px auto 100px;
+    padding: 20px;
+}
+
+.facts-title {
+    text-align: center;
+    font-size: 38px;
+    color: #ffb347;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #ff6500 ;
+}
+
+.facts-intro {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.facts-card {
+    background: linear-gradient(180deg, rgba(18, 18, 38, 0.9), rgba(8, 8, 20, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 25px 60px rgba(0,0,0,0.35);
+}
+
+.facts-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.fact-card {
+    background: linear-gradient(180deg, rgba(30, 30, 56, 0.88), rgba(16, 16, 30, 0.9));
+    border: 1px solid rgba(255, 180, 71, 0.2);
+    border-radius: 16px;
+    padding: 20px 18px 18px;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.04), 0 10px 24px rgba(255, 180, 71, 0.12);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(255, 180, 71, 0.16);
+}
+
+.fact-card::before {
+    content: "☀";
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: #ffad33;
+    font-size: 20px;
+}
+
+.fact-card strong {
+    display: block;
+    margin: 0 0 10px 28px;
+    color: #00ffff;
+    font-size: 1.05rem;
+}
+
+.fact-card span {
+    display: block;
+    margin-left: 28px;
+    color: #d5d5ed;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(10,10,30,0.8);
+    color: #777;
+    border-top: 1px solid rgba(0,255,255,0.15);
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    #sun-container {
+        height: 320px;
+    }
+
+    .facts-title {
+        font-size: 29px;
+    }
+}
+.button-wrap {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.space-btn-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.space-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+    color: #050515;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.space-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+}
+
+/* COSMIC TIMELINE */
+
+.hero h1 {
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+}
+
+.hero p {
+    max-width: 760px;
+    line-height: 1.8;
+    letter-spacing: 1.5px;
+}
+
+.timeline-section {
+    width: min(950px, calc(100% - 32px));
+    margin: 0 auto 80px;
+}
+
+.timeline-title,
+.mini-timeline-title {
+    color: #ffb347;
+    text-align: center;
+    font-size: clamp(28px, 4vw, 40px);
+    text-shadow: 0 0 15px rgba(255,101,0,0.65);
+}
+
+.timeline-intro {
+    max-width: 760px;
+    margin: 14px auto 42px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.cosmic-timeline {
+    position: relative;
+    list-style: none;
+    padding: 4px 0 4px 38px;
+}
+
+.cosmic-timeline::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 14px;
+    width: 2px;
+    background: linear-gradient(#fff0b3, #ff8a40, #9b74ff, #00d9ff);
+    box-shadow: 0 0 14px rgba(0,217,255,0.55);
+}
+
+.timeline-event {
+    --event-color: #ffb347;
+    position: relative;
+    margin-bottom: 22px;
+    padding: 24px 26px;
+    background: linear-gradient(135deg, rgba(24,22,47,0.96), rgba(9,9,24,0.94));
+    border: 1px solid rgba(255,180,71,0.22);
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.24);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.timeline-event::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: -30px;
+    width: 14px;
+    height: 14px;
+    border: 3px solid #050515;
+    border-radius: 50%;
+    background: var(--event-color);
+    box-shadow: 0 0 16px var(--event-color);
+}
+
+.timeline-event:hover {
+    transform: translateX(5px);
+    border-color: var(--event-color);
+}
+
+.timeline-date {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--event-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.timeline-event h3 {
+    margin-bottom: 8px;
+    color: #f0edff;
+    font-size: 1.25rem;
+}
+
+.timeline-event p {
+    color: #c4c2d6;
+    line-height: 1.75;
+}
+
+.timeline-note {
+    margin: 24px 0 0;
+    color: #9693ad;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+/* COMPACT 3D TIMELINE */
+
+.mini-timeline {
+    margin: 0 auto 76px;
+    padding: 28px 20px 34px;
+    width: min(1050px, calc(100% - 32px));
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(20,19,43,0.88), rgba(7,7,22,0.92));
+    border: 1px solid rgba(0,217,255,0.2);
+    border-radius: 24px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.32), inset 0 0 28px rgba(91,84,255,0.08);
+}
+
+.mini-timeline-title {
+    color: #8feaff;
+    font-size: clamp(22px, 3vw, 30px);
+    text-shadow: 0 0 15px rgba(0,217,255,0.55);
+}
+
+.mini-timeline-caption {
+    margin: 9px 0 28px;
+    color: #9693ad;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.mini-track-scroll {
+    overflow-x: auto;
+    padding: 12px 4px 20px;
+    scrollbar-color: #56528f #111125;
+}
+
+.mini-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(110px, 1fr));
+    min-width: 620px;
+    list-style: none;
+    perspective: 700px;
+    transform: rotateX(18deg);
+}
+
+.mini-track::before {
+    content: "";
+    position: absolute;
+    top: 23px;
+    left: 10%;
+    right: 10%;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #ffb347, #ff6a62, #a887ff, #54c7ff);
+    box-shadow: 0 0 18px rgba(125,132,255,0.65), 0 8px 12px rgba(0,0,0,0.7);
+    transform: translateZ(-18px);
+}
+
+.mini-track li {
+    --node-color: #ffb347;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+}
+
+.mini-track li:nth-child(2) { --node-color: #ff796c; }
+.mini-track li:nth-child(3) { --node-color: #ad91ff; }
+.mini-track li:nth-child(4) { --node-color: #63c9ff; }
+.mini-track li:nth-child(5) { --node-color: #d7efff; }
+
+.mini-node {
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #fff, var(--node-color) 35%, #15152c 100%);
+    box-shadow: inset -6px -5px 9px rgba(0,0,0,0.65), 0 0 18px var(--node-color);
+    animation: nodePulse 3s ease-in-out infinite alternate;
+}
+
+.mini-track li:nth-child(even) .mini-node {
+    animation-delay: -1.5s;
+}
+
+.mini-stage {
+    color: #e4e1f7;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.mini-date {
+    color: #9c99b7;
+    font-size: 0.76rem;
+}
+
+@keyframes nodePulse {
+    from { transform: translateZ(0) scale(0.94); }
+    to { transform: translateZ(16px) scale(1.08); }
+}
+
+@media (max-width: 650px) {
+    .timeline-section {
+        width: calc(100% - 24px);
+    }
+
+    .timeline-event {
+        padding: 20px 18px;
+    }
+
+    .timeline-event::before {
+        left: -30px;
+    }
+
+    .mini-timeline {
+        width: calc(100% - 24px);
+        padding: 24px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.nav-links a.active {
+    color: cyan;
+}
+
+.hero h1 {
+    color: #8feaff;
+    text-shadow: 0 0 25px rgba(0,217,255,0.65);
+}
+
+.hero p {
+    max-width: 760px;
+    line-height: 1.8;
+    letter-spacing: 1.5px;
+}
+
+.evidence-section,
+.multiverse-section {
+    width: min(1050px, calc(100% - 32px));
+    margin: 0 auto 70px;
+}
+
+.evidence-grid,
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.evidence-card,
+.model-card {
+    padding: 22px;
+    background: linear-gradient(160deg, rgba(22,22,47,0.96), rgba(8,8,24,0.96));
+    border: 1px solid rgba(0,217,255,0.18);
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.25);
+}
+
+.evidence-card h3,
+.model-card h3 {
+    margin-bottom: 10px;
+    color: #8feaff;
+    font-size: 1.2rem;
+}
+
+.evidence-card p,
+.model-card p {
+    color: #c4c2d6;
+    line-height: 1.75;
+}
+
+.status-banner {
+    margin: 0 auto 38px;
+    padding: 23px 26px;
+    max-width: 900px;
+    color: #f0edff;
+    background: linear-gradient(135deg, rgba(36,31,66,0.96), rgba(9,9,24,0.96));
+    border: 1px solid rgba(255,179,71,0.42);
+    border-left: 4px solid #ffb347;
+    border-radius: 14px;
+    line-height: 1.8;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.24);
+}
+
+.status-banner strong {
+    color: #ffd18a;
+}
+
+.evidence-section .timeline-intro,
+.multiverse-section .timeline-intro {
+    margin-bottom: 30px;
+}
+
+.multiverse-section .timeline-title {
+    color: #c5a7ff;
+    text-shadow: 0 0 15px rgba(165,125,255,0.55);
+}
+
+.model-card {
+    border-color: rgba(165,125,255,0.22);
+}
+
+.model-card h3 {
+    color: #c5a7ff;
+}
+
+.science-note {
+    margin-top: 24px;
+    padding: 18px 20px;
+    color: #bdb9d2;
+    background: rgba(165,125,255,0.07);
+    border: 1px solid rgba(165,125,255,0.2);
+    border-radius: 14px;
+    line-height: 1.75;
+}
+
+.sources {
+    width: min(1050px, calc(100% - 32px));
+    margin: 0 auto 70px;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.sources h2 {
+    margin-bottom: 12px;
+    color: #8feaff;
+}
+
+.sources ul {
+    padding-left: 22px;
+}
+
+.sources a {
+    color: #8feaff;
+}
+
+.relativity-hero {
+    padding: 74px 20px 30px;
+    text-align: center;
+}
+
+.relativity-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8feaff;
+    text-shadow: 0 0 25px rgba(0,217,255,0.75);
+    margin-bottom: 18px;
+}
+
+.relativity-hero p {
+    max-width: 800px;
+    margin: 0 auto;
+    color: #d6d1f0;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    font-size: 1.04rem;
+}
+
+.section-shell {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto 72px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    color: #ffbf69;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-shadow: 0 0 18px rgba(255,191,105,0.5);
+}
+
+.section-heading p {
+    max-width: 760px;
+    margin: 14px auto 0;
+    color: #b7b6d1;
+    line-height: 1.8;
+}
+
+.flowchart-panel {
+    position: relative;
+    min-height: 480px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, rgba(18, 18, 37, 0.98), rgba(10, 10, 25, 0.96));
+    border: 1px solid rgba(143, 234, 255, 0.22);
+    box-shadow: 0 35px 80px rgba(0, 0, 0, 0.38), inset 0 0 30px rgba(143, 234, 255, 0.05);
+    overflow: hidden;
+    perspective: 1600px;
+}
+
+.flowchart-3d {
+    position: relative;
+    width: min(900px, 88%);
+    height: 380px;
+    margin: 34px auto 0;
+    transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(-18deg);
+}
+
+.flow-node {
+    position: absolute;
+    width: 170px;
+    padding: 18px 16px;
+    border-radius: 18px;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 18px 30px rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.14);
+    transform-style: preserve-3d;
+}
+
+.flow-node::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.node-1 { top: 70px; left: 18px; background: linear-gradient(135deg, rgba(255, 179, 71, 0.95), rgba(255, 103, 58, 0.82)); color: #120d08; }
+.node-2 { top: 30px; left: 236px; background: linear-gradient(135deg, rgba(89, 208, 255, 0.9), rgba(84, 115, 255, 0.82)); color: #06131a; }
+.node-3 { top: 190px; left: 236px; background: linear-gradient(135deg, rgba(155, 116, 255, 0.95), rgba(111, 90, 255, 0.8)); color: #f5f3ff; }
+.node-4 { top: 120px; left: 446px; background: linear-gradient(135deg, rgba(80, 255, 180, 0.9), rgba(0, 208, 170, 0.8)); color: #021c17; }
+.node-5 { top: 250px; left: 452px; background: linear-gradient(135deg, rgba(255, 123, 180, 0.92), rgba(255, 87, 150, 0.8)); color: #240912; }
+.node-6 { top: 160px; left: 676px; background: linear-gradient(135deg, rgba(255, 245, 170, 0.92), rgba(255, 180, 71, 0.8)); color: #201703; }
+
+.flow-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.flow-svg path {
+    fill: none;
+    stroke: rgba(143, 234, 255, 0.8);
+    stroke-width: 3;
+    stroke-dasharray: 10 12;
+    filter: drop-shadow(0 0 10px rgba(143,234,255,0.8));
+}
+
+.relativity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 34px;
+}
+
+.rel-grid-card {
+    background: linear-gradient(180deg, rgba(28,28,52,0.95), rgba(12,12,24,0.96));
+    border: 1px solid rgba(255,191,105,0.18);
+    border-radius: 20px;
+    padding: 20px 18px 18px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 18px 34px rgba(0,0,0,0.22);
+}
+
+.rel-grid-card h3 {
+    margin-bottom: 10px;
+    color: #8feaff;
+    font-size: 1.2rem;
+}
+
+.rel-grid-card p,
+.rel-grid-card li {
+    color: #d8d4ee;
+    line-height: 1.8;
+}
+
+.equation-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin-top: 26px;
+}
+
+.equation {
+    background: linear-gradient(135deg, rgba(16,18,40,0.98), rgba(8,8,22,0.96));
+    border: 1px solid rgba(136, 200, 255, 0.2);
+    border-radius: 18px;
+    padding: 22px 18px;
+    box-shadow: 0 18px 35px rgba(0,0,0,0.2);
+}
+
+.equation .symbol {
+    display: block;
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    color: #ffd18a;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.equation p {
+    color: #d8d4ee;
+    line-height: 1.72;
+}
+
+.footer-note {
+    margin-top: 26px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: rgba(143, 234, 255, 0.06);
+    border: 1px solid rgba(143, 234, 255, 0.2);
+    color: #d4d0ed;
+    line-height: 1.8;
+}
+
+.quote-panel {
+    margin-top: 34px;
+    padding: 28px 32px;
+    border-left: 4px solid #ffb347;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(39,31,68,0.98), rgba(9,10,24,0.96));
+    color: #f5f2ff;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+.quote-panel strong {
+    color: #ffd18a;
+}
+
+@media (max-width: 650px) {
+    .status-banner {
+        padding: 19px;
+    }
+
+    .evidence-section,
+    .multiverse-section,
+    .sources,
+    .section-shell {
+        width: calc(100% - 24px);
+    }
+
+    .flowchart-panel {
+        min-height: 410px;
+    }
+
+    .flowchart-3d {
+        width: 96%;
+        height: 320px;
+        transform: rotateX(52deg) rotateZ(-14deg) scale(0.82);
+    }
+}
+.space-btn {
+            background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+            color: #050515;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .space-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+        }
+
+        .rogue-hero {
+            min-height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 64px 20px 34px;
+            text-align: center;
+        }
+
+        .rogue-hero h1 {
+            color: #8feaff;
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            letter-spacing: 0.13em;
+            text-shadow: 0 0 25px rgba(0,217,255,0.75);
+        }
+
+        .rogue-hero p {
+            max-width: 820px;
+            margin: 18px auto 0;
+            color: #d6d1f0;
+            line-height: 1.9;
+            font-size: 1.04rem;
+        }
+
+        .rogue-atlas-layout {
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 12px;
+            max-width: 1560px;
+            margin: 0 auto;
+        }
+
+        .rogue-page-content {
+            min-width: 0;
+        }
+
+        .rogue-atlas-status {
+            margin: 0 20px 20px;
+            padding: 18px 20px;
+            color: #d6d1f0;
+            background: linear-gradient(155deg, rgba(17, 22, 43, 0.96), rgba(8, 8, 25, 0.96));
+            border: 1px solid rgba(143, 234, 255, 0.2);
+            border-radius: 16px;
+            line-height: 1.75;
+        }
+
+        .rogue-atlas-status strong {
+            color: #9bd5ff;
+        }
+
+        .rogue-atlas-status a {
+            color: #8feaff;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        .rogue-atlas-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 24px;
+            padding: 11px 18px;
+            color: #061521;
+            background: linear-gradient(135deg, #8feaff, #70bfff);
+            border: 1px solid rgba(143, 234, 255, 0.55);
+            border-radius: 999px;
+            box-shadow: 0 0 22px rgba(0, 217, 255, 0.24);
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .rogue-atlas-link:hover,
+        .rogue-atlas-link:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.42);
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        .rogue-page-content [id] {
+            scroll-margin-top: 112px;
+        }
+
+        .rogue-quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .rogue-quick-links a {
+            padding: 9px 13px;
+            color: #b7dce8;
+            text-decoration: none;
+            background: rgba(15,27,48,0.82);
+            border: 1px solid rgba(143,234,255,0.24);
+            border-radius: 999px;
+        }
+
+        .rogue-quick-links a:hover,
+        .rogue-quick-links a:focus-visible {
+            color: #fff;
+            border-color: #8feaff;
+            outline: none;
+        }
+
+        .rogue-section {
+            scroll-margin-top: 105px;
+        }
+
+        .planet-showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 44px 20px 8px;
+            text-align: center;
+        }
+
+        .planet-showcase h2 {
+            margin-bottom: 10px;
+            color: var(--planet-color);
+            font-size: clamp(25px, 4vw, 40px);
+            letter-spacing: 5px;
+            text-shadow: 0 0 18px var(--planet-color);
+        }
+
+        .planet-showcase > p {
+            color: #aaa;
+            letter-spacing: 1.5px;
+        }
+
+        .planet-model-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 400px;
+            height: 400px;
+            max-width: 100%;
+            cursor: grab;
+            touch-action: pan-y;
+            animation: rogueFloat 5s ease-in-out infinite;
+        }
+
+        .planet-model-container:active { cursor: grabbing; }
+
+        .planet-model-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .planet-model-container.is-fallback::before {
+            content: "";
+            width: 62%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 30% 25%, rgba(255,255,255,0.88), transparent 7%),
+                radial-gradient(ellipse at 34% 30%, var(--planet-highlight), var(--planet-color) 45%, var(--planet-shadow) 78%, #050515 100%);
+            box-shadow: inset -24px -8px 36px rgba(0,0,0,0.72), 0 0 40px rgba(128,190,255,0.24);
+        }
+
+        .planet-model-container[data-model="ots44"].is-fallback::after {
+            content: "";
+            position: absolute;
+            width: 88%;
+            height: 25%;
+            border: 10px solid rgba(219,180,132,0.55);
+            border-left-color: rgba(219,180,132,0.16);
+            border-right-color: rgba(219,180,132,0.86);
+            border-radius: 50%;
+            transform: rotate(-18deg);
+            pointer-events: none;
+        }
+
+        .planet-model-caption {
+            max-width: 710px;
+            margin: -4px auto 22px;
+            padding: 0 20px;
+            color: #9693ad;
+            text-align: center;
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        .planet-model-status {
+            margin: -4px 0 12px;
+            color: #ffd18a;
+            text-align: center;
+            font-size: 0.84rem;
+        }
+
+        .planet-model-status:empty { display: none; }
+
+        .rogue-facts {
+            margin-top: 0;
+            padding-top: 8px;
+        }
+
+        .rogue-facts .facts-title {
+            color: var(--planet-color);
+            text-shadow: 0 0 15px var(--planet-color);
+        }
+
+        .rogue-facts .facts-card {
+            border-color: rgba(143,234,255,0.25);
+        }
+
+        .rogue-facts .facts-card li {
+            line-height: 1.8;
+        }
+
+        .rogue-info-section {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto 72px;
+        }
+
+        .rogue-info-heading {
+            max-width: 800px;
+            margin: 0 auto 28px;
+            text-align: center;
+        }
+
+        .rogue-info-heading h2 {
+            color: #8feaff;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: 0.06em;
+            text-shadow: 0 0 18px rgba(0,217,255,0.38);
+        }
+
+        .rogue-info-heading p {
+            margin-top: 14px;
+            color: #b7b6d1;
+            line-height: 1.8;
+        }
+
+        .rogue-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .rogue-info-card {
+            padding: 22px 20px;
+            background: linear-gradient(180deg, rgba(28,28,52,0.95), rgba(12,12,24,0.96));
+            border: 1px solid rgba(143,234,255,0.2);
+            border-radius: 20px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 18px 34px rgba(0,0,0,0.22);
+        }
+
+        .rogue-info-card h3 {
+            margin-bottom: 10px;
+            color: #8feaff;
+            font-size: 1.2rem;
+        }
+
+        .rogue-info-card p,
+        .rogue-info-card li {
+            color: #d8d4ee;
+            line-height: 1.8;
+        }
+
+        .rogue-info-card ul {
+            padding-left: 20px;
+        }
+
+        .rogue-note {
+            margin-top: 24px;
+            padding: 18px 20px;
+            color: #d6d1f0;
+            background: rgba(143,234,255,0.06);
+            border: 1px solid rgba(143,234,255,0.18);
+            border-radius: 16px;
+            line-height: 1.8;
+        }
+
+        .rogue-nav {
+            position: sticky;
+            top: 96px;
+            align-self: start;
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 8px;
+            background: rgba(10,10,30,0.9);
+            border: 1px solid rgba(143,234,255,0.28);
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+            backdrop-filter: blur(12px);
+        }
+
+        .rogue-nav a {
+            display: block;
+            padding: 9px 10px;
+            border-radius: 10px;
+            color: #b7dce8;
+            font-size: 0.88rem;
+            line-height: 1.4;
+            text-decoration: none;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .rogue-nav a:hover,
+        .rogue-nav a:focus-visible {
+            color: #8feaff;
+            background: rgba(0,217,255,0.1);
+            outline: none;
+        }
+
+        .rogue-nav-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin: 0 8px 1px 0;
+            border: 1px solid #8feaff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(143,234,255,0.6);
+        }
+
+        @keyframes rogueFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 900px) {
+            .rogue-atlas-layout {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 0 16px;
+            }
+
+            .rogue-nav {
+                position: sticky;
+                top: 76px;
+                flex-direction: row;
+                max-height: none;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .rogue-nav a {
+                flex: 0 0 auto;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .planet-model-container { width: 320px; height: 320px; }
+            .rogue-info-section { width: calc(100% - 24px); }
+            .rogue-atlas-status { margin-right: 0; margin-left: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .planet-model-container { animation: none; }
+        }
+
+        .nav-dropdown summary {
+            display: block;
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+
+        .nav-dropdown summary:hover,
+        .nav-dropdown[open] summary {
+            color: #00ffff;
+            background: rgba(0, 255, 255, 0.08);
+        }
+
+        .nav-links > li > a {
+            display: block;
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+    </style>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+
+    <!-- Background Space Elements -->
+    <div class="stars"></div>
+    <div class="nebula"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+        <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Solar System</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Solar System.html">Sun ☀️</a></li>
+                        <li><a href="Planets.html">Planets 🌎</a></li>
+                        <li><a href="Moons.html">Moons 🌕</a></li>
+                        <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li><a href="About Us.html">About Us</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Achievements</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="ISRO.html">ISRO</a></li>
+                        <li><a href="NASA.html">NASA</a></li>
+                        <li><a href="CNSA.html">CNSA</a></li>
+                        <li><a href="Roscosmos.html">Roscosmos</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Cosmic Bodies</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Stars.html">Stars</a></li>
+                        <li><a href="Black Hole.html">Black Holes</a></li>
+                        <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Theories</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                        <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                        <li><a class="active" href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                        <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                        <li><a href="String Theory.html">String Theory</a></li>
+                    </ul>
+                </details>
+            </li>
+                    <li>
+                <details class="nav-dropdown">
+                    <summary>Paradoxes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>
+                        <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>                    </ul>
+                </details>
+            </li></ul>
+    </nav>
+
+    <script>
+                document.querySelectorAll(".nav-dropdown").forEach(dropdown => {
+            dropdown.addEventListener("mouseenter", () => { dropdown.open = true; });
+            dropdown.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+
+    <div class="rogue-atlas-layout">
+        <aside class="rogue-nav" aria-label="Rogue planet atlas sections">
+            <a href="#rogue-top"><span class="rogue-nav-dot" aria-hidden="true"></span>Overview</a>
+            <a href="#rogue-definition-title"><span class="rogue-nav-dot" aria-hidden="true"></span>What Is a Rogue Planet?</a>
+            <a href="#wise"><span class="rogue-nav-dot" aria-hidden="true"></span>WISE 0855−0714</a>
+            <a href="#simp"><span class="rogue-nav-dot" aria-hidden="true"></span>SIMP 0136+0933</a>
+            <a href="#ots44"><span class="rogue-nav-dot" aria-hidden="true"></span>OTS 44</a>
+            <a href="#ots-disk-title"><span class="rogue-nav-dot" aria-hidden="true"></span>OTS 44’s Disk</a>
+            <a href="#starless-formation-title"><span class="rogue-nav-dot" aria-hidden="true"></span>Starless Formation</a>
+            <a href="#pso"><span class="rogue-nav-dot" aria-hidden="true"></span>PSO J318.5−22</a>
+            <a href="#ogle"><span class="rogue-nav-dot" aria-hidden="true"></span>OGLE Candidate</a>
+            <a href="#failed-stars-title"><span class="rogue-nav-dot" aria-hidden="true"></span>Failed Stars</a>
+            <a href="#rogue-future-title"><span class="rogue-nav-dot" aria-hidden="true"></span>What We Learn</a>
+            <a href="#rogue-sources-title"><span class="rogue-nav-dot" aria-hidden="true"></span>Further Reading</a>
+        </aside>
+
+        <main class="rogue-page-content">
+        <section class="rogue-hero" id="rogue-top">
+            <h1>ROGUE PLANETS</h1>
+            <p>
+                Some planetary-mass worlds travel through space without orbiting a star. These isolated objects are
+                called rogue planets or free-floating planetary-mass objects. They are faint, cold, and difficult to
+                find—but a few remarkable examples are changing what we know about how worlds form.
+            </p>
+            <a class="rogue-atlas-link" href="Rogue Planets.html">Read the Rogue Planet Atlas</a>
+        </section>
+
+        <div class="rogue-atlas-status">
+            <strong>How to read this gallery:</strong> The rotating objects are conceptual 3D visualizations, not
+            resolved photographs. For a broader guide to rogue planet formation, detection, and current evidence,
+            continue to the <a href="Rogue Planets.html">Rogue Planet Atlas</a>.
+        </div>
+
+        <section class="rogue-info-section" aria-labelledby="rogue-definition-title">
+            <header class="rogue-info-heading">
+                <h2 id="rogue-definition-title">What Is a Rogue Planet?</h2>
+                <p>
+                    A rogue planet is a planet-mass object that is not gravitationally bound to a star. Astronomers
+                    also use the careful term <em>free-floating planetary-mass object</em>, because the object's mass
+                    can be easier to estimate than its origin.
+                </p>
+            </header>
+            <div class="rogue-card-grid">
+                <article class="rogue-info-card">
+                    <h3>How can one become a rogue?</h3>
+                    <p>
+                        A planet may be kicked out of its original system by close gravitational encounters with
+                        other planets or a passing star. Some planetary-mass bodies may instead form alone when a
+                        small pocket of a cold gas cloud collapses.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>Not every isolated object has the same story</h3>
+                    <p>
+                        “Rogue” describes an object's present lack of a known host star, not how it formed. A lone
+                        object could have been ejected from a planetary system, formed in isolation, or still have a
+                        very distant companion that has not been detected.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>How do astronomers find them?</h3>
+                    <p>
+                        Infrared surveys can detect heat from young or massive objects. Gravitational microlensing
+                        can reveal a planet-mass object when its gravity briefly magnifies a background star—even
+                        when the object itself is too faint to see.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>Could one have moons?</h3>
+                    <p>
+                        Yes. A free-floating planet can keep moons or other companions. Without a nearby star there
+                        is no normal sunlight, but a world can still retain internal heat and receive energy from
+                        its own radioactive or tidal processes.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="planet-showcase rogue-section" id="wise" style="--planet-color: #80d8f5; --planet-highlight: #e4faff; --planet-shadow: #173c70;">
+            <h2>1. WISE 0855−0714</h2>
+            <p>AN ULTRA-COOL, FREE-FLOATING Y-TYPE OBJECT</p>
+            <div class="planet-model-container" id="wise-container" data-model="wise" role="img" aria-label="Conceptual rotating blue-white atmosphere model of WISE 0855−0714"></div>
+            <p class="planet-model-status" id="wise-model-status" aria-live="polite"></p>
+            <p class="planet-model-caption">
+                Interactive 3D concept. WISE 0855−0714 has not been photographed as a resolved globe; its blue tint
+                here is an artistic visualization, not its known naked-eye color.
+            </p>
+        </section>
+        <section class="facts-section rogue-facts" style="--planet-color: #80d8f5;">
+            <h2 class="facts-title">About WISE 0855−0714</h2>
+            <p class="facts-intro">
+                Also catalogued as WISE J085510.83−071442.5, it is one of the nearest and coldest known free-floating
+                substellar objects.
+            </p>
+            <div class="facts-card">
+                <ul>
+                    <li><strong>Very cold:</strong> Estimates place its atmospheric temperature near 250 kelvin, close to the temperature of a cold winter day on Earth.</li>
+                    <li><strong>Nearby:</strong> It lies about 7.2 light-years away, making it one of the closest known brown dwarfs.</li>
+                    <li><strong>Infrared discovery:</strong> NASA’s Wide-field Infrared Survey Explorer (WISE) found it through its faint infrared glow in 2014.</li>
+                    <li><strong>Clouds may exist:</strong> Models suggest water-ice clouds could form in such a cold atmosphere, but no detailed surface image exists.</li>
+                    <li><strong>Planet or brown dwarf?</strong> Its estimated mass is in the giant-planet/brown-dwarf range. It is not known whether it was ejected from a star system or formed alone.</li>
+                    <li><strong>Solarballs blue:</strong> The blue color is a fictional character design, not a measured visible-light color. WISE 0855−0714 is studied mainly in infrared.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="planet-showcase rogue-section" id="simp" style="--planet-color: #e77a52; --planet-highlight: #ffd1a0; --planet-shadow: #5a1d24;">
+            <h2>2. SIMP 0136+0933</h2>
+            <p>A WEATHER-MARKED, FREE-FLOATING T-TYPE BROWN DWARF</p>
+            <div class="planet-model-container" id="simp-container" data-model="simp" role="img" aria-label="Conceptual rotating orange-red cloud model of SIMP 0136+0933"></div>
+            <p class="planet-model-status" id="simp-model-status" aria-live="polite"></p>
+            <p class="planet-model-caption">
+                Interactive 3D concept based on a cloudy brown-dwarf atmosphere. The orange-red appearance is a
+                visualization choice; SIMP 0136+0933 is observed primarily in infrared.
+            </p>
+        </section>
+        <section class="facts-section rogue-facts" style="--planet-color: #e77a52;">
+            <h2 class="facts-title">About SIMP 0136+0933</h2>
+            <p class="facts-intro">
+                Its full designation is SIMP J013656.5+093347.3. It is a nearby, rapidly rotating T-type object with
+                changing brightness caused by weather patterns in its atmosphere.
+            </p>
+            <div class="facts-card">
+                <ul>
+                    <li><strong>Planetary-mass range:</strong> Estimates put its mass near the boundary between massive planets and brown dwarfs; the exact value depends on its age and models.</li>
+                    <li><strong>Atmospheric weather:</strong> Brightness changes as clouds and warmer regions rotate into and out of view, giving researchers a way to study its weather.</li>
+                    <li><strong>Radio aurora:</strong> Radio observations reveal strong magnetic activity and aurora-like emissions, phenomena also seen on giant planets.</li>
+                    <li><strong>Not a red photograph:</strong> Its nickname or Solarballs color is not a measured visible-light portrait. The real atmosphere is reconstructed from spectra and infrared observations.</li>
+                    <li><strong>Formation is uncertain:</strong> It floats freely, but observations do not establish whether it was expelled from a planetary system or formed as a low-mass object on its own.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="planet-showcase rogue-section" id="ots44" style="--planet-color: #d3a66d; --planet-highlight: #ffe4b1; --planet-shadow: #573524;">
+            <h2>3. OTS 44</h2>
+            <p>A YOUNG, ISOLATED PLANETARY-MASS OBJECT WITH A DISK</p>
+            <div class="planet-model-container" id="ots44-container" data-model="ots44" role="img" aria-label="Conceptual rotating young planetary-mass object surrounded by a dusty disk"></div>
+            <p class="planet-model-status" id="ots44-model-status" aria-live="polite"></p>
+            <p class="planet-model-caption">
+                Interactive 3D concept showing OTS 44 and a tilted dusty disk. The disk is inferred from its light;
+                the object and disk have not been imaged at this level of detail.
+            </p>
+        </section>
+        <section class="facts-section rogue-facts" style="--planet-color: #d3a66d;">
+            <h2 class="facts-title">About OTS 44 and Its Disk</h2>
+            <p class="facts-intro">
+                OTS 44 is a very young, free-floating object in the Chamaeleon I star-forming region. Its low mass
+                and surrounding disk make it an important clue to how isolated worlds grow.
+            </p>
+            <div class="facts-card">
+                <ul>
+                    <li><strong>Substellar object:</strong> Its estimated mass is around a dozen Jupiter masses. It is often described as a planetary-mass brown dwarf or free-floating planetary-mass object.</li>
+                    <li><strong>A disk without a star:</strong> Observations show warm dust and ongoing accretion around OTS 44. This gas-and-dust ring is called a protoplanetary disk; more precisely, it is a circum-object disk orbiting OTS 44 itself.</li>
+                    <li><strong>What the disk is made of:</strong> Gas and dust orbit the central body. Dust grains absorb and re-emit light, producing infrared signatures that reveal the disk even though it is not seen as a sharp image.</li>
+                    <li><strong>How worlds could develop:</strong> Dust grains can collide and stick, growing into pebbles and larger solid bodies. Continued growth and accretion could, in principle, build planets or moons around an isolated object.</li>
+                    <li><strong>What is not known:</strong> No planet has been confirmed forming in OTS 44’s disk. Whether the disk is massive and long-lived enough to make planets remains an open question.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="rogue-info-section" aria-labelledby="ots-disk-title">
+            <header class="rogue-info-heading">
+                <h2 id="ots-disk-title">OTS 44’s Protoplanetary Disk</h2>
+                <p>
+                    The gas-and-dust disk around OTS 44 is called a protoplanetary disk because it contains material
+                    that could take part in building smaller bodies. Since OTS 44 is not a star, it is also described
+                    more precisely as a circum-object disk.
+                </p>
+            </header>
+            <div class="rogue-card-grid">
+                <article class="rogue-info-card">
+                    <h3>A flattened, rotating structure</h3>
+                    <p>
+                        Gas and dust orbit OTS 44 in a broad disk rather than falling straight inward. The disk’s
+                        rotation and gravity keep material around the central object.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>Gas, dust, and accretion</h3>
+                    <p>
+                        The disk contains gas and tiny solid grains. Some material can spiral inward and add mass
+                        to OTS 44; the disk is detected through the light it absorbs and emits, especially in infrared.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>Raw material for new bodies</h3>
+                    <p>
+                        In disks, dust grains may collide and stick, gradually growing into larger solids. If enough
+                        material gathers and the disk lasts long enough, this process could build planetesimals,
+                        moons, or planets.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>Possibility is not confirmation</h3>
+                    <p>
+                        The disk makes OTS 44 a valuable place to study how isolated systems might form worlds, but
+                        astronomers have not confirmed planets forming in this disk. Its mass and lifetime limit
+                        what it may be able to build.
+                    </p>
+                </article>
+            </div>
+            <p class="rogue-note">
+                “Protoplanetary” describes a disk’s potential role and material; it does not mean a planet has already
+                formed. OTS 44 shows that a planet-mass object can have its own disk even without orbiting a star.
+            </p>
+        </section>
+
+        <section class="rogue-info-section" aria-labelledby="starless-formation-title">
+            <header class="rogue-info-heading">
+                <h2 id="starless-formation-title">How Can Planets Form Without a Star?</h2>
+                <p>
+                    A star is not required as the center of every planetary system. Gravity can gather material around
+                    any sufficiently massive central object, including an isolated planetary-mass body.
+                </p>
+            </header>
+            <div class="rogue-card-grid">
+                <article class="rogue-info-card">
+                    <h3>1 · A disk remains in orbit</h3>
+                    <p>
+                        Gas and dust carry angular momentum, so they settle into a rotating disk instead of falling
+                        straight onto the central object. OTS 44 provides evidence that such a disk can surround an
+                        object that has no known host star.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>2 · Dust grains grow</h3>
+                    <p>
+                        Tiny grains can stick together in collisions and accumulate into larger particles. If growth
+                        beats destructive collisions and the disk lasts long enough, solid bodies can become
+                        planetesimals.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>3 · Accretion builds worlds</h3>
+                    <p>
+                        Planetesimals can collide and attract more material, potentially forming planets or moons
+                        orbiting the central free-floating object. The process uses gravity and disk material, not
+                        light from a star.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>4 · A different kind of system</h3>
+                    <p>
+                        Without a star, the disk and new worlds would be cold and dim unless heated by accretion,
+                        internal energy, or tides. This pathway is physically plausible, but planet formation in
+                        OTS 44’s disk has not been observed.
+                    </p>
+                </article>
+            </div>
+            <p class="rogue-note">
+                “Planet formation around a starless object” means the disk orbits the isolated central object; it does
+                not mean planets appear without any gravity source. OTS 44’s disk is evidence for the ingredients,
+                not proof that a planet is already being made there.
+            </p>
+        </section>
+
+        <section class="planet-showcase rogue-section" id="pso" style="--planet-color: #c17fbd; --planet-highlight: #f0c3e8; --planet-shadow: #3d214b;">
+            <h2>4. PSO J318.5−22</h2>
+            <p>A YOUNG, FREE-FLOATING PLANETARY-MASS OBJECT</p>
+            <div class="planet-model-container" id="pso-container" data-model="pso" role="img" aria-label="Conceptual rotating violet-brown atmosphere model of PSO J318.5−22"></div>
+            <p class="planet-model-status" id="pso-model-status" aria-live="polite"></p>
+            <p class="planet-model-caption">
+                Interactive 3D concept only. PSO J318.5−22 has not been resolved as a detailed globe; its colors
+                here are illustrative, while its properties are studied from infrared light.
+            </p>
+        </section>
+        <section class="facts-section rogue-facts" style="--planet-color: #c17fbd;">
+            <h2 class="facts-title">About PSO J318.5−22</h2>
+            <p class="facts-intro">
+                Discovered by the Pan-STARRS1 survey, PSO J318.5−22 is a young, isolated object with a mass in the
+                giant-planet range.
+            </p>
+            <div class="facts-card">
+                <ul>
+                    <li><strong>Planetary mass:</strong> Its estimated mass is about 6.5 times Jupiter’s, though estimates depend on age and evolutionary models.</li>
+                    <li><strong>Very young:</strong> It is roughly 12 million years old and is associated with the young Beta Pictoris moving group.</li>
+                    <li><strong>Free-floating:</strong> No host star is known to orbit it. Its isolation makes it a rare opportunity to study a young planetary-mass body on its own.</li>
+                    <li><strong>Atmospheric weather:</strong> Its brightness changes over time, consistent with patchy clouds and changing features in its rotating atmosphere.</li>
+                    <li><strong>Infrared observations:</strong> It is a faint, cool object studied through its light and spectrum; the model above is not a photograph or measured surface map.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="planet-showcase rogue-section" id="ogle" style="--planet-color: #91a8e8; --planet-highlight: #d9e8ff; --planet-shadow: #172044;">
+            <h2>5. OGLE-2016-BLG-1928</h2>
+            <p>A POSSIBLE TERRESTRIAL-MASS FREE-FLOATING PLANET</p>
+            <div class="planet-model-container" id="ogle-container" data-model="ogle" role="img" aria-label="Symbolic dark-blue model representing the unseen OGLE-2016-BLG-1928 microlensing candidate"></div>
+            <p class="planet-model-status" id="ogle-model-status" aria-live="polite"></p>
+            <p class="planet-model-caption">
+                Symbolic 3D illustration only. Microlensing detected the object's gravity, not its surface, color,
+                atmosphere, or exact size.
+            </p>
+        </section>
+        <section class="facts-section rogue-facts" style="--planet-color: #91a8e8;">
+            <h2 class="facts-title">About OGLE-2016-BLG-1928</h2>
+            <p class="facts-intro">
+                This object was inferred from a brief gravitational microlensing event. It is a candidate for a
+                low-mass rogue planet, not a directly photographed world.
+            </p>
+            <div class="facts-card">
+                <ul>
+                    <li><strong>Found by gravity:</strong> Its gravity briefly magnified a distant background star. The event lasted only about 42 minutes.</li>
+                    <li><strong>Very low estimated mass:</strong> Depending on the lens distance, the candidate could have a mass in the range of small Solar System bodies up to roughly Earth-like mass.</li>
+                    <li><strong>No visible host:</strong> No star was detected close to the lens, supporting a free-floating interpretation. A distant or faint bound host cannot be completely ruled out.</li>
+                    <li><strong>No direct image:</strong> Microlensing reveals a passing object's gravitational effect, not the object's color, atmosphere, or surface. The 3D model is therefore symbolic.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="rogue-info-section" aria-labelledby="failed-stars-title">
+            <header class="rogue-info-heading">
+                <h2 id="failed-stars-title">Why WISE, SIMP, OTS 44, and PSO J318.5−22 Are Called Failed Stars</h2>
+                <p>
+                    These four free-floating objects are often described as brown dwarfs or planetary-mass brown
+                    dwarfs. “Failed star” is an informal name for that kind of substellar object.
+                </p>
+            </header>
+            <div class="rogue-card-grid">
+                <article class="rogue-info-card">
+                    <h3>What is a failed star?</h3>
+                    <p>
+                        A brown dwarf forms as a compact object but does not have enough mass to sustain the
+                        hydrogen fusion that powers ordinary stars. The most massive brown dwarfs can briefly fuse
+                        deuterium, a heavier form of hydrogen, but they do not become long-lived hydrogen-burning stars.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>Why these four get the label</h3>
+                    <p>
+                        WISE 0855−0714, SIMP 0136+0933, OTS 44, and PSO J318.5−22 are isolated, substellar objects with estimated
+                        masses far below the threshold for sustained hydrogen fusion. They are therefore often
+                        grouped with brown dwarfs and called “failed stars,” even when their masses overlap with
+                        those of giant planets.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>“Rogue” and “failed star” mean different things</h3>
+                    <p>
+                        “Rogue” means an object is not known to orbit a star. “Failed star” refers to a substellar
+                        object that cannot sustain ordinary hydrogen fusion. The four objects above are commonly
+                        described both ways, but the terms are not interchangeable for every free-floating world.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>OGLE-2016-BLG-1928 is a planet candidate</h3>
+                    <p>
+                        OGLE-2016-BLG-1928 is a separate microlensing candidate with an estimated planetary mass.
+                        It is not one of the brown dwarfs discussed above, so “failed star” is not the right label
+                        for it based on current evidence.
+                    </p>
+                </article>
+            </div>
+            <p class="rogue-note">
+                The phrase “failed star” is a nickname, not a literal description of a star that tried and failed.
+                Scientists classify these faint objects using their measured spectra, estimated masses, and possible
+                formation histories.
+            </p>
+        </section>
+
+        <section class="rogue-info-section" aria-labelledby="rogue-future-title">
+            <header class="rogue-info-heading">
+                <h2 id="rogue-future-title">What Rogue Worlds Teach Us</h2>
+                <p>
+                    Isolated worlds are natural experiments: they show how planets and substellar objects behave
+                    without the glare and heating of a nearby star.
+                </p>
+            </header>
+            <div class="rogue-card-grid">
+                <article class="rogue-info-card">
+                    <h3>Planetary systems can be unstable</h3>
+                    <p>
+                        Close encounters among giant planets can eject one or more worlds. A rogue planet may be the
+                        survivor of a system that was once very different.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>Some may form in isolation</h3>
+                    <p>
+                        Small fragments of collapsing clouds can make low-mass objects without a parent star.
+                        Astronomers are still working out where to draw the line between a planet and a brown dwarf.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>Microlensing finds the hidden population</h3>
+                    <p>
+                        Because a planet does not need to shine to bend light, microlensing can reveal cold, dark,
+                        and distant objects that infrared surveys may miss.
+                    </p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>Many details remain unknown</h3>
+                    <p>
+                        Astronomers are measuring how common rogue planets are, how they form, and whether isolated
+                        disks can create moons or second-generation planets.
+                    </p>
+                </article>
+            </div>
+            <div class="rogue-note">
+                <strong>Model note:</strong> Each rotating sphere is a procedural 3D illustration, not a photograph
+                or a measured surface map. WISE 0855−0714, SIMP 0136+0933, and PSO J318.5−22 are known mainly
+                through their spectra; OTS 44’s disk is inferred from observations; OGLE-2016-BLG-1928 has no resolved
+                image at all.
+            </div>
+        </section>
+
+        <section class="rogue-info-section" aria-labelledby="rogue-sources-title">
+            <header class="rogue-info-heading">
+                <h2 id="rogue-sources-title">Further Reading</h2>
+                <p>Research papers describing the discoveries and observations featured on this page.</p>
+            </header>
+            <div class="rogue-card-grid">
+                <article class="rogue-info-card">
+                    <h3>WISE 0855−0714</h3>
+                    <p><a href="https://doi.org/10.1088/0004-637X/786/2/L18" target="_blank" rel="noopener noreferrer">Discovery of a ~250 K brown dwarf at 2.2 pc</a></p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>OTS 44</h3>
+                    <p><a href="https://doi.org/10.1051/0004-6361/201322432" target="_blank" rel="noopener noreferrer">OTS 44: Disk and accretion at the planetary border</a></p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>PSO J318.5−22</h3>
+                    <p><a href="https://doi.org/10.1088/2041-8205/777/2/L20" target="_blank" rel="noopener noreferrer">A young planetary-mass object in the Beta Pictoris moving group</a></p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>SIMP 0136+0933</h3>
+                    <p><a href="https://doi.org/10.1088/0004-637X/701/2/1534" target="_blank" rel="noopener noreferrer">Photometric variability and evolving weather patterns</a></p>
+                </article>
+                <article class="rogue-info-card">
+                    <h3>OGLE-2016-BLG-1928</h3>
+                    <p><a href="https://doi.org/10.1038/s41586-020-2625-y" target="_blank" rel="noopener noreferrer">A terrestrial-mass rogue planet candidate detected in microlensing data</a></p>
+                </article>
+            </div>
+        </section>
+        </main>
+    </div>
+
+    <footer style="padding: 26px 16px; color: #777; text-align: center; border-top: 1px solid rgba(0,255,255,0.15);">
+        Copyright © 2026 CosmoVerse. All rights reserved.
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        (() => {
+            const configurations = [
+                {
+                    id: "wise",
+                    base: "#547fa7",
+                    highlight: "#c5e7ee",
+                    shadow: "#162d57",
+                    cloudColors: ["rgba(220,242,245,0.27)", "rgba(80,151,190,0.23)", "rgba(34,75,126,0.26)"],
+                    atmosphere: 0x7dc7f2,
+                    speed: 0.0015
+                },
+                {
+                    id: "simp",
+                    base: "#9b4937",
+                    highlight: "#efad72",
+                    shadow: "#3d1725",
+                    cloudColors: ["rgba(255,199,139,0.26)", "rgba(170,69,46,0.32)", "rgba(88,31,38,0.3)"],
+                    atmosphere: 0xd86951,
+                    speed: 0.0021
+                },
+                {
+                    id: "ots44",
+                    base: "#76513e",
+                    highlight: "#d0a978",
+                    shadow: "#2b1c25",
+                    cloudColors: ["rgba(240,192,132,0.2)", "rgba(119,74,55,0.28)", "rgba(50,35,43,0.24)"],
+                    atmosphere: 0xd8a46d,
+                    speed: 0.0012,
+                    disk: true
+                },
+                {
+                    id: "pso",
+                    base: "#805879",
+                    highlight: "#d5a5ca",
+                    shadow: "#30213e",
+                    cloudColors: ["rgba(238,193,226,0.25)", "rgba(145,91,139,0.3)", "rgba(64,43,82,0.28)"],
+                    atmosphere: 0xc17fbd,
+                    speed: 0.0018
+                },
+                {
+                    id: "ogle",
+                    base: "#354b80",
+                    highlight: "#9eb5e8",
+                    shadow: "#10152d",
+                    cloudColors: ["rgba(173,201,255,0.21)", "rgba(69,92,155,0.28)", "rgba(20,29,69,0.3)"],
+                    atmosphere: 0x718bc9,
+                    speed: 0.0014
+                }
+            ];
+
+            function makeSurfaceTexture(config) {
+                const textureCanvas = document.createElement("canvas");
+                textureCanvas.width = 1536;
+                textureCanvas.height = 768;
+                const context = textureCanvas.getContext("2d");
+                const base = context.createLinearGradient(0, 0, 0, textureCanvas.height);
+                base.addColorStop(0, config.highlight);
+                base.addColorStop(0.48, config.base);
+                base.addColorStop(1, config.shadow);
+                context.fillStyle = base;
+                context.fillRect(0, 0, textureCanvas.width, textureCanvas.height);
+
+                for (let band = 0; band < 22; band++) {
+                    const y = band * textureCanvas.height / 22;
+                    const height = textureCanvas.height / 22;
+                    context.beginPath();
+                    context.moveTo(0, y);
+                    for (let x = 0; x <= textureCanvas.width; x += 24) {
+                        const wave = Math.sin(x * 0.008 + band * 1.13) * 11
+                            + Math.sin(x * 0.021 + band * 0.7) * 5;
+                        context.lineTo(x, y + wave);
+                    }
+                    for (let x = textureCanvas.width; x >= 0; x -= 24) {
+                        const wave = Math.sin(x * 0.007 + band * 1.4) * 9;
+                        context.lineTo(x, y + height + wave);
+                    }
+                    context.closePath();
+                    context.fillStyle = band % 2 === 0
+                        ? "rgba(255,235,205,0.045)"
+                        : "rgba(5,10,26,0.075)";
+                    context.fill();
+                }
+
+                for (let i = 0; i < 1700; i++) {
+                    const x = Math.random() * textureCanvas.width;
+                    const y = Math.random() * textureCanvas.height;
+                    const width = Math.random() * 110 + 18;
+                    const height = Math.random() * 22 + 3;
+                    const gradient = context.createRadialGradient(x, y, 1, x, y, width);
+                    gradient.addColorStop(0, config.cloudColors[i % config.cloudColors.length]);
+                    gradient.addColorStop(1, "rgba(0,0,0,0)");
+                    context.fillStyle = gradient;
+                    context.beginPath();
+                    context.ellipse(x, y, width, height, (Math.random() - 0.5) * 0.24, 0, Math.PI * 2);
+                    context.fill();
+                }
+
+                for (let i = 0; i < 24000; i++) {
+                    const shade = Math.random() > 0.5 ? 255 : 8;
+                    const alpha = Math.random() * 0.055;
+                    context.fillStyle = `rgba(${shade},${shade},${shade},${alpha})`;
+                    context.fillRect(
+                        Math.random() * textureCanvas.width,
+                        Math.random() * textureCanvas.height,
+                        Math.random() * 2 + 0.5,
+                        Math.random() * 2 + 0.5
+                    );
+                }
+
+                return new THREE.CanvasTexture(textureCanvas);
+            }
+
+            function makeDiskTexture() {
+                const textureCanvas = document.createElement("canvas");
+                textureCanvas.width = 768;
+                textureCanvas.height = 256;
+                const context = textureCanvas.getContext("2d");
+                const glow = context.createLinearGradient(0, 0, 0, textureCanvas.height);
+                glow.addColorStop(0, "rgba(255,225,172,0)");
+                glow.addColorStop(0.28, "rgba(238,188,128,0.28)");
+                glow.addColorStop(0.5, "rgba(255,231,191,0.78)");
+                glow.addColorStop(0.72, "rgba(206,139,99,0.32)");
+                glow.addColorStop(1, "rgba(255,225,172,0)");
+                context.fillStyle = glow;
+                context.fillRect(0, 0, textureCanvas.width, textureCanvas.height);
+                for (let i = 0; i < 180; i++) {
+                    const y = Math.random() * textureCanvas.height;
+                    context.fillStyle = `rgba(255,${150 + Math.floor(Math.random() * 90)},${90 + Math.floor(Math.random() * 100)},${Math.random() * 0.18})`;
+                    context.fillRect(0, y, textureCanvas.width, Math.random() * 2 + 0.4);
+                }
+                return new THREE.CanvasTexture(textureCanvas);
+            }
+
+            function makeStarField(scene) {
+                const positions = [];
+                for (let i = 0; i < 650; i++) {
+                    const radius = 8 + Math.random() * 20;
+                    const theta = Math.random() * Math.PI * 2;
+                    const phi = Math.acos(2 * Math.random() - 1);
+                    positions.push(
+                        radius * Math.sin(phi) * Math.cos(theta),
+                        radius * Math.sin(phi) * Math.sin(theta),
+                        radius * Math.cos(phi)
+                    );
+                }
+                const geometry = new THREE.BufferGeometry();
+                geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+                const material = new THREE.PointsMaterial({
+                    color: 0xb9d8ff,
+                    size: 0.045,
+                    transparent: true,
+                    opacity: 0.72,
+                    sizeAttenuation: true
+                });
+                scene.add(new THREE.Points(geometry, material));
+            }
+
+            function createRogueModel(config) {
+                const container = document.getElementById(config.id + "-container");
+                const status = document.getElementById(config.id + "-model-status");
+                if (!window.THREE) {
+                    container.classList.add("is-fallback");
+                    if (status) status.textContent = "3D library unavailable; showing a static illustration.";
+                    return null;
+                }
+
+                try {
+                    const width = Math.max(container.clientWidth, 1);
+                    const height = Math.max(container.clientHeight, 1);
+                    const scene = new THREE.Scene();
+                    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
+                    camera.position.set(0, 0, 4.5);
+
+                    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                    renderer.setSize(width, height);
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+                    renderer.setClearColor(0x050515, 0);
+                    container.appendChild(renderer.domElement);
+                    renderer.domElement.setAttribute("aria-hidden", "true");
+
+                    scene.add(new THREE.AmbientLight(0xc5d5ff, 0.48));
+                    const keyLight = new THREE.DirectionalLight(0xffe6ca, 2.5);
+                    keyLight.position.set(-4, 3, 5);
+                    scene.add(keyLight);
+                    const rimLight = new THREE.DirectionalLight(config.atmosphere, 1.25);
+                    rimLight.position.set(4, -2, -4);
+                    scene.add(rimLight);
+
+                    const surfaceTexture = makeSurfaceTexture(config);
+                    const planet = new THREE.Mesh(
+                        new THREE.SphereGeometry(1.18, 128, 96),
+                        new THREE.MeshStandardMaterial({
+                            map: surfaceTexture,
+                            bumpMap: surfaceTexture,
+                            bumpScale: 0.018,
+                            roughness: 0.84,
+                            metalness: 0.01
+                        })
+                    );
+                    planet.rotation.z = 0.12;
+                    scene.add(planet);
+
+                    const atmosphere = new THREE.Mesh(
+                        new THREE.SphereGeometry(1.23, 96, 72),
+                        new THREE.MeshBasicMaterial({
+                            color: config.atmosphere,
+                            transparent: true,
+                            opacity: 0.12,
+                            side: THREE.BackSide,
+                            blending: THREE.AdditiveBlending,
+                            depthWrite: false
+                        })
+                    );
+                    scene.add(atmosphere);
+
+                    let disk = null;
+                    if (config.disk) {
+                        const diskTexture = makeDiskTexture();
+                        disk = new THREE.Mesh(
+                            new THREE.RingGeometry(1.48, 2.02, 192),
+                            new THREE.MeshBasicMaterial({
+                                map: diskTexture,
+                                color: 0xffd5a2,
+                                transparent: true,
+                                opacity: 0.86,
+                                side: THREE.DoubleSide,
+                                depthWrite: false
+                            })
+                        );
+                        disk.rotation.x = 1.05;
+                        disk.rotation.z = -0.12;
+                        scene.add(disk);
+                    }
+
+                    makeStarField(scene);
+                    const model = { container, camera, scene, renderer, planet, atmosphere, disk, speed: config.speed };
+                    let dragging = false;
+                    let lastX = 0;
+                    let lastY = 0;
+                    container.addEventListener("pointerdown", event => {
+                        dragging = true;
+                        lastX = event.clientX;
+                        lastY = event.clientY;
+                        container.setPointerCapture(event.pointerId);
+                    });
+                    container.addEventListener("pointermove", event => {
+                        if (!dragging) return;
+                        const deltaX = event.clientX - lastX;
+                        const deltaY = event.clientY - lastY;
+                        lastX = event.clientX;
+                        lastY = event.clientY;
+                        planet.rotation.y += deltaX * 0.008;
+                        planet.rotation.x += deltaY * 0.006;
+                        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                            renderer.render(scene, camera);
+                        }
+                    });
+                    container.addEventListener("pointerup", () => { dragging = false; });
+                    container.addEventListener("pointercancel", () => { dragging = false; });
+                    return model;
+                } catch (error) {
+                    console.error("Could not create rogue-planet model " + config.id + ":", error);
+                    container.classList.add("is-fallback");
+                    if (status) status.textContent = "3D model unavailable; showing a static illustration.";
+                    return null;
+                }
+            }
+
+            const models = configurations.map(createRogueModel).filter(Boolean);
+
+            function renderModels() {
+                const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                models.forEach(model => {
+                    if (!reducedMotion) {
+                        model.planet.rotation.y += model.speed;
+                        if (model.disk) model.disk.rotation.z += model.speed * 0.18;
+                    }
+                    model.renderer.render(model.scene, model.camera);
+                });
+                if (!reducedMotion) requestAnimationFrame(renderModels);
+            }
+
+            function resizeModels() {
+                models.forEach(model => {
+                    const width = Math.max(model.container.clientWidth, 1);
+                    const height = Math.max(model.container.clientHeight, 1);
+                    model.camera.aspect = width / height;
+                    model.camera.updateProjectionMatrix();
+                    model.renderer.setSize(width, height);
+                    model.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+                });
+            }
+
+            window.addEventListener("resize", resizeModels);
+            renderModels();
+        })();
+    </script>
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+</body>
+</html>

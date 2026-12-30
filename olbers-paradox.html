@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn why the night sky is dark despite the vast number of stars in the universe.">
+    <title>CosmoVerse | Olbers' Paradox</title>
+    <link rel="stylesheet" href="paradoxes.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="mission-tracker.js" defer></script>
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    <nav aria-label="Main navigation">
+        <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+        <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Solar System</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="solar-system-map.html">Interactive Solar System Map 🪐</a></li>
+                        <li><a href="Solar System.html">Sun ☀️</a></li>
+                        <li><a href="Planets.html">Planets 🌎</a></li>
+                        <li><a href="Moons.html">Moons 🌕</a></li>
+                        <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Achievements</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="ISRO.html">ISRO</a></li>
+                        <li><a href="NASA.html">NASA</a></li>
+                        <li><a href="CNSA.html">CNSA</a></li>
+                        <li><a href="Roscosmos.html">Roscosmos</a></li>
+                        <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                        <li><a href="NASA Mission.html">NASA Missions</a></li>
+                        <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                        <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Cosmic Bodies</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Stars.html">Stars</a></li>
+                        <li><a href="Nebula.html">Nebulae</a></li>
+                        <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                        <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                        <li><a href="Asteroids.html">Asteroids</a></li>
+                        <li><a href="cosmic-explorer.html">Cosmic Scale Explorer 🔭</a></li>
+                        <li><a href="cosmic-basics.html">Cosmic Basics: Strings to Solar System</a></li>
+                        <li><a href="cosmic-passport.html">Cosmic Passport 🚀</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Black Holes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Black Hole.html">Black Holes</a></li>
+                        <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                        <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Theories</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                        <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                        <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                        <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                        <li><a href="cosmic-evidence-lab.html">Cosmic Evidence Lab 🧪</a></li>
+                        <li><a href="Antimatter.html">Antimatter</a></li>
+                        <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                        <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                        <li><a href="String Theory.html">String Theory</a></li>
+                        <li><a href="Rocket Science.html">Rocket Science</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Paradoxes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="olbers-paradox.html" aria-current="page">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+                        <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                    </ul>
+                </details>
+            </li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="paradox-page-content">
+        <section class="hero" aria-labelledby="olbers-title">
+            <p class="eyebrow">Cosmic paradoxes · Light and the universe</p>
+            <h1 id="olbers-title">OLBERS' PARADOX</h1>
+            <p>
+                If an eternal, unchanging universe were filled uniformly with stars, every direction
+                should eventually point toward a star. Why, then, is the night sky dark?
+            </p>
+        </section>
+
+        <p class="status-banner">
+            <strong>Short answer:</strong> The universe has a finite age and is expanding. We can
+            receive light only from a limited cosmic history, and expansion stretches much of that
+            light to wavelengths beyond visible sight.
+        </p>
+
+        <section class="evidence-section" aria-labelledby="olbers-idea">
+            <h2 class="timeline-title" id="olbers-idea">The Idea Behind the Paradox</h2>
+            <p class="timeline-intro">
+                In a static, infinite universe that had always existed, distant stars would fill the
+                sky. The argument reveals that at least one of those assumptions about the universe
+                must be wrong.
+            </p>
+            <div class="evidence-grid">
+                <article class="evidence-card">
+                    <h3>Infinite stars</h3>
+                    <p>With stars distributed throughout an infinite universe, every line of sight would eventually meet a star.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>An endlessly old cosmos</h3>
+                    <p>If stars had shone forever, their light would have had unlimited time to reach us from arbitrarily distant regions.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>The prediction</h3>
+                    <p>The night sky should be as bright as the surface of a typical star rather than mostly dark.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>What we observe</h3>
+                    <p>The sky is dark at night, although it contains faint background radiation that is not visible starlight.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="timeline-section" aria-labelledby="olbers-history">
+            <h2 class="timeline-title" id="olbers-history">A Brief History</h2>
+            <p class="timeline-intro">The question developed over centuries as astronomers debated the size and age of the universe.</p>
+            <ol class="cosmic-timeline">
+                <li class="timeline-event" style="--event-color: #ffb347;">
+                    <span class="timeline-date">1610</span>
+                    <h3>Kepler raises the darkness question</h3>
+                    <p>Johannes Kepler argued that a dark night sky points away from an infinite, uniformly star-filled universe.</p>
+                </li>
+                <li class="timeline-event" style="--event-color: #ad91ff;">
+                    <span class="timeline-date">18th–19th centuries</span>
+                    <h3>Versions of the argument are revisited</h3>
+                    <p>Astronomers including Heinrich Wilhelm Olbers discussed why an eternal stellar universe should make the sky bright. The paradox carries Olbers' name, though he was not the first to pose it.</p>
+                </li>
+                <li class="timeline-event" style="--event-color: #63c9ff;">
+                    <span class="timeline-date">20th century</span>
+                    <h3>Modern cosmology changes the assumptions</h3>
+                    <p>Evidence that the universe has a finite age and expands provides a physical framework for resolving the puzzle.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="multiverse-section" aria-labelledby="olbers-explanation">
+            <h2 class="timeline-title" id="olbers-explanation">Why the Sky Is Dark</h2>
+            <p class="timeline-intro">Several connected features of the real universe limit the amount of visible starlight we receive.</p>
+            <div class="model-grid">
+                <article class="model-card">
+                    <h3>Finite cosmic age</h3>
+                    <p>The universe is about 13.8 billion years old. Light from beyond our cosmic horizon has not had time to reach us.</p>
+                </article>
+                <article class="model-card">
+                    <h3>Stars have finite lifetimes</h3>
+                    <p>Stars formed during cosmic history; they have not been shining forever. The finite era of starlight matters.</p>
+                </article>
+                <article class="model-card">
+                    <h3>Cosmic expansion</h3>
+                    <p>Expansion stretches traveling light to longer wavelengths, reducing its energy and shifting some radiation out of the visible band.</p>
+                </article>
+                <article class="model-card">
+                    <h3>Dust is not the answer by itself</h3>
+                    <p>Dust can absorb visible light, but it would heat up and re-radiate energy. It cannot alone explain why the sky is dark.</p>
+                </article>
+            </div>
+            <p class="science-note"><strong>Important distinction:</strong> The cosmic microwave background fills the universe with faint microwave radiation. It is not visible starlight, and its existence is consistent with the universe's hot early history and subsequent expansion.</p>
+        </section>
+
+        <section class="evidence-section" aria-labelledby="olbers-status">
+            <h2 class="timeline-title" id="olbers-status">What Is and Is Not Proven</h2>
+            <div class="evidence-grid">
+                <article class="evidence-card">
+                    <h3>Established</h3>
+                    <p>The universe expands, has a finite age, and has a measurable cosmic horizon.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Resolved in modern cosmology</h3>
+                    <p>The dark night sky is expected in a universe with the observed history and expansion; it is not a contradiction in the standard picture.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>A useful lesson</h3>
+                    <p>The paradox shows how a simple observation can test assumptions about the universe on the largest scales.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="sources" aria-labelledby="olbers-sources">
+            <h2 id="olbers-sources">Further Reading</h2>
+            <ul>
+                <li><a href="https://science.nasa.gov/universe/" target="_blank" rel="noopener noreferrer">NASA: The Universe</a> — evidence and observations in modern cosmology.</li>
+                <li><a href="https://map.gsfc.nasa.gov/universe/" target="_blank" rel="noopener noreferrer">NASA WMAP: The Age of the Universe</a> — background on cosmic expansion and age.</li>
+                <li><a href="https://www.esa.int/Science_Exploration/Space_Science/Planck" target="_blank" rel="noopener noreferrer">ESA Planck</a> — observations of the cosmic microwave background.</li>
+            </ul>
+        </section>
+    </main>
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

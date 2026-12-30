@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse - Nebulae</title>
+    <script src="mission-tracker.js" data-mission-id="nebula-hunter" defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: #050515;
+            color: #e0e0ff;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 100px 150px, #00ffff, transparent),
+                radial-gradient(1px 1px at 200px 80px, #fff, transparent),
+                radial-gradient(2px 2px at 300px 200px, #ff00ff, transparent);
+            background-size: 350px 350px;
+            opacity: 0.65;
+            z-index: -2;
+            animation: star-drift 18s linear infinite;
+        }
+
+        .nebula-glow {
+            position: fixed;
+            inset: -30%;
+            pointer-events: none;
+            background: radial-gradient(ellipse, rgba(102, 51, 153, 0.16), transparent 60%);
+            z-index: -3;
+        }
+
+        @keyframes star-drift {
+            to { transform: translateY(-200px); }
+        }
+
+        @keyframes nebula-cloud-drift {
+            0%, 100% {
+                transform: translate3d(-50%, -50%, 0) rotateX(54deg) rotateY(-12deg) rotateZ(-12deg) scale(0.94);
+            }
+            50% {
+                transform: translate3d(-50%, -50%, 26px) rotateX(62deg) rotateY(12deg) rotateZ(16deg) scale(1.08);
+            }
+        }
+
+        @keyframes nebula-disk-spin {
+            from { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(0deg); }
+            to { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg); }
+        }
+
+        @keyframes nebula-star-pulse {
+            0%, 100% { opacity: 0.35; transform: scale(0.7); }
+            50% { opacity: 1; transform: scale(1.35); }
+        }
+
+        @keyframes nebula-dust-drift {
+            0%, 100% { transform: translate3d(-50%, -50%, 32px) rotateX(62deg) rotateZ(-8deg); }
+            50% { transform: translate3d(-50%, -50%, 42px) rotateX(58deg) rotateZ(5deg); }
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 40px;
+            background: rgba(10, 10, 30, 0.9);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-brand {
+            color: #00ffff;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a,
+        .nav-dropdown summary {
+            color: #b19cd9;
+            font-size: 0.94rem;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible,
+        .nav-dropdown summary:hover,
+        .nav-dropdown summary:focus-visible,
+        .nav-links a.active {
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+        }
+
+        .nav-dropdown { position: relative; }
+        .nav-dropdown summary { display: block; list-style: none; }
+        .nav-dropdown summary::-webkit-details-marker { display: none; }
+        .nav-dropdown summary::after { content: " ▾"; color: #00ffff; }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 110;
+            min-width: 175px;
+            padding: 8px;
+            list-style: none;
+            background: rgba(10, 10, 30, 0.98);
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .nav-dropdown[open],
+        .nav-dropdown:hover,
+        .nav-dropdown:focus-within { z-index: 111; }
+
+        .nav-dropdown[open] > .dropdown-menu,
+        .nav-dropdown:hover > .dropdown-menu,
+        .nav-dropdown:focus-within > .dropdown-menu { display: block; }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 9px 11px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .dropdown-menu a:hover,
+        .dropdown-menu a:focus-visible { background: rgba(0, 255, 255, 0.1); }
+
+        .page-layout {
+            display: grid;
+            grid-template-columns: 205px minmax(0, 1fr);
+            gap: 28px;
+            max-width: 1450px;
+            margin: 28px auto 80px;
+            padding: 0 24px;
+        }
+
+        .section-nav {
+            position: sticky;
+            top: 94px;
+            align-self: start;
+            display: grid;
+            gap: 4px;
+            padding: 15px 10px;
+            background: rgba(12, 12, 31, 0.82);
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            border-radius: 14px;
+        }
+
+        .section-nav a {
+            padding: 8px 10px;
+            border-radius: 8px;
+            color: #b9b4d2;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            text-decoration: none;
+        }
+
+        .section-nav a:hover,
+        .section-nav a:focus-visible {
+            color: #00ffff;
+            background: rgba(0, 255, 255, 0.08);
+        }
+
+        .page-content { min-width: 0; }
+
+        .hero,
+        .section,
+        .status-banner {
+            background: linear-gradient(155deg, rgba(18, 18, 42, 0.96), rgba(8, 8, 25, 0.96));
+            border: 1px solid rgba(0, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+        }
+
+        .hero {
+            padding: 58px 38px;
+            text-align: center;
+            border-color: rgba(173, 145, 255, 0.35);
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(116, 74, 173, 0.2), transparent 60%),
+                linear-gradient(155deg, rgba(18, 18, 42, 0.96), rgba(8, 8, 25, 0.96));
+        }
+
+        .hero h1 {
+            color: #c5a7ff;
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            letter-spacing: 0.12em;
+            text-shadow: 0 0 25px rgba(165, 125, 255, 0.6);
+        }
+
+        .hero p {
+            max-width: 820px;
+            margin: 18px auto 0;
+            color: #d3d0e8;
+            font-size: 1.08rem;
+            line-height: 1.8;
+        }
+
+        .nebula-scene {
+            position: relative;
+            width: min(390px, 82vw);
+            height: 230px;
+            margin: 0 auto 12px;
+            perspective: 850px;
+            transform-style: preserve-3d;
+            isolation: isolate;
+        }
+
+        .nebula-filter-defs {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .nebula-cloud {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: min(290px, 76vw);
+            height: 170px;
+            border-radius: 50%;
+            filter: url(#nebula-cloud-texture) blur(4px) saturate(1.3);
+            opacity: 0.9;
+            transform-style: preserve-3d;
+            animation: nebula-cloud-drift 9s ease-in-out infinite;
+        }
+
+        .nebula-cloud.one {
+            background:
+                radial-gradient(ellipse at 35% 45%, rgba(255,208,129,0.9), transparent 25%),
+                radial-gradient(ellipse at 58% 47%, rgba(255,86,170,0.9), transparent 45%),
+                radial-gradient(ellipse at 48% 55%, rgba(128,74,255,0.94), transparent 68%),
+                radial-gradient(ellipse at 50% 54%, rgba(95,40,200,0.4), transparent 78%);
+        }
+
+        .nebula-cloud.two {
+            width: min(240px, 68vw);
+            height: 135px;
+            background:
+                radial-gradient(ellipse at 42% 42%, rgba(90,222,255,0.78), transparent 28%),
+                radial-gradient(ellipse at 60% 55%, rgba(87,76,255,0.9), transparent 62%),
+                radial-gradient(ellipse at 30% 65%, rgba(47,20,110,0.62), transparent 72%);
+            animation-delay: -4.5s;
+            animation-direction: alternate-reverse;
+        }
+
+        .nebula-dust-lane {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            width: min(250px, 68vw);
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, transparent, rgba(8,8,28,0.88) 22%, rgba(12,9,36,0.95) 52%, rgba(8,8,28,0.76) 78%, transparent);
+            filter: blur(4px);
+            transform-style: preserve-3d;
+            animation: nebula-dust-drift 11s ease-in-out infinite;
+        }
+
+        .nebula-disk {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            width: min(310px, 80vw);
+            height: 88px;
+            border: 2px solid rgba(255,188,231,0.72);
+            border-radius: 50%;
+            box-shadow: 0 0 16px rgba(255,92,203,0.75), inset 0 0 14px rgba(124,130,255,0.65);
+            transform-style: preserve-3d;
+            animation: nebula-disk-spin 24s linear infinite;
+        }
+
+        .nebula-disk.inner {
+            width: min(220px, 60vw);
+            height: 58px;
+            border-color: rgba(130,229,255,0.72);
+            box-shadow: 0 0 14px rgba(87,200,255,0.7), inset 0 0 12px rgba(255,122,222,0.55);
+            animation-duration: 17s;
+            animation-direction: reverse;
+        }
+
+        .nebula-star {
+            position: absolute;
+            top: calc(49% - 7px);
+            left: calc(50% - 7px);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff8df;
+            box-shadow: 0 0 12px 5px #ffbce8, 0 0 35px 14px rgba(107,177,255,0.8);
+            animation: nebula-star-pulse 2.8s ease-in-out infinite;
+        }
+
+        .status-banner {
+            margin: 20px 0 28px;
+            padding: 22px 24px;
+            color: #d6d2e8;
+            line-height: 1.8;
+            border-left: 4px solid #c5a7ff;
+        }
+
+        .status-banner strong { color: #d3baff; }
+
+        .section {
+            margin: 0 0 26px;
+            padding: 32px;
+            scroll-margin-top: 105px;
+        }
+
+        .section-heading {
+            max-width: 850px;
+            margin: 0 auto 24px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            color: #8feaff;
+            font-size: clamp(1.7rem, 4vw, 2.45rem);
+            letter-spacing: 0.04em;
+            text-shadow: 0 0 16px rgba(0, 217, 255, 0.32);
+        }
+
+        .section-heading p {
+            margin-top: 12px;
+            color: #bdbbd4;
+            line-height: 1.75;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            padding: 20px;
+            border: 1px solid rgba(143, 234, 255, 0.16);
+            border-radius: 15px;
+            background: linear-gradient(155deg, rgba(28, 27, 55, 0.9), rgba(11, 11, 29, 0.94));
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(143, 234, 255, 0.45);
+            box-shadow: 0 12px 28px rgba(88, 98, 210, 0.12);
+        }
+
+        .card h3 {
+            margin-bottom: 9px;
+            color: #c5a7ff;
+            font-size: 1.08rem;
+        }
+
+        .card p {
+            color: #d0cde2;
+            font-size: 0.96rem;
+            line-height: 1.7;
+        }
+
+        .fact-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .fact {
+            padding: 16px 12px;
+            text-align: center;
+            background: rgba(143, 234, 255, 0.055);
+            border: 1px solid rgba(143, 234, 255, 0.16);
+            border-radius: 12px;
+        }
+
+        .fact strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #8feaff;
+            font-size: 1.06rem;
+        }
+
+        .fact span {
+            color: #aaa7c3;
+            font-size: 0.84rem;
+            line-height: 1.4;
+        }
+
+        .timeline {
+            position: relative;
+            display: grid;
+            gap: 15px;
+            padding-left: 28px;
+            list-style: none;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 12px;
+            bottom: 12px;
+            left: 8px;
+            width: 2px;
+            background: linear-gradient(#c5a7ff, #63c9ff, #ff806b);
+        }
+
+        .timeline li {
+            position: relative;
+            padding: 18px 20px;
+            background: rgba(24, 23, 49, 0.82);
+            border: 1px solid rgba(143, 234, 255, 0.15);
+            border-radius: 13px;
+        }
+
+        .timeline li::before {
+            content: "";
+            position: absolute;
+            top: 23px;
+            left: -26px;
+            width: 11px;
+            height: 11px;
+            border: 2px solid #08081a;
+            border-radius: 50%;
+            background: #c5a7ff;
+            box-shadow: 0 0 12px #c5a7ff;
+        }
+
+        .timeline h3 {
+            margin-bottom: 6px;
+            color: #8feaff;
+            font-size: 1.05rem;
+        }
+
+        .timeline p {
+            color: #d0cde2;
+            line-height: 1.7;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 16px 18px;
+            color: #bbb7d2;
+            background: rgba(197, 167, 255, 0.06);
+            border: 1px solid rgba(197, 167, 255, 0.17);
+            border-radius: 12px;
+            line-height: 1.7;
+        }
+
+        .sources ul {
+            display: grid;
+            gap: 10px;
+            padding-left: 22px;
+            color: #c9c6dc;
+            line-height: 1.6;
+        }
+
+        .sources a {
+            color: #8feaff;
+            text-decoration: none;
+        }
+
+        .sources a:hover { text-decoration: underline; }
+
+        footer {
+            padding: 25px;
+            color: #85829c;
+            text-align: center;
+            background: rgba(10, 10, 30, 0.8);
+            border-top: 1px solid rgba(0, 255, 255, 0.14);
+        }
+
+        @media (max-width: 900px) {
+            nav {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 15px 22px;
+            }
+
+            .nav-links { flex-wrap: wrap; gap: 14px 18px; }
+
+            .page-layout {
+                display: block;
+                margin-top: 20px;
+                padding: 0 16px;
+            }
+
+            .section-nav {
+                position: static;
+                display: flex;
+                gap: 4px;
+                margin-bottom: 16px;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero { padding: 38px 20px; }
+            .section { padding: 23px 18px; }
+            .section-nav a { font-size: 0.76rem; }
+            .nebula-scene { height: 190px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="nebula-glow" aria-hidden="true"></div>
+
+    <nav aria-label="Main navigation">
+        <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+        <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Solar System</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Solar System.html">Sun ☀️</a></li>
+                        <li><a href="Planets.html">Planets 🌎</a></li>
+                        <li><a href="Moons.html">Moons 🌕</a></li>
+                        <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Achievements</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="ISRO.html">ISRO</a></li>
+                        <li><a href="NASA.html">NASA</a></li>
+                        <li><a href="CNSA.html">CNSA</a></li>
+                        <li><a href="Roscosmos.html">Roscosmos</a></li>
+                        <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                        <li><a href="NASA Mission.html">NASA Missions</a></li>
+                        <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                        <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Cosmic Bodies</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Stars.html">Stars</a></li>
+                        <li><a class="active" href="Nebula.html" aria-current="page">Nebulae</a></li>
+                        <li><a href="Asteroids.html">Asteroids</a></li>
+                        <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                        <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Theories</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                        <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                        <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                        <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                        <li><a href="Antimatter.html">Antimatter</a></li>
+                        <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                        <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                        <li><a href="String Theory.html">String Theory</a></li>
+                        <li><a href="Rocket Science.html">Rocket Science</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Paradoxes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                    </ul>
+                </details>
+            </li>
+            <li>
+               <details class="nav-dropdown">
+                   <summary>Black Holes</summary>
+                   <ul class="dropdown-menu">
+                       <li><a href="Black Hole.html">Black Holes</a></li>
+                       <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                       <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+                   </ul>
+               </details>
+            </li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-layout">
+        <aside class="section-nav" aria-label="Nebula page sections">
+            <a href="#nebula-top">Overview</a>
+            <a href="#nebula-basics">Nebula Basics</a>
+            <a href="#nebula-types">Types</a>
+            <a href="#nebula-formation">Formation and Evolution</a>
+            <a href="#nebula-star-formation">Star Formation</a>
+            <a href="#nebula-observations">How We Study Them</a>
+            <a href="#nebula-examples">Famous Examples</a>
+            <a href="#nebula-importance">Why They Matter</a>
+            <a href="#nebula-misconceptions">Misconceptions</a>
+            <a href="#nebula-questions">Open Questions</a>
+            <a href="#nebula-sources">Further Reading</a>
+        </aside>
+            <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+
+        <main class="page-content">
+            <header class="hero" id="nebula-top">
+                <div class="nebula-scene" role="img" aria-label="Animated 3D visualization of a colorful nebula">
+                    <svg class="nebula-filter-defs" aria-hidden="true" focusable="false">
+                        <defs>
+                            <filter id="nebula-cloud-texture" x="-35%" y="-45%" width="170%" height="190%" color-interpolation-filters="sRGB">
+                                <feTurbulence type="fractalNoise" baseFrequency="0.018 0.052" numOctaves="3" seed="17" result="gasNoise" />
+                                <feColorMatrix in="gasNoise" type="matrix" values="
+                                    0.9 0.2 0.1 0 0.12
+                                    0.2 0.5 0.8 0 0.04
+                                    0.7 0.2 0.9 0 0.12
+                                    0 0 0 0.62 0" result="tintedNoise" />
+                                <feComposite in="tintedNoise" in2="SourceGraphic" operator="in" result="gasFilaments" />
+                                <feBlend in="SourceGraphic" in2="gasFilaments" mode="screen" result="texturedGas" />
+                                <feDisplacementMap in="texturedGas" in2="gasNoise" scale="24" xChannelSelector="R" yChannelSelector="G" />
+                            </filter>
+                        </defs>
+                    </svg>
+                    <span class="nebula-cloud one"></span>
+                    <span class="nebula-cloud two"></span>
+                    <span class="nebula-dust-lane"></span>
+                    <span class="nebula-disk"></span>
+                    <span class="nebula-disk inner"></span>
+                    <span class="nebula-star"></span>
+                </div>
+                <h1>NEBULAE</h1>
+                <p>
+                    A nebula is a vast cloud or shell of gas and dust in space. Some nebulae are
+                    stellar nurseries where stars are born; others are material shed by dying
+                    stars or debris from stellar explosions. They help tell the story of how
+                    stars and planets form, live, and return matter to the galaxy.
+                </p>
+            </header>
+
+            <div class="status-banner">
+                <strong>The big picture:</strong> Nebulae are not all the same kind of object.
+                Some glow, some reflect starlight, and some block light behind them. Their shapes,
+                temperatures, and chemistry depend on how the gas and dust interact with nearby
+                stars, gravity, magnetic fields, and stellar explosions.
+            </div>
+
+            <section class="section" id="nebula-basics" aria-labelledby="nebula-basics-title">
+                <header class="section-heading">
+                    <h2 id="nebula-basics-title">Nebula Basics</h2>
+                    <p>
+                        The word nebula comes from a word meaning “cloud.” Nebulae are spread-out
+                        structures rather than solid surfaces; many are parts of the interstellar
+                        medium, the matter between stars.
+                    </p>
+                </header>
+                <div class="fact-strip">
+                    <div class="fact"><strong>Mostly hydrogen</strong><span>with helium and trace elements</span></div>
+                    <div class="fact"><strong>Gas and dust</strong><span>from stars and the space between them</span></div>
+                    <div class="fact"><strong>Many sizes</strong><span>from compact shells to huge clouds</span></div>
+                    <div class="fact"><strong>Many temperatures</strong><span>from cold molecular gas to hot ionized plasma</span></div>
+                </div>
+                <div class="grid">
+                    <article class="card">
+                        <h3>What they contain</h3>
+                        <p>Hydrogen is usually the most abundant element. Helium, heavier elements, molecules, and tiny dust grains are also present.</p>
+                    </article>
+                    <article class="card">
+                        <h3>How thin they are</h3>
+                        <p>Even a striking nebula is usually far less dense than air on Earth. Its enormous size allows a great deal of material to add up across space.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Why they look bright</h3>
+                        <p>Gas can emit light after being energized, dust can scatter nearby starlight, and dense dust can silhouette itself against brighter backgrounds.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Color in images</h3>
+                        <p>Images may use visible colors or assign colors to invisible wavelengths. The displayed palette helps show details but may not match what human eyes would see.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="nebula-types" aria-labelledby="nebula-types-title">
+                <header class="section-heading">
+                    <h2 id="nebula-types-title">Major Types of Nebulae</h2>
+                    <p>
+                        Astronomers classify nebulae by how they shine or by how they formed.
+                        These categories can overlap: a star-forming region, for example, may
+                        contain glowing gas, reflection nebulae, and dark dust lanes together.
+                    </p>
+                </header>
+                <div class="grid">
+                    <article class="card">
+                        <h3>Emission nebulae</h3>
+                        <p>Hot young stars energize nearby gas, causing it to emit light at particular wavelengths. Hydrogen-rich regions often glow strongly in red light.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Reflection nebulae</h3>
+                        <p>Dust grains scatter light from nearby stars. The scattered light often looks blue because shorter visible wavelengths scatter more efficiently.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Dark nebulae</h3>
+                        <p>Dense dust blocks visible light from objects behind it. These clouds can contain cold molecular gas and may become sites of star formation.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Molecular clouds</h3>
+                        <p>Cold, dense regions rich in molecules such as molecular hydrogen. Gravity can make parts of a cloud collapse and form stars.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Planetary nebulae</h3>
+                        <p>Glowing shells of gas released by some aging, Sun-like stars. Despite the name, they have nothing to do with planets.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Supernova remnants</h3>
+                        <p>Expanding gas and dust heated by a supernova, the explosive death of a star. The remnant can contain shock waves and a compact stellar object.</p>
+                    </article>
+                    <article class="card">
+                        <h3>H II regions</h3>
+                        <p>Areas of ionized hydrogen around hot, young stars. They are often found inside or near larger star-forming complexes.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Protoplanetary nebulae</h3>
+                        <p>Short-lived transition stages as certain aging stars shed their outer layers before a planetary nebula forms.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="nebula-formation" aria-labelledby="nebula-formation-title">
+                <header class="section-heading">
+                    <h2 id="nebula-formation-title">How Nebulae Form and Change</h2>
+                    <p>
+                        Nebulae are continually reshaped by gravity and by stars. Some collect
+                        material; others are made from material that stars expel into space.
+                    </p>
+                </header>
+                <ol class="timeline">
+                    <li>
+                        <h3>Gas and dust gather</h3>
+                        <p>Gravity, turbulence, and magnetic fields shape interstellar gas into clouds and filaments. Nearby stellar activity can compress or disperse parts of a cloud.</p>
+                    </li>
+                    <li>
+                        <h3>Stars begin to form in some clouds</h3>
+                        <p>Where a region becomes dense enough, gravity can overcome internal support and pull material inward, producing collapsing cores and protostars.</p>
+                    </li>
+                    <li>
+                        <h3>Young stars reshape their surroundings</h3>
+                        <p>Radiation, stellar winds, and jets heat, ionize, push, and carve cavities in nearby gas and dust. This can trigger new collapse in some places and halt it in others.</p>
+                    </li>
+                    <li>
+                        <h3>Stars return material to space</h3>
+                        <p>As stars age, they can shed outer layers. Massive stars can end in supernova explosions that drive expanding, glowing remnants into the interstellar medium.</p>
+                    </li>
+                    <li>
+                        <h3>New generations inherit enriched material</h3>
+                        <p>Material from stellar winds and explosions mixes with surrounding gas. It can later become part of new stars, planets, and other objects.</p>
+                    </li>
+                </ol>
+                <p class="note">
+                    This is a broad cycle across a galaxy, not one fixed sequence followed by every nebula.
+                    Molecular clouds, planetary nebulae, and supernova remnants have different origins and lifetimes.
+                </p>
+            </section>
+
+            <section class="section" id="nebula-star-formation" aria-labelledby="nebula-star-formation-title">
+                <header class="section-heading">
+                    <h2 id="nebula-star-formation-title">Nebulae as Stellar Nurseries</h2>
+                    <p>
+                        Stars form inside cold clouds when dense pockets collapse. The process
+                        can take hundreds of thousands to millions of years, and it is difficult
+                        to observe in visible light because dust hides the youngest objects.
+                    </p>
+                </header>
+                <div class="grid">
+                    <article class="card">
+                        <h3>Cloud collapse</h3>
+                        <p>Gravity draws matter together when local conditions allow a cloud core to contract. Turbulence, pressure, magnetic fields, and nearby stars all influence the process.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Protostars and disks</h3>
+                        <p>As material falls inward, a young protostar grows. Remaining material can form a rotating disk where planets may eventually develop.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Feedback from newborn stars</h3>
+                        <p>Radiation and winds can clear away gas, limiting further growth. They can also compress nearby material and encourage new stars to form.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Not every cloud makes stars</h3>
+                        <p>Some clouds disperse before forming many stars. Others form clusters whose stars later drift away from their birthplace.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="nebula-observations" aria-labelledby="nebula-observations-title">
+                <header class="section-heading">
+                    <h2 id="nebula-observations-title">How Astronomers Study Nebulae</h2>
+                    <p>
+                        Different wavelengths reveal different ingredients and processes.
+                        Combining images with spectra helps astronomers learn what a nebula
+                        contains, how hot it is, and how its material is moving.
+                    </p>
+                </header>
+                <div class="grid">
+                    <article class="card">
+                        <h3>Visible light</h3>
+                        <p>Shows glowing gas, scattered starlight, and dust silhouettes. Filters isolate emission from specific atoms and ions.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Infrared light</h3>
+                        <p>Can pass through some dust and reveal warm dust, embedded young stars, and molecules hidden from visible-light view.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Radio and submillimeter</h3>
+                        <p>Trace cold gas, molecular clouds, and material moving through a star-forming region.</p>
+                    </article>
+                    <article class="card">
+                        <h3>X-rays</h3>
+                        <p>Reveal extremely hot gas, energetic shocks, and compact objects associated with some supernova remnants.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Spectroscopy</h3>
+                        <p>Splits light into wavelengths. The pattern can identify elements and molecules, estimate temperatures, and measure motion along our line of sight.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Distance and 3D structure</h3>
+                        <p>Images are two-dimensional projections. Distance measurements, motion data, and computer models help reconstruct a nebula's size and shape.</p>
+                    </article>
+                </div>
+                <p class="note">
+                    A colorful image is often assembled from multiple filters or instruments.
+                    Its colors may be translated or assigned to make different wavelengths and structures visible.
+                </p>
+            </section>
+
+            <section class="section" id="nebula-examples" aria-labelledby="nebula-examples-title">
+                <header class="section-heading">
+                    <h2 id="nebula-examples-title">Well-Known Nebulae</h2>
+                    <p>These examples show the range of environments astronomers call nebulae.</p>
+                </header>
+                <div class="grid">
+                    <article class="card">
+                        <h3>Orion Nebula (M42)</h3>
+                        <p>A nearby, bright star-forming region in the constellation Orion. It contains young stars, glowing gas, and dusty structures.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Eagle Nebula (M16)</h3>
+                        <p>A star-forming region known for tall columns of gas and dust. The columns are sculpted by radiation and winds from young stars.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Carina Nebula</h3>
+                        <p>A vast star-forming complex with massive stars whose intense radiation and winds shape the surrounding clouds.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Horsehead Nebula</h3>
+                        <p>A dense cloud of dust seen in silhouette against a brighter background. Its familiar shape is a small part of a larger cloud complex.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Crab Nebula (M1)</h3>
+                        <p>A supernova remnant containing expanding debris and a rapidly rotating neutron star, called a pulsar, at its center.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Ring Nebula (M57)</h3>
+                        <p>A planetary nebula: glowing gas expelled by an aging star. Its ring-like appearance is shaped by the shell's three-dimensional structure.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Helix Nebula</h3>
+                        <p>A nearby planetary nebula whose detailed structure shows material from a dying Sun-like star interacting with its surroundings.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Tarantula Nebula</h3>
+                        <p>A highly active star-forming region in the Large Magellanic Cloud, a small neighboring galaxy of the Milky Way.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="nebula-importance" aria-labelledby="nebula-importance-title">
+                <header class="section-heading">
+                    <h2 id="nebula-importance-title">Why Nebulae Matter</h2>
+                    <p>Nebulae are laboratories for studying stars, chemistry, and the evolution of galaxies.</p>
+                </header>
+                <div class="grid">
+                    <article class="card">
+                        <h3>They reveal star birth</h3>
+                        <p>Observations of cold clouds and young stellar objects help test theories of how stars and planetary systems form.</p>
+                    </article>
+                    <article class="card">
+                        <h3>They recycle elements</h3>
+                        <p>Stars return gas enriched with elements to space. That material can later become part of new stars and planets.</p>
+                    </article>
+                    <article class="card">
+                        <h3>They shape their neighborhoods</h3>
+                        <p>Radiation, winds, and explosions can heat, compress, stir, or clear gas, changing where future stars may form.</p>
+                    </article>
+                    <article class="card">
+                        <h3>They preserve stellar history</h3>
+                        <p>Planetary nebulae and supernova remnants provide clues about the mass, chemistry, and final stages of their progenitor stars.</p>
+                    </article>
+                    <article class="card">
+                        <h3>They help map galaxies</h3>
+                        <p>Bright nebulae mark active regions and help astronomers trace gas, star formation, and chemical enrichment across galaxies.</p>
+                    </article>
+                    <article class="card">
+                        <h3>They connect to planet formation</h3>
+                        <p>Stars born in nebulae can have disks of gas and dust. Those disks are places where planets may assemble.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="nebula-misconceptions" aria-labelledby="nebula-misconceptions-title">
+                <header class="section-heading">
+                    <h2 id="nebula-misconceptions-title">Misconceptions and Limits</h2>
+                    <p>Beautiful images are only one part of the science; nebulae are complex and their appearance can be misleading.</p>
+                </header>
+                <div class="grid">
+                    <article class="card">
+                        <h3>“Planetary” nebulae are not planets</h3>
+                        <p>The historical name describes their rounded appearance through early telescopes. They are shells of gas from aging stars.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Not all nebulae are nurseries</h3>
+                        <p>Some are stellar ejecta or supernova debris. Even in star-forming clouds, only some regions may collapse into stars.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Not every picture shows natural colors</h3>
+                        <p>Scientific images may combine filters or map infrared and other invisible light to visible colors. Captions explain the mapping.</p>
+                    </article>
+                    <article class="card">
+                        <h3>They are not solid clouds</h3>
+                        <p>Nebulae are extremely diffuse compared with everyday clouds. Their spectacular forms are visible because of scale, illumination, and sensitive instruments.</p>
+                    </article>
+                    <article class="card">
+                        <h3>A nebula is not a single uniform object</h3>
+                        <p>One named nebula can contain regions with very different densities, temperatures, chemistry, and motion.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Images do not always show true scale</h3>
+                        <p>Images may be cropped, color enhanced, or combined across wavelengths. They do not necessarily show how large or bright an object would look to the naked eye.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="nebula-questions" aria-labelledby="nebula-questions-title">
+                <header class="section-heading">
+                    <h2 id="nebula-questions-title">Questions Scientists Are Exploring</h2>
+                    <p>New observations are helping researchers understand how clouds evolve and how stars influence their surroundings.</p>
+                </header>
+                <div class="grid">
+                    <article class="card">
+                        <h3>How do stars begin forming?</h3>
+                        <p>What combination of gravity, turbulence, magnetic fields, and external triggers determines where a cloud collapses?</p>
+                    </article>
+                    <article class="card">
+                        <h3>How does stellar feedback work?</h3>
+                        <p>When do radiation and winds trigger new star formation, and when do they instead disperse a cloud?</p>
+                    </article>
+                    <article class="card">
+                        <h3>How are heavy elements mixed?</h3>
+                        <p>How quickly do stellar ejecta mix with surrounding gas and become part of later generations of stars and planets?</p>
+                    </article>
+                    <article class="card">
+                        <h3>How common are planetary systems?</h3>
+                        <p>How do the environments where stars are born affect the disks and planets that can form around them?</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section sources" id="nebula-sources" aria-labelledby="nebula-sources-title">
+                <header class="section-heading">
+                    <h2 id="nebula-sources-title">Further Reading</h2>
+                    <p>Explore nebulae, star formation, and observations across the electromagnetic spectrum.</p>
+                </header>
+                <ul>
+                    <li><a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener noreferrer">NASA: Stars and stellar life cycles</a> — background on how stars form and evolve.</li>
+                    <li><a href="https://webbtelescope.org/resource-gallery/images" target="_blank" rel="noopener noreferrer">NASA / ESA / CSA Webb image gallery</a> — infrared observations of star-forming regions and nebulae.</li>
+                    <li><a href="https://esahubble.org/wordbank/nebula/" target="_blank" rel="noopener noreferrer">ESA/Hubble: Nebula</a> — a concise definition and examples.</li>
+                    <li><a href="Stars.html">CosmoVerse: Stars</a> — learn about the stars that shape many nebulae.</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>Copyright © 2026 CosmoVerse. All rights reserved. Nebulae reveal the ongoing life cycle of matter and stars.</p>
+    </footer>
+</body>
+</html>
+

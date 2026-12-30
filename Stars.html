@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse - Stars</title>
+    <script src="mission-tracker.js" data-mission-id="star-study" defer></script>
+    <style>
+        * { box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #050515; color: #e0e0ff; }
+        nav { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 36px; background: rgba(10,10,30,.92); border-bottom: 1px solid rgba(0,255,255,.2); backdrop-filter: blur(12px); }
+        .nav-brand { color: cyan; font-size: 24px; font-weight: bold; letter-spacing: 2px; text-decoration: none; white-space: nowrap; }
+        .nav-links { display: flex; align-items: center; gap: 22px; margin: 0; padding: 0; list-style: none; }
+        .nav-links a, .nav-dropdown summary { color: #b19cd9; text-decoration: none; cursor: pointer; }
+        .nav-links a:hover, .nav-dropdown summary:hover, .nav-dropdown[open] summary, .nav-links a.active { color: cyan; }
+        .nav-dropdown { position: relative; }
+        .nav-dropdown summary { list-style: none; }
+        .nav-dropdown summary::-webkit-details-marker { display: none; }
+        .nav-dropdown summary::after { content: " ▾"; color: cyan; }
+        .dropdown-menu { position: absolute; top: 100%; right: 0; z-index: 110; display: none; min-width: 190px; margin: 0; padding: 8px; list-style: none; background: rgba(10,10,30,.98); border: 1px solid rgba(0,255,255,.25); border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+        .nav-dropdown[open] .dropdown-menu, .nav-links > li:hover .dropdown-menu, .nav-links > li:focus-within .dropdown-menu { display: block; }
+        .dropdown-menu a { display: block; padding: 10px 12px; border-radius: 8px; white-space: nowrap; }
+        .dropdown-menu a:hover { background: rgba(0,255,255,.1); }
+        main { flex: 1; }
+        .star-page-layout { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; max-width: 1600px; margin: 0 auto; }
+        .star-content { min-width: 0; }
+        .star-nav { position: sticky; top: 96px; align-self: start; z-index: 20; display: flex; flex-direction: column; gap: 5px; max-height: 80vh; overflow-y: auto; margin: 18px 0 0 10px; padding: 8px; background: rgba(10,10,30,.9); border: 1px solid rgba(0,255,255,.25); border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.35); backdrop-filter: blur(12px); }
+        .star-nav a { display: block; padding: 9px 10px; border-radius: 9px; color: #b19cd9; text-decoration: none; white-space: nowrap; }
+        .star-nav a::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border: 1px solid cyan; border-radius: 50%; box-shadow: 0 0 8px rgba(0,255,255,.6); }
+        .star-nav a:hover, .star-nav a:focus-visible { color: cyan; background: rgba(0,255,255,.1); outline: none; }
+        .star-hero { min-height: 48vh; display: grid; align-content: center; justify-items: center; padding: 55px 24px 35px; text-align: center; }
+        .star-hero h1 { color: #8feaff; font-size: clamp(38px, 7vw, 72px); letter-spacing: 5px; text-shadow: 0 0 25px rgba(0,217,255,.55); }
+        .star-hero p, .star-intro { max-width: 850px; color: #bdb9d2; line-height: 1.8; }
+        .star-intro { margin: 14px auto 0; text-align: center; }
+        .star-section { max-width: 1250px; margin: 0 auto 62px; padding: 20px; scroll-margin-top: 105px; }
+        .star-section > h2 { margin-bottom: 10px; color: #8feaff; font-size: clamp(26px, 4vw, 38px); text-align: center; text-shadow: 0 0 16px rgba(0,217,255,.45); }
+        .star-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 18px; margin-top: 28px; }
+        .star-card { --star-color: #9bdcff; padding: 20px; background: linear-gradient(160deg, rgba(22,22,47,.96), rgba(8,8,24,.96)); border: 1px solid rgba(255,255,255,.1); border-radius: 19px; box-shadow: 0 14px 35px rgba(0,0,0,.25); transition: transform .25s ease, border-color .25s ease; }
+        .star-card:hover { transform: translateY(-4px); border-color: var(--star-color); }
+        .star-card h3 { margin: 0; color: var(--star-color); text-align: center; font-size: 1.25rem; text-shadow: 0 0 14px var(--star-color); }
+        .star-kind { min-height: 2.8em; margin: 6px 0 12px; color: #aaa; text-align: center; font-size: .9rem; line-height: 1.5; }
+        .star-visual { position: relative; display: grid; place-items: center; width: 180px; height: 180px; margin: 0 auto 14px; perspective: 700px; }
+        .star-model { --star-color: #f5d992; width: 138px; height: 138px; position: relative; overflow: hidden; border-radius: 50%; background-color: #ffd786; background-size: 200% 100%; animation: starSurface 30s linear infinite; box-shadow: inset -24px -12px 34px rgba(0,0,0,.62), inset 10px 0 22px rgba(255,255,255,.32), 0 0 35px var(--star-color); }
+        .star-model::before, .star-model::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+        .star-model::before { background: radial-gradient(ellipse at 29% 24%, rgba(255,255,255,.78), transparent 25%), radial-gradient(ellipse at 70% 78%, rgba(0,0,0,.23), transparent 48%); }
+        .star-model::after { background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.24) 49%, transparent 68%); transform: translateX(-120%); animation: starFlare 8s ease-in-out infinite; }
+        .star-disk { display: none; position: absolute; z-index: 2; width: 175px; height: 60px; border: 3px solid rgba(255,202,117,.8); border-radius: 50%; transform: rotateX(68deg) rotateZ(-14deg); box-shadow: 0 0 20px rgba(255,154,70,.7), inset 0 0 13px rgba(255,183,95,.5); }
+        .has-disk .star-disk { display: block; }
+        .star-facts { margin: 0; padding-left: 20px; color: #d5d5ed; font-size: .93rem; line-height: 1.65; }
+        .star-facts li { margin: 8px 0; padding-left: 2px; }
+        .star-facts strong { color: #8feaff; }
+        .star-o { --star-color: #72aaff; background-image: radial-gradient(ellipse at 28% 28%, #d7efff 0 8%, transparent 9%), radial-gradient(ellipse at 68% 63%, #4478d5 0 10%, transparent 11%), repeating-linear-gradient(25deg, transparent 0 20px, rgba(196,225,255,.3) 22px 26px, transparent 30px 44px), linear-gradient(135deg, #d5f1ff, #4a86ef 55%, #214787); }
+        .star-b { --star-color: #a4caff; background-image: radial-gradient(ellipse at 32% 35%, #f5fbff 0 8%, transparent 9%), repeating-linear-gradient(145deg, transparent 0 24px, rgba(207,229,255,.42) 26px 29px, transparent 33px 47px), linear-gradient(135deg, #eef7ff, #8fb7eb 58%, #526fbc); }
+        .star-a { --star-color: #d7e6ff; background-image: radial-gradient(ellipse at 30% 30%, #fff 0 8%, transparent 9%), repeating-linear-gradient(25deg, transparent 0 26px, rgba(189,212,255,.38) 28px 31px, transparent 35px 50px), linear-gradient(135deg, #fff, #b8cbe8 60%, #7082a8); }
+        .star-f { --star-color: #fff0c1; background-image: radial-gradient(ellipse at 30% 30%, #fffef4 0 8%, transparent 9%), repeating-linear-gradient(155deg, transparent 0 24px, rgba(255,239,197,.45) 26px 29px, transparent 33px 49px), linear-gradient(135deg, #fffbe6, #f3d9a1 58%, #d3a76a); }
+        .star-g { --star-color: #ffda72; background-image: radial-gradient(ellipse at 29% 31%, #fff7c0 0 9%, transparent 10%), radial-gradient(ellipse at 68% 65%, #e8872d 0 8%, transparent 9%), repeating-linear-gradient(28deg, transparent 0 25px, rgba(255,230,136,.46) 27px 30px, transparent 34px 49px), linear-gradient(135deg, #fff2a1, #f9b83e 58%, #cc6529); }
+        .star-k { --star-color: #ffad63; background-image: radial-gradient(ellipse at 29% 31%, #ffe1aa 0 8%, transparent 9%), repeating-linear-gradient(145deg, transparent 0 25px, rgba(255,196,126,.36) 27px 30px, transparent 34px 48px), linear-gradient(135deg, #ffd394, #d8803d 58%, #8e482c); }
+        .star-m { --star-color: #ff7967; background-image: radial-gradient(ellipse at 32% 34%, #ffc0a0 0 7%, transparent 8%), radial-gradient(ellipse at 68% 65%, #872e37 0 12%, transparent 13%), repeating-linear-gradient(25deg, transparent 0 22px, rgba(255,148,116,.38) 24px 27px, transparent 31px 45px), linear-gradient(135deg, #ffae83, #b74445 58%, #641f38); }
+        .star-protostar { --star-color: #ff9a54; background-image: radial-gradient(ellipse at 30% 30%, #fff0b0 0 8%, transparent 9%), repeating-linear-gradient(35deg, transparent 0 18px, rgba(255,177,98,.38) 20px 24px, transparent 28px 42px), linear-gradient(135deg, #ffd57f, #e46c31 58%, #612b53); }
+        .star-subgiant { --star-color: #ffe091; background-image: radial-gradient(ellipse at 31% 29%, #fff6cf 0 9%, transparent 10%), repeating-linear-gradient(20deg, transparent 0 27px, rgba(255,222,127,.38) 29px 32px, transparent 36px 51px), linear-gradient(135deg, #fff0a9, #e6a84e 58%, #a34a34); }
+        .star-red-giant { --star-color: #ff935e; width: 158px; height: 158px; background-image: radial-gradient(ellipse at 30% 28%, #ffd1a0 0 9%, transparent 10%), radial-gradient(ellipse at 68% 66%, #a94438 0 8%, transparent 9%), repeating-linear-gradient(145deg, transparent 0 23px, rgba(255,169,112,.4) 25px 28px, transparent 32px 47px), linear-gradient(135deg, #ffc083, #cf5f3d 60%, #772d3e); }
+        .star-blue-supergiant { --star-color: #77aaff; width: 166px; height: 166px; background-image: radial-gradient(ellipse at 28% 28%, #fff 0 8%, transparent 9%), repeating-linear-gradient(30deg, transparent 0 20px, rgba(180,215,255,.4) 22px 25px, transparent 29px 43px), linear-gradient(135deg, #ecf8ff, #5c9af2 58%, #283d9b); }
+        .star-red-supergiant { --star-color: #ff744c; width: 172px; height: 172px; background-image: radial-gradient(ellipse at 28% 30%, #ffe0ad 0 10%, transparent 11%), radial-gradient(ellipse at 68% 62%, #822d31 0 12%, transparent 13%), repeating-linear-gradient(150deg, transparent 0 22px, rgba(255,155,102,.4) 24px 27px, transparent 31px 47px), linear-gradient(135deg, #ffbc7e, #c44c37 58%, #66243b); }
+        .star-hypergiant { --star-color: #ffc274; width: 170px; height: 170px; background-image: radial-gradient(ellipse at 28% 27%, #fff7dd 0 9%, transparent 10%), repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,211,135,.45) 20px 24px, transparent 28px 42px), linear-gradient(135deg, #fff1bd, #f08a49 55%, #923c50); }
+        .star-wolf-rayet { --star-color: #b7a3ff; background-image: radial-gradient(ellipse at 30% 30%, #fff 0 7%, transparent 8%), repeating-linear-gradient(40deg, transparent 0 16px, rgba(175,153,255,.42) 18px 22px, transparent 26px 39px), linear-gradient(135deg, #fff1d2, #a789e8 53%, #4f3d9a); }
+        .star-variable { --star-color: #ffc274; background-image: radial-gradient(ellipse at 32% 27%, #fff4cf 0 8%, transparent 9%), repeating-linear-gradient(120deg, transparent 0 25px, rgba(255,194,116,.46) 27px 30px, transparent 34px 49px), linear-gradient(135deg, #fff1c4, #e8a65a 58%, #a94e54); animation: starSurface 30s linear infinite, starPulse 2.8s ease-in-out infinite alternate; }
+        .star-white-dwarf { --star-color: #a9d8ff; width: 108px; height: 108px; background-image: radial-gradient(ellipse at 30% 28%, #fff 0 10%, transparent 11%), repeating-linear-gradient(25deg, transparent 0 24px, rgba(203,234,255,.3) 26px 29px, transparent 33px 47px), linear-gradient(135deg, #fff, #91d4ff 58%, #566fb9); }
+        .star-black-dwarf { --star-color: #687087; width: 108px; height: 108px; background-image: radial-gradient(ellipse at 30% 28%, rgba(190,198,215,.6) 0 6%, transparent 11%), repeating-linear-gradient(25deg, transparent 0 24px, rgba(111,126,150,.14) 26px 29px, transparent 33px 47px), linear-gradient(135deg, #455064, #151827 58%, #05060c); box-shadow: inset -24px -12px 34px rgba(0,0,0,.8), inset 10px 0 22px rgba(255,255,255,.08), 0 0 14px rgba(89,101,132,.35); }
+        .star-neutron { --star-color: #8deaff; width: 76px; height: 76px; background-image: radial-gradient(ellipse at 30% 28%, #fff 0 10%, transparent 11%), linear-gradient(135deg, #efffff, #65d9ee 56%, #3257a8); }
+        .star-brown-dwarf { --star-color: #d88a62; background-image: radial-gradient(ellipse at 30% 30%, #ffd3a0 0 8%, transparent 9%), repeating-linear-gradient(30deg, transparent 0 23px, rgba(221,140,96,.4) 25px 28px, transparent 32px 47px), linear-gradient(135deg, #edb27c, #96513e 58%, #472d45); }
+        .star-black-hole { --star-color: #ff9d57; background: radial-gradient(circle, #000 0 43%, #f17e32 48% 51%, #4c246d 59%, transparent 70%); overflow: visible; box-shadow: none; animation: none; }
+        .star-black-hole::before { inset: 18%; background: #020208; box-shadow: 0 0 20px #000; }
+        .star-black-hole::after { display: none; }
+        .has-jets .star-jets { position: absolute; width: 9px; height: 178px; background: linear-gradient(180deg, transparent, rgba(127,225,255,.9) 22%, #fff 50%, rgba(127,225,255,.8) 78%, transparent); filter: drop-shadow(0 0 10px #6de6ff); transform: rotate(22deg); }
+        .scale-note { max-width: 900px; margin: 0 auto 30px; padding: 15px 18px; color: #aaa; background: rgba(255,255,255,.035); border: 1px solid rgba(0,255,255,.14); border-radius: 12px; line-height: 1.7; text-align: center; }
+        @keyframes starSurface { from { background-position: 0 center; } to { background-position: 200% center; } }
+        @keyframes starFlare { 0%, 25% { transform: translateX(-120%); } 65%, 100% { transform: translateX(120%); } }
+        @keyframes starPulse { from { transform: scale(.96); filter: brightness(.92); } to { transform: scale(1.04); filter: brightness(1.12); } }
+        @media (max-width: 800px) { .star-page-layout { display: block; } .star-nav { position: sticky; top: 112px; flex-direction: row; width: calc(100% - 20px); max-height: none; overflow-x: auto; overflow-y: hidden; margin: 10px auto 0; } .star-nav a { flex: 0 0 auto; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+        footer { padding: 24px; color: #777; text-align: center; background: rgba(10,10,30,.8); border-top: 1px solid rgba(0,255,255,.15); }
+        @media (max-width: 800px) { nav { flex-direction: column; padding: 15px; } .nav-links { flex-wrap: wrap; justify-content: center; gap: 14px; font-size: 14px; } }
+        /* Animated Starry Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #00ffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ff00ff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.7;
+            z-index: -1;
+            animation: twinkle 5s infinite linear;
+        }
+
+        @keyframes twinkle {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-200px); }
+        }
+
+        /* Glowing Nebula Effect */
+        .nebula {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 0, 130, 0.15) 0%, rgba(5, 5, 21, 0) 60%);
+            z-index: -2;
+        }
+
+    </style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <nav>
+    <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+
+    <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Solar System</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Solar System.html">Sun ☀️</a></li>
+                    <li><a href="Planets.html">Planets 🌎</a></li>
+                    <li><a href="Moons.html">Moons 🌕</a></li>
+                    <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Achievements</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="ISRO.html">ISRO</a></li>
+                    <li><a href="NASA.html">NASA</a></li>
+                    <li><a href="CNSA.html">CNSA</a></li>
+                    <li><a href="Roscosmos.html">Roscosmos</a></li>
+                    <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                    <li><a href="NASA Mission.html">NASA Missions</a></li>
+                    <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                    <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Cosmic Bodies</summary>
+                <ul class="dropdown-menu">
+                    <li><a class="active" href="Stars.html">Stars</a></li>
+                    <li><a href="Nebula.html">Nebulae</a></li>
+                    <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                    <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                    <li><a href="Asteroids.html">Asteroids</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Theories</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                    <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                    <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                    <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                    <li><a href="Antimatter.html">Antimatter</a></li>
+                    <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                    <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                    <li><a href="String Theory.html">String Theory</a></li>
+                    <li><a href="Rocket Science.html">Rocket Science</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Paradoxes</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                </ul>
+            </details>
+        </li>
+        <li>
+           <details class="nav-dropdown">
+               <summary>Black Holes</summary>
+               <ul class="dropdown-menu">
+                   <li><a href="Black Hole.html">Black Holes</a></li>
+                   <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                   <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+               </ul>
+           </details>
+        </li>
+        <li><a href="About Us.html">About Us</a></li>
+    </ul>
+</nav>
+<script>
+    document.querySelectorAll(".nav-links > li").forEach(item => {
+        const dropdown = item.querySelector("details.nav-dropdown");
+        if (!dropdown) return;
+        item.addEventListener("mouseenter", () => { dropdown.open = true; });
+        item.addEventListener("mouseleave", () => { dropdown.open = false; });
+    });
+
+    document.querySelectorAll(".star-nav a[href^='#']").forEach(link => {
+        link.addEventListener("click", event => {
+            const target = document.querySelector(link.getAttribute("href"));
+            if (!target) return;
+
+            event.preventDefault();
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+            history.replaceState(null, "", link.getAttribute("href"));
+        });
+    });
+</script>
+    <div class="star-page-layout">
+        <aside class="star-nav" aria-label="Star types">
+            <a href="#formation">Formation</a>
+            <a href="#main-sequence">Main sequence</a>
+            <a href="#evolved-stars">Evolved stars</a>
+            <a href="#stellar-remnants">Remnants</a>
+            <a href="#brown-dwarfs">Brown dwarfs</a>
+        </aside>
+        <main class="star-content">
+            <section class="star-hero">
+                <h1>THE MANY TYPES OF STARS</h1>
+                <p>From newborn protostars to stellar remnants, explore the main stellar classes, their life cycles, and what makes each one unique.</p>
+            </section>
+            <p class="scale-note">Star colors and sizes in these animated 3D-style illustrations are representative, not to scale. A star’s spectral class is primarily based on its surface temperature.</p>
+
+            <section class="star-section" id="formation">
+                <h2>Star Formation</h2>
+                <p class="star-intro">Stars form when gravity gathers cold gas and dust into dense regions that heat as they collapse.</p>
+                <div class="star-grid">
+                    <article class="star-card">
+                        <div class="star-visual has-disk" role="img" aria-label="Animated 3D-style protostar forming inside a glowing gas disk">
+                            <div class="star-model star-protostar"></div><span class="star-disk" aria-hidden="true"></span>
+                        </div>
+                        <h3>Protostar</h3>
+                        <p class="star-kind">A forming star, before stable hydrogen fusion begins</p>
+                        <ul class="star-facts">
+                            <li><strong>Formation:</strong> Gravity compresses a region of a molecular cloud, heating its center.</li>
+                            <li><strong>Accretion:</strong> Gas and dust can fall through a surrounding disk while jets carry material away.</li>
+                            <li><strong>Next stage:</strong> When the core becomes hot and dense enough for sustained hydrogen fusion, it enters the main sequence.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="star-section" id="main-sequence">
+                <h2>Main-Sequence Stars · Spectral Classes</h2>
+                <p class="star-intro">For most of a star’s life, it fuses hydrogen into helium in its core. The O–B–A–F–G–K–M sequence runs from hottest and bluest to coolest and reddest.</p>
+                <div class="star-grid">
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style blue O-type star"><div class="star-model star-o"></div></div><h3>O-type</h3><p class="star-kind">Blue · the hottest main-sequence class</p><ul class="star-facts"><li><strong>Temperature:</strong> Roughly above 30,000 K.</li><li><strong>Traits:</strong> Extremely massive, bright stars with strong ultraviolet output.</li><li><strong>Lifetime:</strong> They use their fuel rapidly and usually last only a few million years.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style blue-white B-type star"><div class="star-model star-b"></div></div><h3>B-type</h3><p class="star-kind">Blue-white · hot and luminous</p><ul class="star-facts"><li><strong>Temperature:</strong> About 10,000–30,000 K.</li><li><strong>Traits:</strong> Much more massive and luminous than the Sun.</li><li><strong>Example:</strong> Regulus is a well-known B-type main-sequence star.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style white A-type star"><div class="star-model star-a"></div></div><h3>A-type</h3><p class="star-kind">White · strong hydrogen lines in its spectrum</p><ul class="star-facts"><li><strong>Temperature:</strong> About 7,500–10,000 K.</li><li><strong>Traits:</strong> White-looking stars with prominent hydrogen absorption lines.</li><li><strong>Example:</strong> Vega is a well-known A-type main-sequence star.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style yellow-white F-type star"><div class="star-model star-f"></div></div><h3>F-type</h3><p class="star-kind">Yellow-white · hotter than the Sun</p><ul class="star-facts"><li><strong>Temperature:</strong> About 6,000–7,500 K.</li><li><strong>Traits:</strong> Their spectra show strong calcium lines as well as hydrogen features.</li><li><strong>Color:</strong> They appear white to pale yellow-white.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style yellow G-type star"><div class="star-model star-g"></div></div><h3>G-type</h3><p class="star-kind">Yellow-white · the Sun’s spectral class</p><ul class="star-facts"><li><strong>Temperature:</strong> About 5,200–6,000 K.</li><li><strong>Our star:</strong> The Sun is a G2V main-sequence star, with a surface temperature near 5,780 K.</li><li><strong>Lifetime:</strong> A Sun-like star spends roughly 10 billion years on the main sequence.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style orange K-type star"><div class="star-model star-k"></div></div><h3>K-type</h3><p class="star-kind">Orange · cooler than the Sun</p><ul class="star-facts"><li><strong>Temperature:</strong> About 3,700–5,200 K.</li><li><strong>Traits:</strong> Orange stars are generally less massive and less luminous than the Sun.</li><li><strong>Longevity:</strong> They burn fuel slowly and can remain on the main sequence for many billions of years.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style red M-type star"><div class="star-model star-m"></div></div><h3>M-type</h3><p class="star-kind">Red · the coolest and most common class</p><ul class="star-facts"><li><strong>Temperature:</strong> About 2,400–3,700 K.</li><li><strong>Red dwarfs:</strong> Most M-type stars are small, faint red dwarfs; some produce powerful flares.</li><li><strong>Longevity:</strong> Their low fuel use means they can shine for trillions of years—longer than the universe’s current age.</li></ul></article>
+                </div>
+            </section>
+
+            <section class="star-section" id="evolved-stars">
+                <h2>Evolved and Massive Stars</h2>
+                <p class="star-intro">After core hydrogen is depleted, a star’s later path depends strongly on its initial mass and composition.</p>
+                <div class="star-grid">
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style yellow subgiant star"><div class="star-model star-subgiant"></div></div><h3>Subgiant</h3><p class="star-kind">A star beginning to leave the main sequence</p><ul class="star-facts"><li><strong>Change:</strong> Core hydrogen becomes depleted, and the outer layers begin to expand.</li><li><strong>Appearance:</strong> A subgiant is larger and more luminous than a main-sequence star of similar temperature.</li><li><strong>Next stage:</strong> Many eventually expand into giants.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style orange-red giant star"><div class="star-model star-red-giant"></div></div><h3>Red Giant</h3><p class="star-kind">An expanded, cooler star late in its life</p><ul class="star-facts"><li><strong>Expansion:</strong> Its outer layers swell dramatically after core hydrogen is used up.</li><li><strong>Color:</strong> The enlarged surface cools, giving the star a reddish or orange appearance.</li><li><strong>Our Sun:</strong> In several billion years, the Sun is expected to become a red giant before shedding its outer layers.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style blue supergiant star"><div class="star-model star-blue-supergiant"></div></div><h3>Blue Supergiant</h3><p class="star-kind">An extremely hot, luminous massive star</p><ul class="star-facts"><li><strong>Temperature:</strong> Often tens of thousands of kelvin at the surface.</li><li><strong>Massive and brief:</strong> These stars are much more massive than the Sun and have short lifetimes.</li><li><strong>Fate:</strong> Many end in core-collapse supernovae, though outcomes depend on their mass and evolution.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style red supergiant star"><div class="star-model star-red-supergiant"></div></div><h3>Red Supergiant</h3><p class="star-kind">A huge, cool-surfaced massive star</p><ul class="star-facts"><li><strong>Size:</strong> Its outer layers can extend hundreds of times farther than the Sun’s radius.</li><li><strong>Fusion:</strong> Massive red supergiants can fuse progressively heavier elements in layered shells.</li><li><strong>Fate:</strong> Many finish as supernovae, leaving a neutron star or black hole depending on the remaining core.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style hypergiant with powerful stellar winds"><div class="star-model star-hypergiant"></div></div><h3>Hypergiant</h3><p class="star-kind">A rare, exceptionally luminous and unstable star</p><ul class="star-facts"><li><strong>Extreme luminosity:</strong> Hypergiants are among the most luminous stars known and can lose mass through powerful winds.</li><li><strong>Unstable:</strong> Their outer layers can vary dramatically, with some producing major eruptions.</li><li><strong>Short-lived:</strong> Their extreme mass means they evolve quickly compared with Sun-like stars.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style hot Wolf-Rayet star with stellar wind"><div class="star-model star-wolf-rayet"></div></div><h3>Wolf–Rayet Star</h3><p class="star-kind">A hot, massive star shedding its outer layers</p><ul class="star-facts"><li><strong>Stellar winds:</strong> Powerful winds strip away much of the star’s hydrogen-rich envelope.</li><li><strong>Spectrum:</strong> Their spectra show broad emission lines from hot, fast-moving gas.</li><li><strong>Importance:</strong> They return processed elements to space and may precede some kinds of supernova.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style pulsating Cepheid variable star"><div class="star-model star-variable"></div></div><h3>Variable Stars</h3><p class="star-kind">Stars whose observed brightness changes</p><ul class="star-facts"><li><strong>Many causes:</strong> Brightness can vary because a star pulsates, rotates with surface spots, erupts, or is eclipsed by a companion.</li><li><strong>Cepheids:</strong> Their pulsation period is related to intrinsic luminosity, making them useful distance markers.</li><li><strong>Other examples:</strong> RR Lyrae and Mira variables are important pulsating classes with different properties and uses.</li></ul></article>
+                </div>
+            </section>
+
+            <section class="star-section" id="stellar-remnants">
+                <h2>Stellar Remnants</h2>
+                <p class="star-intro">When stars end their fusion lives, their remaining cores can become compact objects. Black dwarfs are hypothetical future remnants; a black hole is included here as a remnant, not as a star.</p>
+                <div class="star-grid">
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style compact white dwarf remnant"><div class="star-model star-white-dwarf"></div></div><h3>White Dwarf</h3><p class="star-kind">The compact remnant of a low- or medium-mass star</p><ul class="star-facts"><li><strong>Size:</strong> Typically about Earth-sized, despite containing a large fraction of the Sun’s mass.</li><li><strong>No sustained fusion:</strong> It shines from stored heat and slowly cools over time.</li><li><strong>Formation:</strong> The Sun is expected to leave a white dwarf after shedding its outer layers.</li></ul></article>
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style dim hypothetical black dwarf"><div class="star-model star-black-dwarf"></div></div><h3>Black Dwarf</h3><p class="star-kind">A hypothetical, fully cooled white dwarf</p><ul class="star-facts"><li><strong>Not observed:</strong> The universe is not old enough for any white dwarf to have cooled into a black dwarf.</li><li><strong>Far-future stage:</strong> It would form only after a white dwarf radiates away nearly all its remaining heat over an immense timescale.</li><li><strong>Not a black hole:</strong> A black dwarf would be a cold stellar remnant without an event horizon.</li></ul></article>
+                    <article class="star-card"><div class="star-visual has-jets" role="img" aria-label="3D-style neutron star with narrow polar beams"><div class="star-model star-neutron"></div><span class="star-jets" aria-hidden="true"></span></div><h3>Neutron Star</h3><p class="star-kind">An ultra-dense remnant of a massive star</p><ul class="star-facts"><li><strong>Size:</strong> A typical neutron star is only about 20–25 km across but can contain more mass than the Sun.</li><li><strong>Pulsars:</strong> A rotating neutron star whose beams sweep past Earth can appear to pulse with remarkable regularity.</li><li><strong>Magnetars:</strong> These neutron stars have exceptionally powerful magnetic fields.</li></ul></article>
+                    <article class="star-card"><div class="star-visual has-disk" role="img" aria-label="3D-style black hole and glowing accretion disk"><div class="star-model star-black-hole"></div><span class="star-disk" aria-hidden="true"></span></div><h3>Stellar-Mass Black Hole</h3><p class="star-kind">A possible compact remnant—not a star</p><ul class="star-facts"><li><strong>Formation:</strong> It can form when the core of a sufficiently massive star collapses.</li><li><strong>Event horizon:</strong> Inside this boundary, not even light can escape.</li><li><strong>Detection:</strong> Astronomers infer black holes from nearby matter’s motion, hot accretion disks, and gravitational waves.</li></ul></article>
+                </div>
+            </section>
+
+            <section class="star-section" id="brown-dwarfs">
+                <h2>Brown Dwarfs · Substellar Objects</h2>
+                <p class="star-intro">Brown dwarfs are included because they resemble stars, but they do not have enough mass to sustain ordinary hydrogen fusion in their cores.</p>
+                <div class="star-grid">
+                    <article class="star-card"><div class="star-visual" role="img" aria-label="3D-style dim brown dwarf"><div class="star-model star-brown-dwarf"></div></div><h3>Brown Dwarf</h3><p class="star-kind">Between the smallest stars and the largest planets</p><ul class="star-facts"><li><strong>Mass:</strong> More massive than a planet, but below the threshold for sustained hydrogen fusion.</li><li><strong>Energy:</strong> The most massive brown dwarfs can briefly fuse deuterium; all gradually cool and fade.</li><li><strong>Atmospheres:</strong> Cooler brown dwarfs can have clouds and weather made from materials such as silicates and iron.</li></ul></article>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>Copyright © 2026 CosmoVerse. All rights reserved.</footer>
+</body>
+</html>

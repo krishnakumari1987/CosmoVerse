@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CosmoVerse - The Planets</title>
+<script src="mission-tracker.js" data-mission-id="planet-survey" defer></script>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050515;
+    color: #e0e0ff;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 150px, cyan, transparent),
+    radial-gradient(1px 1px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 200px, #ff00ff, transparent);
+
+    background-size: 350px 350px;
+    animation: twinkle 8s linear infinite;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 40px;
+
+    background: rgba(10,10,30,0.85);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(0,255,255,0.2);
+}
+
+.nav-brand {
+    color: cyan;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #b19cd9;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: cyan;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown summary {
+    color: #b19cd9;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: " ▾";
+    color: cyan;
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown[open] summary {
+    color: cyan;
+}
+
+.nav-links .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 110;
+    display: none;
+    min-width: 150px;
+    padding: 8px;
+    list-style: none;
+    background: rgba(10,10,30,0.96);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+}
+
+.nav-dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.nav-links > li:hover .dropdown-menu,
+.nav-links > li:focus-within .dropdown-menu {
+    display: block;
+}
+
+.nav-links .dropdown-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.nav-links .dropdown-menu li a:hover {
+    background: rgba(0,255,255,0.1);
+}
+
+/* PLANET SIDE NAVIGATION */
+
+.planet-nav {
+    position: fixed;
+    top: 50%;
+    left: 24px;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    transform: translateY(-50%);
+    background: rgba(10,10,30,0.82);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 30px;
+    backdrop-filter: blur(12px);
+}
+
+.planet-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px 9px 9px;
+    border-radius: 22px;
+    color: #b19cd9;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+
+.planet-nav a:hover,
+.planet-nav a:focus-visible {
+    color: cyan;
+    background: rgba(0,255,255,0.12);
+    outline: none;
+}
+
+.planet-nav-dot {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    border: 2px solid cyan;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0,255,255,0.7);
+}
+
+.planet-section {
+    scroll-margin-top: 110px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #54C7B4;
+
+    text-shadow: 0 0 25px #44AB9A;
+
+    letter-spacing: 8px;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #aaa;
+    letter-spacing: 3px;
+}
+
+/* BUTTON */
+
+.space-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+    color: #050515;
+
+    border: none;
+    padding: 12px 30px;
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    border-radius: 30px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+
+    letter-spacing: 1px;
+}
+
+.space-btn:hover {
+    transform: scale(1.05);
+
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+
+    background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+}
+
+/* ==================================
+   MERCURY SECTION
+================================== */
+
+.mercury-section {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 55px;
+}
+
+.mercury-title {
+    color: #c5c5d0;
+
+    font-size: clamp(25px, 4vw, 40px);
+
+    letter-spacing: 6px;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 0 10px #999,
+        0 0 25px #777;
+
+    animation: mercuryGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes mercuryGlow {
+    from {
+        text-shadow: 0 0 10px #999;
+    }
+
+    to {
+        text-shadow:
+            0 0 25px #ddd,
+            0 0 40px #777;
+    }
+}
+
+/* 3D MERCURY CONTAINER */
+
+#mercury-container {
+    width: 400px;
+    height: 400px;
+
+    max-width: 100%;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: mercuryFloat 5s ease-in-out infinite;
+}
+
+@keyframes mercuryFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* THREE JS CANVAS */
+
+#mercury-container canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* MERCURY SHADOW UNDER PLANET */
+
+.mercury-shadow {
+    width: 190px;
+    height: 22px;
+
+    background: rgba(0,0,0,0.65);
+
+    border-radius: 50%;
+
+    filter: blur(15px);
+
+    margin-top: -12px;
+
+    animation: shadowMove 5s ease-in-out infinite;
+}
+
+/* ==================================
+   VENUS SECTION
+================================== */
+
+.venus-section {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 85px;
+}
+
+.venus-title {
+    color: #ff6644;
+
+    font-size: clamp(25px, 4vw, 40px);
+
+    letter-spacing: 6px;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 0 10px #ff3300,
+        0 0 25px #cc0000;
+
+    animation: venusGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes venusGlow {
+    from {
+        text-shadow: 0 0 10px #ff3300;
+    }
+
+    to {
+        text-shadow:
+            0 0 25px #ff6622,
+            0 0 40px #cc2200;
+    }
+}
+
+/* 3D VENUS CONTAINER */
+
+#venus-container {
+    width: 400px;
+    height: 400px;
+
+    max-width: 100%;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: venusFloat 5s ease-in-out infinite;
+}
+
+@keyframes venusFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+#venus-container canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.planet-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 45px 20px 10px;
+    text-align: center;
+}
+
+.planet-showcase h2 {
+    margin-bottom: 10px;
+    color: var(--planet-color);
+    font-size: clamp(25px, 4vw, 40px);
+    letter-spacing: 6px;
+    text-shadow: 0 0 18px var(--planet-color);
+}
+
+.planet-showcase p {
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+.planet-model-container {
+    width: 400px;
+    height: 400px;
+    max-width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: mercuryFloat 5s ease-in-out infinite;
+}
+
+.planet-model-container canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.venus-shadow {
+    width: 190px;
+    height: 22px;
+
+    background: rgba(0,0,0,0.65);
+
+    border-radius: 50%;
+
+    filter: blur(15px);
+
+    margin-top: -12px;
+
+    animation: shadowMove 5s ease-in-out infinite;
+}
+
+@keyframes shadowMove {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(0.8);
+        opacity: 0.25;
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    #mercury-container, #venus-container, .planet-model-container {
+        width: 320px;
+        height: 320px;
+    }
+
+}
+
+/* FACTS SECTION */
+
+.facts-section {
+    max-width: 1000px;
+    margin: 50px auto 100px;
+    padding: 20px;
+}
+
+.facts-title {
+    text-align: center;
+    font-size: 38px;
+    color: cyan;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px cyan;
+}
+
+.facts-intro {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.facts-card {
+    background: linear-gradient(180deg, rgba(18,18,38,0.9), rgba(8,8,20,0.92));
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 25px 60px rgba(0,0,0,0.35);
+}
+
+.facts-card ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.facts-card li {
+    padding: 20px 18px 18px 46px;
+    position: relative;
+    background: linear-gradient(180deg, rgba(30,30,56,0.88), rgba(16,16,30,0.9));
+    border: 1px solid rgba(255,180,71,0.2);
+    border-radius: 16px;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.04), 0 10px 24px rgba(255,180,71,0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #d5d5ed;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.facts-card li:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(255,180,71,0.16);
+}
+
+.facts-card li::before {
+    content: "✦";
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: #ffad33;
+    font-size: 20px;
+}
+
+.facts-card strong {
+    display: block;
+    margin: 0 0 8px;
+    color: #00ffff;
+    font-size: 1.05rem;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(10,10,30,0.8);
+    color: #777;
+    border-top: 1px solid rgba(0,255,255,0.15);
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    .planet-nav {
+        left: 8px;
+        padding: 6px;
+    }
+
+    .planet-nav a {
+        width: 38px;
+        height: 38px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .planet-nav-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .facts-card {
+        padding: 20px;
+    }
+
+    .facts-title {
+        font-size: 29px;
+    }
+}
+
+</style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+
+    <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Solar System</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Solar System.html">Sun ☀️</a></li>
+                    <li><a href="Planets.html">Planets 🌎</a></li>
+                    <li><a href="Moons.html">Moons 🌕</a></li>
+                    <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Achievements</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="ISRO.html">ISRO</a></li>
+                    <li><a href="NASA.html">NASA</a></li>
+                    <li><a href="CNSA.html">CNSA</a></li>
+                    <li><a href="Roscosmos.html">Roscosmos</a></li>
+                    <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                    <li><a href="NASA Mission.html">NASA Missions</a></li>
+                    <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                    <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Cosmic Bodies</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Stars.html">Stars</a></li>
+                    <li><a href="Nebula.html">Nebulae</a></li>
+                    <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                    <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                    <li><a href="Asteroids.html">Asteroids</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Theories</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                    <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                    <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                    <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                    <li><a href="Antimatter.html">Antimatter</a></li>
+                    <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                    <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                    <li><a href="String Theory.html">String Theory</a></li>
+                    <li><a href="Rocket Science.html">Rocket Science</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Paradoxes</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                </ul>
+            </details>
+        </li>
+        <li>
+           <details class="nav-dropdown">
+               <summary>Black Holes</summary>
+               <ul class="dropdown-menu">
+                   <li><a href="Black Hole.html">Black Holes</a></li>
+                   <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                   <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+               </ul>
+           </details>
+        </li>
+        <li><a href="About Us.html">About Us</a></li>
+    </ul>
+</nav>
+
+<script>
+    document.querySelectorAll(".nav-links > li").forEach(item => {
+        const dropdown = item.querySelector("details.nav-dropdown");
+        if (!dropdown) return;
+        item.addEventListener("mouseenter", () => { dropdown.open = true; });
+        item.addEventListener("mouseleave", () => { dropdown.open = false; });
+    });
+</script>
+
+<aside class="planet-nav" aria-label="Planet sections">
+    <a href="#mercury" title="Go to Mercury">
+        <span class="planet-nav-dot" aria-hidden="true"></span>
+        <span class="planet-nav-label">Mercury</span>
+    </a>
+    <a href="#venus" title="Go to Venus">
+        <span class="planet-nav-dot" aria-hidden="true"></span>
+        <span class="planet-nav-label">Venus</span>
+    </a>
+    <a href="#earth" title="Go to Earth">
+        <span class="planet-nav-dot" aria-hidden="true"></span>
+        <span class="planet-nav-label">Earth</span>
+    </a>
+    <a href="#mars" title="Go to Mars">
+        <span class="planet-nav-dot" aria-hidden="true"></span>
+        <span class="planet-nav-label">Mars</span>
+    </a>
+    <a href="#jupiter" title="Go to Jupiter">
+        <span class="planet-nav-dot" aria-hidden="true"></span>
+        <span class="planet-nav-label">Jupiter</span>
+    </a>
+    <a href="#saturn" title="Go to Saturn">
+        <span class="planet-nav-dot" aria-hidden="true"></span>
+        <span class="planet-nav-label">Saturn</span>
+    </a>
+    <a href="#uranus" title="Go to Uranus">
+        <span class="planet-nav-dot" aria-hidden="true"></span>
+        <span class="planet-nav-label">Uranus</span>
+    </a>
+    <a href="#neptune" title="Go to Neptune">
+        <span class="planet-nav-dot" aria-hidden="true"></span>
+        <span class="planet-nav-label">Neptune</span>
+    </a>
+</aside>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h1>2. THE PLANETS</h1>
+
+    <p>THE PLANETS · THE EIGHT WONDERS OF OUR SOLAR SYSTEM</p>
+
+    <!-- MERCURY -->
+
+    <div class="mercury-section planet-section" id="mercury">
+
+        <h2 class="mercury-title">1. MERCURY</h2>
+
+        <!-- REAL 3D PLANET -->
+
+        <div id="mercury-container"></div>
+
+        <div class="mercury-shadow"></div>
+
+    </div>
+
+</section>
+
+<!-- MERCURY FACTS -->
+<section class="facts-section">
+
+    <h2 class="facts-title">☀ Amazing Facts About Mercury</h2>
+
+    <p class="facts-intro">
+        Mercury is not just a small planet. Despite being small, its revolution around the Sun is the fastest, therefore having the fastest year of all the planets!
+    </p>
+
+    <div class="facts-card">
+
+        <ul>
+
+            <li>
+                <strong>Mercury's Age:</strong>
+                Mercury is approximately 4.6 billion years old!
+            </li>
+
+            <li>
+                <strong>Size:</strong>
+                Mercury has a diameter of approximately 4,880 kilometers,
+                making it about 1.6 times smaller than Earth.
+            </li>
+
+            <li>
+                <strong>Temperature:</strong>
+                In daytime it reaches around 430 °C, while at nighttime, it drops to −180 °C.
+            </li>
+
+            <li>
+                <strong>Composition:</strong>
+                Mercury is made mainly of a large metallic core rich in iron, surrounded by a silicate mantle.
+            </li>
+
+            <li>
+                <strong>Distance from Sun:</strong>
+                It is approximately 58 million kilometres away from the Sun.
+            </li>
+
+            <li>
+                <strong>Hidden Ice Inside:</strong>
+                Despite being the closest planet to the Sun, polar craters shield shadowed areas that trap water ice!
+            </li>
+
+            <li>
+                <strong>Long Day:</strong>
+                One solar day on Mercury is 176 Earth days long!
+            </li>
+
+            <li>
+                <strong>No Moons:</strong>
+                Mercury is one of only two planets in the solar system that do not have moons.
+            </li>
+
+            <li>
+                <strong>Cratered Surface:</strong>
+                Its rocky, greyish-brown surface is heavily scarred by impact craters, much like Earth's Moon.
+            </li>
+
+            <li>
+                <strong>Extreme Swings In Temperature:</strong>
+                With almost no atmosphere to trap heat, Mercury experiences the most extreme temperature fluctuations in the solar system!
+            </li>
+
+            <li>
+                <strong>Thin Exosphere:</strong>
+                It has a fragile exosphere composed of oxygen, sodium, hydrogen, helium, and potassium.
+            </li>
+
+            <li>
+                <strong>Original Colour:</strong>
+                The original, true colour of Mercury is a dark, rocky grey.
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- VENUS SECTION -->
+
+<section class="hero" style="min-height: auto; padding-top: 0;">
+
+    <div class="venus-section planet-section" id="venus">
+
+        <h2 class="venus-title">2. VENUS</h2>
+
+        <!-- REAL 3D VENUS -->
+
+        <div id="venus-container"></div>
+
+        <div class="venus-shadow"></div>
+
+    </div>
+
+</section>
+
+<!-- VENUS FACTS -->
+<section class="facts-section">
+
+    <h2 class="facts-title" style="color: #ff6644; text-shadow: 0 0 15px #ff6644;">☁ Amazing Facts About Venus</h2>
+
+    <p class="facts-intro">
+        Venus is Earth's toxic twin. Shrouded in thick, swirling sulfuric acid clouds, it holds the title of the hottest planet in the solar system!
+    </p>
+
+    <div class="facts-card" style="border-color: rgba(255,102,68,0.25);">
+
+        <ul>
+
+            <li>
+                <strong>Hottest Planet:</strong>
+                Even though Mercury is closer to the Sun, Venus's runaway greenhouse effect keeps surface temperatures a scorching 465 °C!
+            </li>
+
+            <li>
+                <strong>Super-Rotating Atmosphere:</strong>
+                Venus features winds that circle the planet in just 4 Earth days, whipping the upper cloud deck around at supersonic speeds.
+            </li>
+
+            <li>
+                <strong>Backward Spin:</strong>
+                Venus rotates in the opposite direction to most planets (retrograde rotation), meaning the Sun rises in the west and sets in the east.
+            </li>
+
+            <li>
+                <strong>Crushing Pressure:</strong>
+                The atmospheric pressure on the surface is 92 times that of Earth—equivalent to being nearly 900 meters underwater.
+            </li>
+
+            <li>
+                <strong>Brightest Natural Object:</strong>
+                Often called the "Morning Star" or "Evening Star," Venus is the brightest natural object in the night sky after the Moon.
+            </li>
+
+            <li>
+                <strong>Volcanic World:</strong>
+                Venus is dominated by vast volcanic plains, with over 1,600 major volcanoes shaping its rugged, tortured landscape.
+            </li>
+
+            <li>
+                <strong>Longer Than Its Year:</strong>
+                It takes Venus 243 Earth days to rotate on its axis (one day), but only 225 Earth days to orbit the Sun (one year)!
+            </li>
+
+            <li>
+                <strong>Twin Dimensions:</strong>
+                Often called Earth's twin because of their similar size, mass, and bulk composition (about 12,104 km in diameter).
+            </li>
+
+            <li>
+                <strong>No Moons or Rings:</strong>
+                Like Mercury, Venus has zero moons and no planetary ring system orbiting it.
+            </li>
+
+            <li>
+                <strong>Acid Rain:</strong>
+                Venus has clouds made of corrosive sulfuric acid, though the intense heat evaporates the droplets before they ever hit the ground.
+            </li>
+
+            <li>
+                <strong>Geologically Young Surface:</strong>
+                Cataclysmic global volcanic resurfacing events have completely renewed Venus's surface within the last 500 million years.
+            </li>
+
+            <li>
+                <strong>A Runaway Greenhouse:</strong>
+                Its thick atmosphere is composed of 96.5% carbon dioxide, which traps all incoming solar heat permanently.
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- EARTH FACTS -->
+<section class="planet-showcase planet-section" id="earth" style="--planet-color: #54C7B4;">
+    <h2>3. EARTH</h2>
+    <p>OUR BLUE MARBLE</p>
+    <div class="planet-model-container" id="earth-container"></div>
+</section>
+
+<section class="facts-section" id="earth-facts">
+    <h2 class="facts-title" style="color: #54C7B4; text-shadow: 0 0 15px #54C7B4;">🌍 Amazing Facts About Earth</h2>
+    <p class="facts-intro">
+        Earth is our ocean-covered home: the only world we know of with life on its surface and stable liquid water at the surface.
+    </p>
+    <div class="facts-card" style="border-color: rgba(84,199,180,0.3);">
+        <ul>
+            <li><strong>Age:</strong> Earth formed about 4.54 billion years ago.</li>
+            <li><strong>Size:</strong> Its diameter is about 12,742 kilometers, making it the largest of the four rocky planets.</li>
+            <li><strong>Surface Water:</strong> Oceans cover about 71% of Earth's surface.</li>
+            <li><strong>Atmosphere:</strong> Earth's atmosphere is mostly nitrogen and oxygen, helping protect and support life.</li>
+            <li><strong>Distance from Sun:</strong> Earth orbits an average of about 150 million kilometers from the Sun.</li>
+            <li><strong>A Day:</strong> Earth takes about 23 hours and 56 minutes to rotate once relative to distant stars.</li>
+            <li><strong>A Year:</strong> One trip around the Sun takes about 365.25 days.</li>
+            <li><strong>One Natural Satellite:</strong> The Moon is Earth's only natural satellite.</li>
+            <li><strong>Magnetic Shield:</strong> Earth's magnetic field helps deflect many charged particles from the Sun.</li>
+            <li><strong>Living Planet:</strong> Life exists in environments ranging from deep oceans to high mountain regions.</li>
+            <li><strong>Moving Plates:</strong> Earth's outer shell is divided into tectonic plates that slowly move and reshape the surface.</li>
+            <li><strong>Astronomical Unit:</strong> One astronomical unit (AU) is the average distance from Earth to the Sun, about 150 million kilometers.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- MARS FACTS -->
+<section class="planet-showcase planet-section" id="mars" style="--planet-color: #ff7043;">
+    <h2>4. MARS</h2>
+    <p>THE RED PLANET</p>
+    <div class="planet-model-container" id="mars-container"></div>
+</section>
+
+<section class="facts-section" id="mars-facts">
+    <h2 class="facts-title" style="color: #ff7043; text-shadow: 0 0 15px #ff7043;">🔴 Amazing Facts About Mars</h2>
+    <p class="facts-intro">
+        Mars is a cold, rocky desert world with giant volcanoes, ancient river features, and a thin atmosphere.
+    </p>
+    <div class="facts-card" style="border-color: rgba(255,112,67,0.3);">
+        <ul>
+            <li><strong>Red Planet:</strong> Iron minerals in its dust and rocks oxidize, giving much of the surface its rusty color.</li>
+            <li><strong>Size:</strong> Mars is about 6,779 kilometers in diameter, roughly half Earth's diameter.</li>
+            <li><strong>Temperature:</strong> Its average surface temperature is around −65 °C, though conditions vary widely.</li>
+            <li><strong>Thin Atmosphere:</strong> The atmosphere is mostly carbon dioxide and is far thinner than Earth's.</li>
+            <li><strong>Distance from Sun:</strong> Mars orbits an average of about 228 million kilometers from the Sun.</li>
+            <li><strong>A Day:</strong> A Martian day, called a sol, lasts about 24 hours and 37 minutes.</li>
+            <li><strong>A Year:</strong> Mars takes about 687 Earth days to complete one orbit around the Sun.</li>
+            <li><strong>Two Small Moons:</strong> Phobos and Deimos are Mars's small, irregularly shaped moons.</li>
+            <li><strong>Olympus Mons:</strong> This enormous shield volcano rises about 22 kilometers above the surrounding plains.</li>
+            <li><strong>Water Ice:</strong> Mars has water ice at its poles and beneath parts of its surface; evidence also points to ancient flowing water.</li>
+            <li><strong>Dust Storms:</strong> Regional dust storms can sometimes grow large enough to shroud much of the planet.</li>
+            <li><strong>Exploration:</strong> Robotic orbiters, landers, and rovers have explored Mars to study its geology and search for signs of past habitability.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- JUPITER FACTS -->
+<section class="planet-showcase planet-section" id="jupiter" style="--planet-color: #e6b98a;">
+    <h2>5. JUPITER</h2>
+    <p>THE GAS GIANT</p>
+    <div class="planet-model-container" id="jupiter-container"></div>
+</section>
+
+<section class="facts-section" id="jupiter-facts">
+    <h2 class="facts-title" style="color: #e6b98a; text-shadow: 0 0 15px #e6b98a;">🟠 Amazing Facts About Jupiter</h2>
+    <p class="facts-intro">
+        Jupiter is the solar system's largest planet, a gas giant surrounded by turbulent clouds and a family of diverse moons.
+    </p>
+    <div class="facts-card" style="border-color: rgba(230,185,138,0.3);">
+        <ul>
+            <li><strong>Largest Planet:</strong> Jupiter is about 139,820 kilometers across at its equator.</li>
+            <li><strong>Composition:</strong> It is made mostly of hydrogen and helium and has no solid surface like Earth.</li>
+            <li><strong>Cloud-Top Temperature:</strong> The upper cloud layers average roughly −110 °C.</li>
+            <li><strong>Distance from Sun:</strong> Jupiter orbits an average of about 778 million kilometers from the Sun.</li>
+            <li><strong>Fast Rotation:</strong> Jupiter completes a rotation in just under 10 hours, the shortest day of any planet.</li>
+            <li><strong>A Long Year:</strong> One orbit around the Sun takes about 11.86 Earth years.</li>
+            <li><strong>Great Red Spot:</strong> This giant storm has been observed for centuries and is large enough to contain Earth.</li>
+            <li><strong>Moon System:</strong> Jupiter has many moons, including Ganymede, the largest moon in the solar system.</li>
+            <li><strong>Faint Rings:</strong> Jupiter has a ring system made mostly of small, dark particles.</li>
+            <li><strong>Powerful Magnetosphere:</strong> Its magnetic field is the strongest of any planet in the solar system.</li>
+            <li><strong>Europa's Ocean:</strong> Jupiter's moon Europa has a global salty ocean beneath its icy crust.</li>
+            <li><strong>Cloud Bands:</strong> Strong winds and rapidly rotating cloud layers create Jupiter's distinctive light and dark stripes.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- SATURN FACTS -->
+<section class="planet-showcase planet-section" id="saturn" style="--planet-color: #f4d18c;">
+    <h2>6. SATURN</h2>
+    <p>THE RINGED GIANT</p>
+    <div class="planet-model-container" id="saturn-container"></div>
+</section>
+
+<section class="facts-section" id="saturn-facts">
+    <h2 class="facts-title" style="color: #f4d18c; text-shadow: 0 0 15px #f4d18c;">🪐 Amazing Facts About Saturn</h2>
+    <p class="facts-intro">
+        Saturn is a gas giant best known for its broad, bright rings, which are made from countless pieces of ice and rock.
+    </p>
+    <div class="facts-card" style="border-color: rgba(244,209,140,0.3);">
+        <ul>
+            <li><strong>Size:</strong> Saturn is about 116,460 kilometers across at its equator, making it the second-largest planet.</li>
+            <li><strong>Composition:</strong> Like Jupiter, Saturn is made mostly of hydrogen and helium.</li>
+            <li><strong>Temperature:</strong> Temperatures near the cloud tops average around −140 °C.</li>
+            <li><strong>Distance from Sun:</strong> Saturn orbits an average of about 1.43 billion kilometers from the Sun.</li>
+            <li><strong>A Day:</strong> Saturn rotates in about 10.7 hours, although its thick atmosphere rotates at different speeds.</li>
+            <li><strong>A Year:</strong> One Saturn year lasts about 29.4 Earth years.</li>
+            <li><strong>Ring System:</strong> Its spectacular rings are made mainly of water ice, with pieces ranging from dust-sized grains to larger chunks.</li>
+            <li><strong>Many Moons:</strong> Saturn has a large and varied moon system; Titan is its largest moon.</li>
+            <li><strong>Less Dense Than Water:</strong> Saturn's average density is lower than water's, though the planet has no ocean in which it could float.</li>
+            <li><strong>Polar Hexagon:</strong> A persistent six-sided jet stream circles Saturn's north pole.</li>
+            <li><strong>Enceladus Plumes:</strong> Saturn's moon Enceladus ejects icy water-rich material into space from cracks near its south pole.</li>
+            <li><strong>Rings Are Thin:</strong> Saturn's main rings span a great distance but are generally only tens of meters thick.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- URANUS FACTS -->
+<section class="planet-showcase planet-section" id="uranus" style="--planet-color: #80deea;">
+    <h2>7. URANUS</h2>
+    <p>THE SIDEWAYS ICE GIANT</p>
+    <div class="planet-model-container" id="uranus-container"></div>
+</section>
+
+<section class="facts-section" id="uranus-facts">
+    <h2 class="facts-title" style="color: #80deea; text-shadow: 0 0 15px #80deea;">🔵 Amazing Facts About Uranus</h2>
+    <p class="facts-intro">
+        Uranus is a distant ice giant that rotates on its side, giving it some of the most extreme seasons in the solar system.
+    </p>
+    <div class="facts-card" style="border-color: rgba(128,222,234,0.3);">
+        <ul>
+            <li><strong>Ice Giant:</strong> Uranus is composed largely of hot, dense fluids rich in water, ammonia, and methane beneath its atmosphere.</li>
+            <li><strong>Size:</strong> Its diameter is about 50,724 kilometers.</li>
+            <li><strong>Blue-Green Color:</strong> Methane in the atmosphere absorbs red light, contributing to Uranus's blue-green appearance.</li>
+            <li><strong>Cold Atmosphere:</strong> Its atmosphere reaches extremely low temperatures, with a minimum measured near −224 °C.</li>
+            <li><strong>Distance from Sun:</strong> Uranus orbits an average of about 2.9 billion kilometers from the Sun.</li>
+            <li><strong>Sideways Rotation:</strong> Its axis is tilted about 98 degrees, so it essentially rolls along its orbit.</li>
+            <li><strong>A Day:</strong> Uranus rotates in about 17 hours.</li>
+            <li><strong>A Long Year:</strong> One orbit around the Sun takes about 84 Earth years.</li>
+            <li><strong>Rings:</strong> Uranus has a set of narrow, dark rings.</li>
+            <li><strong>Moon Family:</strong> Uranus has many known moons, most named after characters from works by Shakespeare and Alexander Pope.</li>
+            <li><strong>Extreme Seasons:</strong> Each pole experiences about 42 years of continuous sunlight followed by about 42 years of darkness during Uranus's long orbit.</li>
+            <li><strong>Voyager Visit:</strong> NASA's Voyager 2 spacecraft made the only close flyby of Uranus in 1986.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- NEPTUNE FACTS -->
+<section class="planet-showcase planet-section" id="neptune" style="--planet-color: #668cff;">
+    <h2>8. NEPTUNE</h2>
+    <p>THE DISTANT BLUE WORLD</p>
+    <div class="planet-model-container" id="neptune-container"></div>
+</section>
+
+<section class="facts-section" id="neptune-facts">
+    <h2 class="facts-title" style="color: #668cff; text-shadow: 0 0 15px #668cff;">🔷 Amazing Facts About Neptune</h2>
+    <p class="facts-intro">
+        Neptune is the most distant planet from the Sun, a deep-blue ice giant with supersonic winds and a dynamic atmosphere.
+    </p>
+    <div class="facts-card" style="border-color: rgba(102,140,255,0.3);">
+        <ul>
+            <li><strong>Size:</strong> Neptune is about 49,244 kilometers in diameter, slightly smaller than Uranus.</li>
+            <li><strong>Ice Giant:</strong> Its interior contains hot, dense materials including water, ammonia, and methane.</li>
+            <li><strong>Deep Blue Color:</strong> Methane contributes to Neptune's blue color, though scientists are still studying the exact colors of its atmosphere.</li>
+            <li><strong>Temperature:</strong> Temperatures near the cloud tops average around −200 °C.</li>
+            <li><strong>Distance from Sun:</strong> Neptune orbits an average of about 4.5 billion kilometers from the Sun.</li>
+            <li><strong>A Day:</strong> Neptune rotates in about 16 hours.</li>
+            <li><strong>A Year:</strong> One orbit around the Sun takes about 165 Earth years.</li>
+            <li><strong>Fastest Winds:</strong> Winds in Neptune's atmosphere can exceed 2,000 kilometers per hour.</li>
+            <li><strong>Moon Triton:</strong> Triton, Neptune's largest moon, travels around the planet in the opposite direction to Neptune's rotation.</li>
+            <li><strong>Faint Rings:</strong> Neptune has a faint ring system made of dark material and dust.</li>
+            <li><strong>First by Mathematics:</strong> Astronomers predicted Neptune's position from irregularities in Uranus's orbit before observing it in 1846.</li>
+            <li><strong>Voyager Visit:</strong> Voyager 2 is the only spacecraft to have made a close flyby of Neptune, passing it in 1989.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- MOONS BUTTON -->
+
+<div style="text-align: center; margin-bottom: 60px;">
+    <a href="Moons.html">
+        <button class="space-btn">
+            Learn About The Moons
+        </button>
+    </a>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    Copyright © 2026 CosmoVerse. All rights reserved.
+</footer>
+
+
+<!-- THREE JS LIBRARY -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+
+/* ======================================
+   CREATE REALISTIC MERCURY TEXTURE
+====================================== */
+
+function createMercuryTexture() {
+    const width = 2048;
+    const height = 1024;
+    const colorCanvas = document.createElement("canvas");
+    const bumpCanvas = document.createElement("canvas");
+    colorCanvas.width = bumpCanvas.width = width;
+    colorCanvas.height = bumpCanvas.height = height;
+    const ctx = colorCanvas.getContext("2d");
+    const bumpCtx = bumpCanvas.getContext("2d");
+
+    const base = ctx.createLinearGradient(0, 0, width, height);
+    base.addColorStop(0, "#aaa69e");
+    base.addColorStop(0.28, "#77736d");
+    base.addColorStop(0.58, "#99948a");
+    base.addColorStop(1, "#5e5a56");
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, width, height);
+    bumpCtx.fillStyle = "#888";
+    bumpCtx.fillRect(0, 0, width, height);
+
+    for (let i = 0; i < 18000; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const size = Math.random() * 3 + 0.5;
+        ctx.fillStyle = Math.random() > 0.5
+            ? "rgba(224,218,204,0.1)"
+            : "rgba(25,22,20,0.12)";
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    function drawCrater(x, y, radius, basin) {
+        const crater = ctx.createRadialGradient(
+            x - radius * 0.28, y - radius * 0.28, radius * 0.12,
+            x, y, radius
+        );
+        crater.addColorStop(0, basin ? "#4c4946" : "#4d4a47");
+        crater.addColorStop(0.48, basin ? "#65615c" : "#69655f");
+        crater.addColorStop(0.76, "#aaa49a");
+        crater.addColorStop(0.88, "#d0c9bc");
+        crater.addColorStop(1, "#77726c");
+        ctx.fillStyle = crater;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        const relief = bumpCtx.createRadialGradient(
+            x - radius * 0.08, y - radius * 0.08, radius * 0.22,
+            x, y, radius
+        );
+        relief.addColorStop(0, "#555");
+        relief.addColorStop(0.58, "#686868");
+        relief.addColorStop(0.8, "#c8c8c8");
+        relief.addColorStop(0.9, "#f0f0f0");
+        relief.addColorStop(1, "#777");
+        bumpCtx.fillStyle = relief;
+        bumpCtx.beginPath();
+        bumpCtx.arc(x, y, radius, 0, Math.PI * 2);
+        bumpCtx.fill();
+
+        if (basin) {
+            for (let ray = 0; ray < 9; ray++) {
+                const angle = Math.random() * Math.PI * 2;
+                const length = radius * (1.3 + Math.random() * 1.8);
+                ctx.strokeStyle = "rgba(207,200,187,0.2)";
+                ctx.lineWidth = Math.max(1, radius * 0.035);
+                ctx.beginPath();
+                ctx.moveTo(x + Math.cos(angle) * radius * 0.8, y + Math.sin(angle) * radius * 0.8);
+                ctx.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
+                ctx.stroke();
+            }
+        }
+    }
+
+    for (let i = 0; i < 1900; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const radius = Math.random() < 0.08
+            ? Math.random() * 18 + 12
+            : Math.random() * 6 + 1.5;
+        drawCrater(x, y, radius, false);
+    }
+
+    drawCrater(width * 0.68, height * 0.53, 78, true);
+    drawCrater(width * 0.3, height * 0.34, 48, true);
+    drawCrater(width * 0.48, height * 0.78, 36, true);
+
+    const colorTexture = new THREE.CanvasTexture(colorCanvas);
+    colorTexture.colorSpace = THREE.SRGBColorSpace;
+    colorTexture.anisotropy = 8;
+    const bumpTexture = new THREE.CanvasTexture(bumpCanvas);
+    bumpTexture.anisotropy = 8;
+    return { color: colorTexture, bump: bumpTexture };
+
+}
+
+
+/* ======================================
+   CREATE VIBRANT RED & YELLOW VENUS TEXTURE
+   (Stripped of pale yellow/brown tones, infused with deep red, fiery orange, and bright yellow volcanic haze)
+====================================== */
+
+function createVenusTexture() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2048;
+    canvas.height = 1024;
+    const ctx = canvas.getContext("2d");
+
+    const base = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    base.addColorStop(0, "#d5bc83");
+    base.addColorStop(0.48, "#a9824f");
+    base.addColorStop(1, "#dfc993");
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < 1500; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const tint = Math.random() > 0.5
+            ? "rgba(255,238,188,0.2)"
+            : "rgba(93,60,30,0.16)";
+        ctx.strokeStyle = tint;
+        ctx.lineWidth = Math.random() * 8 + 2;
+        ctx.beginPath();
+        ctx.ellipse(x, y, Math.random() * 160 + 50, Math.random() * 24 + 6, (Math.random() - 0.5) * 0.4, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+}
+
+function createVenusCloudsTexture() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2048;
+    canvas.height = 1024;
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < 1400; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const rx = Math.random() * 160 + 40;
+        const ry = Math.random() * 35 + 10;
+
+        ctx.fillStyle = Math.random() > 0.5
+            ? "rgba(255,245,210,0.1)"
+            : "rgba(101,75,43,0.08)";
+        ctx.beginPath();
+        ctx.ellipse(x, y, rx, ry, (Math.random() - 0.5) * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+}
+
+
+/* ======================================
+   BUILD MERCURY 3D SCENE
+====================================== */
+
+const mercuryContainer = document.getElementById("mercury-container");
+const mercuryScene = new THREE.Scene();
+
+const mercuryCamera = new THREE.PerspectiveCamera(
+    45,
+    mercuryContainer.clientWidth / mercuryContainer.clientHeight,
+    0.1,
+    100
+);
+mercuryCamera.position.z = 4.2;
+
+const mercuryRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+mercuryRenderer.setSize(mercuryContainer.clientWidth, mercuryContainer.clientHeight);
+mercuryRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+mercuryRenderer.outputColorSpace = THREE.SRGBColorSpace;
+mercuryRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+mercuryRenderer.toneMappingExposure = 1.15;
+mercuryContainer.appendChild(mercuryRenderer.domElement);
+
+const mercuryGeometry = new THREE.SphereGeometry(1.25, 128, 128);
+const mercuryTextures = createMercuryTexture();
+const mercuryMaterial = new THREE.MeshStandardMaterial({
+    map: mercuryTextures.color,
+    roughness: 0.98,
+    metalness: 0.02,
+    bumpMap: mercuryTextures.bump,
+    bumpScale: 0.075
+});
+
+const mercury = new THREE.Mesh(mercuryGeometry, mercuryMaterial);
+mercuryScene.add(mercury);
+
+mercuryScene.add(new THREE.AmbientLight(0x9ca8bd, 0.38));
+const mercurySunlight = new THREE.DirectionalLight(0xffead1, 2.8);
+mercurySunlight.position.set(5, 2, 4);
+mercuryScene.add(mercurySunlight);
+
+const mercuryFillLight = new THREE.DirectionalLight(0x7d8798, 0.18);
+mercuryFillLight.position.set(-4, -1, -3);
+mercuryScene.add(mercuryFillLight);
+
+
+/* ======================================
+   BUILD VENUS 3D SCENE
+====================================== */
+
+const venusContainer = document.getElementById("venus-container");
+const venusScene = new THREE.Scene();
+
+const venusCamera = new THREE.PerspectiveCamera(
+    45,
+    venusContainer.clientWidth / venusContainer.clientHeight,
+    0.1,
+    100
+);
+venusCamera.position.z = 4.2;
+
+const venusRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+venusRenderer.setSize(venusContainer.clientWidth, venusContainer.clientHeight);
+venusRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+venusRenderer.outputColorSpace = THREE.SRGBColorSpace;
+venusRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+venusRenderer.toneMappingExposure = 1.3;
+venusContainer.appendChild(venusRenderer.domElement);
+
+// Venus Surface
+const venusGeometry = new THREE.SphereGeometry(1.25, 128, 128);
+const venusMaterial = new THREE.MeshStandardMaterial({
+    map: createVenusTexture(),
+    roughness: 0.75,
+    metalness: 0.1
+});
+const venus = new THREE.Mesh(venusGeometry, venusMaterial);
+venusScene.add(venus);
+
+// Venus Atmosphere Cloud Layer
+const venusCloudGeometry = new THREE.SphereGeometry(1.28, 128, 128);
+const venusCloudMaterial = new THREE.MeshStandardMaterial({
+    map: createVenusCloudsTexture(),
+    transparent: true,
+    opacity: 0.65,
+    blending: THREE.AdditiveBlending
+});
+const venusClouds = new THREE.Mesh(venusCloudGeometry, venusCloudMaterial);
+venusScene.add(venusClouds);
+
+venusScene.add(new THREE.AmbientLight(0xff8866, 0.8));
+const venusSunlight = new THREE.DirectionalLight(0xffaa44, 3.5);
+venusSunlight.position.set(5, 2, 4);
+venusScene.add(venusSunlight);
+
+const venusAtmosphereGlow = new THREE.DirectionalLight(0xff3300, 0.7);
+venusAtmosphereGlow.position.set(-5, -1, -3);
+venusScene.add(venusAtmosphereGlow);
+
+function createPlanetTexture(config) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2048;
+    canvas.height = 1024;
+    const ctx = canvas.getContext("2d");
+    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    gradient.addColorStop(0, config.highlight);
+    gradient.addColorStop(0.5, config.base);
+    gradient.addColorStop(1, config.shadow);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    if (config.continents) {
+        const landmasses = [
+            [[0.08,0.2],[0.12,0.12],[0.2,0.1],[0.25,0.16],[0.29,0.22],[0.28,0.3],[0.24,0.34],[0.23,0.43],[0.19,0.48],[0.16,0.4],[0.13,0.38],[0.11,0.3]],
+            [[0.23,0.48],[0.28,0.51],[0.3,0.59],[0.28,0.69],[0.25,0.78],[0.23,0.88],[0.2,0.82],[0.19,0.7],[0.17,0.62],[0.19,0.54]],
+            [[0.44,0.18],[0.49,0.15],[0.54,0.19],[0.58,0.25],[0.56,0.34],[0.53,0.4],[0.5,0.48],[0.48,0.57],[0.45,0.55],[0.43,0.47],[0.4,0.4],[0.41,0.31]],
+            [[0.52,0.48],[0.58,0.5],[0.61,0.57],[0.59,0.67],[0.56,0.78],[0.52,0.82],[0.49,0.72],[0.48,0.61]],
+            [[0.68,0.19],[0.75,0.15],[0.84,0.18],[0.89,0.24],[0.87,0.33],[0.81,0.38],[0.77,0.35],[0.73,0.41],[0.68,0.36],[0.66,0.27]],
+            [[0.85,0.58],[0.9,0.57],[0.93,0.63],[0.91,0.72],[0.87,0.74],[0.84,0.67]]
+        ];
+        landmasses.forEach((points, index) => {
+            ctx.beginPath();
+            points.forEach(([x, y], pointIndex) => {
+                const px = x * canvas.width;
+                const py = y * canvas.height;
+                if (pointIndex === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            });
+            ctx.closePath();
+            ctx.fillStyle = config.continents[index % config.continents.length];
+            ctx.fill();
+            ctx.strokeStyle = "rgba(30,75,43,0.55)";
+            ctx.lineWidth = 5;
+            ctx.stroke();
+        });
+        ctx.fillStyle = "#e9f4f2";
+        ctx.fillRect(0, 0, canvas.width, 22);
+        ctx.fillRect(0, canvas.height - 22, canvas.width, 22);
+    }
+
+    if (config.bands) {
+        const bandHeight = canvas.height / config.bands.length;
+        config.bands.forEach((color, index) => {
+            const y = index * bandHeight;
+            const curve = Math.sin(index * 2.1) * 16;
+            const band = ctx.createLinearGradient(0, y, 0, y + bandHeight);
+            band.addColorStop(0, "rgba(20,15,12,0.22)");
+            band.addColorStop(0.18, color);
+            band.addColorStop(0.52, config.base);
+            band.addColorStop(0.82, color);
+            band.addColorStop(1, "rgba(20,15,12,0.18)");
+            ctx.fillStyle = band;
+            ctx.beginPath();
+            ctx.moveTo(0, y + curve);
+            for (let x = 0; x <= canvas.width; x += 32) {
+                ctx.lineTo(x, y + curve + Math.sin(x * 0.012 + index) * 9);
+            }
+            for (let x = canvas.width; x >= 0; x -= 32) {
+                ctx.lineTo(x, y + bandHeight + curve + Math.sin(x * 0.009 + index * 2) * 12);
+            }
+            ctx.closePath();
+            ctx.fill();
+        });
+    }
+
+    if (config.craters) {
+        for (let i = 0; i < 520; i++) {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            const radius = Math.random() * 18 + 2;
+            const crater = ctx.createRadialGradient(
+                x - radius * 0.25, y - radius * 0.25, radius * 0.15,
+                x, y, radius
+            );
+            crater.addColorStop(0, "rgba(70,32,25,0.55)");
+            crater.addColorStop(0.62, "rgba(100,45,30,0.28)");
+            crater.addColorStop(0.84, "rgba(255,176,112,0.45)");
+            crater.addColorStop(1, "rgba(95,40,28,0.08)");
+            ctx.fillStyle = crater;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    if (config.greatRedSpot) {
+        const [x, y, radius] = config.greatRedSpot;
+        const storm = ctx.createRadialGradient(x, y, radius * 0.12, x, y, radius);
+        storm.addColorStop(0, "#a94e37");
+        storm.addColorStop(0.65, "#b95e43");
+        storm.addColorStop(1, "rgba(176,82,57,0)");
+        ctx.fillStyle = storm;
+        ctx.beginPath();
+        ctx.ellipse(x, y, radius, radius * 0.48, -0.08, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    if (config.surfaceNoise) {
+        for (let i = 0; i < 18000; i++) {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            const radius = Math.random() * 3 + 0.5;
+            ctx.fillStyle = Math.random() > 0.5
+                ? "rgba(255,218,170,0.09)"
+                : "rgba(35,15,12,0.12)";
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+}
+
+function createEarthCloudTexture() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 2048;
+    canvas.height = 1024;
+    const ctx = canvas.getContext("2d");
+
+    for (let i = 0; i < 900; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        ctx.fillStyle = "rgba(255,255,255,0.12)";
+        ctx.beginPath();
+        ctx.ellipse(x, y, Math.random() * 50 + 14, Math.random() * 8 + 2, (Math.random() - 0.5) * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+}
+
+function createPlanetModel(config) {
+    const container = document.getElementById(config.id + "-container");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+    );
+    camera.position.z = config.cameraDistance || 4.5;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    container.appendChild(renderer.domElement);
+
+    const planet = new THREE.Mesh(
+        new THREE.SphereGeometry(config.radius || 1.25, 96, 96),
+        new THREE.MeshStandardMaterial({
+            map: createPlanetTexture(config.texture),
+            roughness: config.roughness || 0.94,
+            metalness: 0.02
+        })
+    );
+    scene.add(planet);
+
+    let clouds = null;
+    if (config.clouds) {
+        clouds = new THREE.Mesh(
+            new THREE.SphereGeometry(1.28, 96, 96),
+            new THREE.MeshStandardMaterial({
+                map: createEarthCloudTexture(),
+                transparent: true,
+                opacity: 0.7,
+                depthWrite: false,
+                side: THREE.DoubleSide
+            })
+        );
+        scene.add(clouds);
+    }
+
+    let rings = null;
+    if (config.rings) {
+        const ringCanvas = document.createElement("canvas");
+        ringCanvas.width = 512;
+        ringCanvas.height = 512;
+        const ringContext = ringCanvas.getContext("2d");
+        for (let i = 0; i < 110; i++) {
+            const radius = 30 + i * 2.1;
+            if (Math.random() < 0.22) continue;
+            ringContext.beginPath();
+            ringContext.arc(256, 256, radius, 0, Math.PI * 2);
+            ringContext.strokeStyle = i % 3 === 0
+                ? "rgba(255,245,220,0.8)"
+                : "rgba(90,72,48,0.56)";
+            ringContext.lineWidth = Math.random() * 2.4 + 0.6;
+            ringContext.stroke();
+        }
+        const ringTexture = new THREE.CanvasTexture(ringCanvas);
+        ringTexture.colorSpace = THREE.SRGBColorSpace;
+        rings = new THREE.Mesh(
+            new THREE.RingGeometry(config.rings.inner, config.rings.outer, 128),
+            new THREE.MeshStandardMaterial({
+                map: ringTexture,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.88,
+                roughness: 0.9
+            })
+        );
+        rings.rotation.x = config.rings.tilt;
+        scene.add(rings);
+    }
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.42));
+    const sunlight = new THREE.DirectionalLight(0xffffff, 2.7);
+    sunlight.position.set(5, 3, 5);
+    scene.add(sunlight);
+    const fillLight = new THREE.DirectionalLight(config.fillColor || 0x7899bb, 0.18);
+    fillLight.position.set(-5, -2, -4);
+    scene.add(fillLight);
+
+    return {
+        container,
+        scene,
+        camera,
+        renderer,
+        planet,
+        clouds,
+        rotationSpeed: config.rotationSpeed,
+        cloudRotationSpeed: config.cloudRotationSpeed || 0,
+        rings
+    };
+}
+
+const planetModels = [
+    createPlanetModel({
+        id: "earth",
+        clouds: true,
+        rotationSpeed: 0.002,
+        cloudRotationSpeed: 0.0025,
+        texture: {
+            base: "#1468a8",
+            highlight: "#42b8d5",
+            shadow: "#08234d",
+            continents: ["#548d49", "#8d9a55", "#b9a875"]
+        }
+    }),
+    createPlanetModel({
+        id: "mars",
+        rotationSpeed: 0.0018,
+        texture: {
+            base: "#bd4b2d",
+            highlight: "#ed8853",
+            shadow: "#54231f",
+            surfaceNoise: true,
+            craters: true
+        }
+    }),
+    createPlanetModel({
+        id: "jupiter",
+        rotationSpeed: 0.0015,
+        texture: {
+            base: "#c89062",
+            highlight: "#f0d1a0",
+            shadow: "#704331",
+            greatRedSpot: [1450, 610, 135],
+            bands: ["#d9b78c", "#9d684d", "#e7c99e", "#a66d50", "#f0d5a5", "#8b5744", "#d8ad7e", "#9c624a"]
+        }
+    }),
+    createPlanetModel({
+        id: "saturn",
+        cameraDistance: 5.3,
+        rotationSpeed: 0.0014,
+        rings: { inner: 1.55, outer: 2.25, color: "#d8c49c", opacity: 0.78, tilt: 1.12 },
+        texture: {
+            base: "#c5a873",
+            highlight: "#f0d9a3",
+            shadow: "#70583e",
+            bands: ["#e2cb98", "#b69a68", "#e8d4a7", "#ad8d5d", "#d9c18d", "#9f8157"]
+        }
+    }),
+    createPlanetModel({
+        id: "uranus",
+        cameraDistance: 4.7,
+        rotationSpeed: 0.0013,
+        rings: { inner: 1.48, outer: 1.75, color: "#8bbfc4", opacity: 0.42, tilt: 0.18 },
+        texture: {
+            base: "#66c4cb",
+            highlight: "#a7e8e4",
+            shadow: "#256c83",
+            bands: ["#b2e9df", "#66bbc5", "#9bdcd7", "#4d9cab"]
+        }
+    }),
+    createPlanetModel({
+        id: "neptune",
+        rotationSpeed: 0.0017,
+        texture: {
+            base: "#2458ca",
+            highlight: "#568df3",
+            shadow: "#101e75",
+            bands: ["#4883ec", "#2149b3", "#3973df", "#1a3b9c", "#5b91ed"]
+        }
+    })
+];
+
+
+/* ======================================
+   ANIMATION LOOP
+====================================== */
+
+function animate() {
+    requestAnimationFrame(animate);
+
+    // Mercury Rotation & Tilt
+    mercury.rotation.y += 0.0025;
+    mercury.rotation.z = 0.06;
+
+    // Venus Rotation (Retrograde/Slower) & Cloud drift
+    venus.rotation.y -= 0.001;
+    venus.rotation.z = 0.03;
+    venusClouds.rotation.y -= 0.0018;
+
+    mercuryRenderer.render(mercuryScene, mercuryCamera);
+    venusRenderer.render(venusScene, venusCamera);
+
+    planetModels.forEach(model => {
+        model.planet.rotation.y += model.rotationSpeed;
+        if (model.clouds) {
+            model.clouds.rotation.y += model.cloudRotationSpeed;
+        }
+        model.renderer.render(model.scene, model.camera);
+    });
+}
+
+animate();
+
+
+/* ======================================
+   RESPONSIVE RESIZING
+====================================== */
+
+window.addEventListener("resize", () => {
+    // Resize Mercury
+    const mWidth = mercuryContainer.clientWidth;
+    const mHeight = mercuryContainer.clientHeight;
+    mercuryCamera.aspect = mWidth / mHeight;
+    mercuryCamera.updateProjectionMatrix();
+    mercuryRenderer.setSize(mWidth, mHeight);
+
+    // Resize Venus
+    const vWidth = venusContainer.clientWidth;
+    const vHeight = venusContainer.clientHeight;
+    venusCamera.aspect = vWidth / vHeight;
+    venusCamera.updateProjectionMatrix();
+    venusRenderer.setSize(vWidth, vHeight);
+
+    planetModels.forEach(model => {
+        const width = model.container.clientWidth;
+        const height = model.container.clientHeight;
+        model.camera.aspect = width / height;
+        model.camera.updateProjectionMatrix();
+        model.renderer.setSize(width, height);
+    });
+});
+
+</script>
+
+</body>
+</html>

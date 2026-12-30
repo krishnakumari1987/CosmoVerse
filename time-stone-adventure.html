@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Restore distorted timelines in this Marvel-inspired Time Stone puzzle adventure.">
+    <title>CosmoVerse | Time Stone Adventure</title>
+    <link rel="stylesheet" href="time-stone.css">
+    <script src="time-stone.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="topbar">
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <p>Sanctum Timeline Division</p>
+        </header>
+
+        <section class="game-layout" aria-label="Time Stone Adventure game">
+            <aside class="mission-panel">
+                <p class="eyebrow">Marvel-inspired mission</p>
+                <h1>Time Stone<br><em>Adventure</em></h1>
+                <p class="mission-copy">The timeline has fractured. Arrange each set of events in the correct order before the reality split becomes permanent.</p>
+
+                <div class="timeline-progress" aria-label="Timeline progress">
+                    <span id="progressLabel">Timeline 1 / 3</span>
+                    <div class="progress-track"><i id="progressFill"></i></div>
+                </div>
+
+                <div class="stone-stats">
+                    <div>
+                        <span>Time energy</span>
+                        <strong id="energy">3</strong>
+                    </div>
+                    <div>
+                        <span>Stones secured</span>
+                        <strong id="score">0 / 3</strong>
+                    </div>
+                </div>
+
+                <p id="missionStatus" class="mission-status" role="status" aria-live="polite">Study the clues and place the events in chronological order.</p>
+                <button id="rewindButton" class="rewind-button" type="button">⟲ Rewind timeline</button>
+                <button id="resetButton" class="reset-button" type="button">Restart adventure</button>
+            </aside>
+
+            <section class="timeline-panel">
+                <div class="timeline-heading">
+                    <div>
+                        <span id="timelineNumber" class="timeline-number">Timeline 01</span>
+                        <h2 id="timelineName">The New York Incursion</h2>
+                    </div>
+                    <span id="difficulty" class="difficulty">Temporal scan: standard</span>
+                </div>
+
+                <div class="timeline-line" aria-hidden="true"></div>
+                <div id="eventList" class="event-list"></div>
+
+                <div class="panel-actions">
+                    <p id="hintText" class="hint-text">Hint: A plan is formed before the final strike.</p>
+                    <button id="submitButton" class="submit-button" type="button">Restore timeline →</button>
+                </div>
+            </section>
+        </section>
+    </main>
+    <p class="copyright">Fan-made experience inspired by Marvel heroes. Not affiliated with or endorsed by Marvel.</p>
+</body>
+</html>

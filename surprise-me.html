@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Let CosmoVerse choose a random astronomy article, explorer, or game for you.">
+    <meta name="theme-color" content="#070b1a">
+    <title>Surprise Me | CosmoVerse</title>
+    <link rel="stylesheet" href="surprise-me.css">
+    <script src="site-content.js" defer></script>
+    <script src="surprise-me.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <main class="surprise-shell">
+        <a class="back-link" href="Home.html">← Back to CosmoVerse</a>
+        <section class="surprise-card" aria-labelledby="page-title">
+            <p class="eyebrow">A random cosmic discovery</p>
+            <h1 id="page-title">Surprise me</h1>
+            <p class="intro">Not sure where to go next? Let the universe pick.</p>
+
+            <article class="discovery" aria-live="polite">
+                <span class="discovery-category" id="discovery-category">Exploring...</span>
+                <h2 id="discovery-title">Finding your next destination</h2>
+                <p id="discovery-description">A new topic, interactive explorer, or game is on its way.</p>
+                <a class="visit-link" id="discovery-link" href="Home.html">Explore this discovery <span aria-hidden="true">→</span></a>
+            </article>
+
+            <button class="surprise-button" id="surprise-button" type="button">Surprise me again <span aria-hidden="true">✨</span></button>
+        </section>
+    </main>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

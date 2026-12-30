@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore an interactive zoomable map from the Solar System to the observable universe.">
+    <title>CosmoVerse | Interactive Solar System Map</title>
+    <link rel="stylesheet" href="solar-system-map.css">
+    <script src="solar-system-map.js" defer></script>
+    <script src="mission-tracker.js" data-mission-id="solar-map" defer></script>
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <nav aria-label="Main navigation">
+            <a href="Home.html">Home</a>
+            <a href="Solar System.html">The Sun</a>
+            <a class="current-link" href="solar-system-map.html" aria-current="page">Solar System Map</a>
+                    <a href="paradoxes.html">Paradoxes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Our Solar System · Explore the neighbourhood</p>
+            <h1 id="page-title">Interactive Solar System Map</h1>
+            <p class="intro-copy">Choose a world to reveal its scale, orbit, and a few key facts. Zoom outward from the planets through the Solar System, the Milky Way, and all the way to the observable universe.</p>
+        </section>
+
+        <section class="map-layout" aria-label="Solar System explorer">
+            <div class="map-panel">
+                <div class="map-toolbar">
+                    <p class="map-caption">Schematic view · cosmic distances, sizes, and speeds are not to scale</p>
+                    <button class="motion-button" id="motion-toggle" type="button" aria-pressed="false">Pause orbits</button>
+                </div>
+                <section class="guided-journey" aria-labelledby="journey-heading">
+                    <div class="journey-header">
+                        <div>
+                            <p class="eyebrow">Guided journey</p>
+                            <h2 id="journey-heading">From Earth to the cosmic horizon</h2>
+                        </div>
+                        <span class="journey-counter" id="journey-counter">Ready · 10 stops</span>
+                    </div>
+                    <p class="journey-stop-title" id="journey-stop-title">Ready for launch</p>
+                    <p class="journey-copy" id="journey-copy" aria-live="polite">Travel outward from our planetary neighborhood, one scale at a time. Each stop updates the map and shares a short field note.</p>
+                    <progress class="journey-progress" id="journey-progress" max="10" value="0" aria-label="Guided journey progress" aria-valuetext="Journey not started"></progress>
+                    <div class="journey-footer">
+                        <a class="journey-topic-link" id="journey-topic-link" href="#" hidden>Explore related reading ↗</a>
+                        <div class="journey-actions">
+                            <button class="journey-button" id="journey-previous" type="button" disabled>Previous stop</button>
+                            <button class="journey-button primary" id="journey-next" type="button">Start journey</button>
+                        </div>
+                    </div>
+                </section>
+                <div class="map-controls" id="map-filters" role="group" aria-label="Filter Solar System bodies"></div>
+                <div class="zoom-control">
+                    <div class="zoom-heading">
+                        <label for="zoom-slider">Zoom out from the planets to the observable universe</label>
+                        <output id="zoom-value" for="zoom-slider">Planetary system</output>
+                    </div>
+                    <input id="zoom-slider" type="range" min="0" max="9" step="1" value="0"
+                           aria-valuetext="Planetary system">
+                    <div class="zoom-stops" aria-hidden="true">
+                        <span>Planets</span>
+                        <span>Asteroid</span>
+                        <span>Kuiper</span>
+                        <span>Oort</span>
+                        <span>Stars</span>
+                        <span>Milky Way</span>
+                        <span>Local Group</span>
+                        <span>Laniakea</span>
+                        <span>Cosmic web</span>
+                        <span>Universe</span>
+                    </div>
+                    <p class="zoom-description" id="zoom-description" aria-live="polite">Start with the planetary orbits and zoom outward through the Solar System and beyond.</p>
+                </div>
+                <div class="solar-map" id="solar-map" data-zoom="0" aria-label="Interactive map from the planets to the observable universe">
+                    <div class="starfield" aria-hidden="true"></div>
+                    <div class="cosmic-scene nearby-stars-system" aria-hidden="true">
+                        <span class="nearby-star star-sun"></span>
+                        <span class="nearby-star star-alpha-centauri"></span>
+                        <span class="nearby-star star-sirius"></span>
+                        <span class="nearby-star star-epsilon-eridani"></span>
+                        <span class="nearby-star star-procyon"></span>
+                        <span class="nearby-star star-tau-ceti"></span>
+                        <span class="nearby-star star-barnard"></span>
+                        <span class="cosmic-scene-label">SOLAR NEIGHBORHOOD</span>
+                        <span class="cosmic-scene-note">Nearby stars · positions schematic</span>
+                    </div>
+                    <div class="cosmic-scene milky-way-system" aria-hidden="true">
+                        <svg class="milky-way-spiral" viewBox="0 0 600 240">
+                            <ellipse class="galaxy-disc" cx="300" cy="120" rx="286" ry="104"/>
+                            <g class="spiral-arms">
+                                <path d="M300 120 C337 84 380 87 411 56 C439 27 412 10 384 27 C359 43 375 62 396 53"/>
+                                <path d="M300 120 C263 84 220 87 189 56 C161 27 188 10 216 27 C241 43 225 62 204 53"/>
+                                <path d="M300 120 C263 156 220 153 189 184 C161 213 188 230 216 213 C241 197 225 178 204 187"/>
+                                <path d="M300 120 C337 156 380 153 411 184 C439 213 412 230 384 213 C359 197 375 178 396 187"/>
+                            </g>
+                            <g class="galaxy-stars">
+                                <circle cx="92" cy="94" r="2"/><circle cx="134" cy="152" r="1.5"/>
+                                <circle cx="169" cy="78" r="1.6"/><circle cx="228" cy="185" r="1.4"/>
+                                <circle cx="250" cy="49" r="1.5"/><circle cx="346" cy="53" r="1.6"/>
+                                <circle cx="420" cy="119" r="1.8"/><circle cx="467" cy="79" r="1.5"/>
+                                <circle cx="502" cy="150" r="1.7"/><circle cx="391" cy="198" r="1.4"/>
+                                <circle cx="112" cy="180" r="1.4"/><circle cx="290" cy="37" r="1.7"/>
+                                <circle cx="532" cy="99" r="1.5"/><circle cx="192" cy="126" r="1.3"/>
+                            </g>
+                        </svg>
+                        <span class="cosmic-scene-label">MILKY WAY</span>
+                    </div>
+                    <div class="cosmic-scene local-group-system" aria-hidden="true">
+                        <span class="galaxy-marker milky-way-galaxy"></span>
+                        <span class="galaxy-marker andromeda-galaxy"></span>
+                        <span class="galaxy-marker triangulum-galaxy"></span>
+                        <span class="galaxy-marker large-magellanic-cloud"></span>
+                        <span class="galaxy-marker small-magellanic-cloud"></span>
+                        <span class="galaxy-marker ngc-6822-galaxy"></span>
+                        <span class="galaxy-marker ic-1613-galaxy"></span>
+                        <span class="galaxy-marker leo-i-galaxy"></span>
+                        <span class="cosmic-scene-label">LOCAL GROUP</span>
+                        <span class="cosmic-scene-note">Representative members · not to scale</span>
+                    </div>
+                    <div class="cosmic-scene laniakea-system" aria-hidden="true">
+                        <svg class="large-scale-structure laniakea-structure" viewBox="0 0 400 400">
+                            <g class="filaments">
+                                <path d="M36 288 C92 260 111 226 163 226 S244 198 285 146 S333 110 365 82"/>
+                                <path d="M48 112 C106 139 126 186 163 226 S226 279 264 322"/>
+                                <path d="M163 226 C187 185 214 158 262 151 S326 177 358 211"/>
+                                <path d="M163 226 C122 255 103 300 78 343"/>
+                                <path d="M262 151 C250 105 276 72 301 44"/>
+                            </g>
+                            <g class="cluster-nodes">
+                                <circle cx="163" cy="226" r="13"/>
+                                <circle cx="262" cy="151" r="11"/>
+                                <circle cx="78" cy="343" r="7"/>
+                                <circle cx="365" cy="82" r="8"/>
+                                <circle cx="358" cy="211" r="7"/>
+                                <circle cx="48" cy="112" r="6"/>
+                                <circle cx="301" cy="44" r="5"/>
+                            </g>
+                        </svg>
+                        <span class="cosmic-scene-label">LANIAKEA SUPERCLUSTER</span>
+                        <span class="cosmic-scene-note">Galaxy flows · boundary is approximate</span>
+                    </div>
+                    <div class="cosmic-scene cosmic-web-system" aria-hidden="true">
+                        <svg class="large-scale-structure cosmic-web-illustration" viewBox="0 0 400 400">
+                            <g class="filaments">
+                                <path d="M32 73 C91 93 98 146 157 164 S225 190 259 244 S314 301 368 326"/>
+                                <path d="M47 330 C91 278 119 257 157 164 S229 104 271 68 S333 56 370 81"/>
+                                <path d="M56 189 C111 196 132 184 157 164 S208 125 231 42"/>
+                                <path d="M157 164 C208 221 221 267 234 358"/>
+                                <path d="M259 244 C296 206 309 160 370 137"/>
+                                <path d="M259 244 C201 270 159 300 113 368"/>
+                                <path d="M271 68 C283 115 308 126 370 137"/>
+                            </g>
+                            <g class="cluster-nodes">
+                                <circle cx="157" cy="164" r="11"/>
+                                <circle cx="259" cy="244" r="14"/>
+                                <circle cx="271" cy="68" r="8"/>
+                                <circle cx="47" cy="330" r="7"/>
+                                <circle cx="368" cy="326" r="9"/>
+                                <circle cx="56" cy="189" r="6"/>
+                                <circle cx="370" cy="137" r="7"/>
+                            </g>
+                        </svg>
+                        <span class="cosmic-scene-label">COSMIC WEB</span>
+                        <span class="cosmic-scene-note">Galaxies trace vast filaments and voids</span>
+                    </div>
+                    <div class="cosmic-scene observable-universe-system" aria-hidden="true">
+                        <span class="deep-field-stars"></span>
+                        <svg class="large-scale-structure observable-web-illustration" viewBox="0 0 400 400">
+                            <g class="filaments">
+                                <path d="M35 105 C88 128 106 151 152 164 S229 209 266 244 S321 293 367 319"/>
+                                <path d="M40 315 C89 283 119 243 152 164 S212 115 246 65 S324 57 369 89"/>
+                                <path d="M152 164 C202 172 218 188 266 244"/>
+                                <path d="M91 46 C119 92 143 119 152 164"/>
+                                <path d="M266 244 C303 204 328 171 372 157"/>
+                                <path d="M266 244 C230 292 211 325 199 367"/>
+                            </g>
+                            <g class="cluster-nodes">
+                                <circle cx="152" cy="164" r="9"/>
+                                <circle cx="266" cy="244" r="12"/>
+                                <circle cx="246" cy="65" r="7"/>
+                                <circle cx="40" cy="315" r="6"/>
+                                <circle cx="367" cy="319" r="8"/>
+                                <circle cx="372" cy="157" r="5"/>
+                            </g>
+                        </svg>
+                        <span class="deep-field-galaxy field-a"></span>
+                        <span class="deep-field-galaxy field-b"></span>
+                        <span class="deep-field-galaxy field-c"></span>
+                        <span class="deep-field-galaxy field-d"></span>
+                        <span class="deep-field-galaxy field-e"></span>
+                        <span class="deep-field-galaxy field-f"></span>
+                        <span class="deep-field-galaxy field-g"></span>
+                        <span class="deep-field-galaxy field-h"></span>
+                        <span class="deep-field-galaxy field-i"></span>
+                        <span class="deep-field-galaxy field-j"></span>
+                        <span class="deep-field-galaxy field-k"></span>
+                        <span class="deep-field-galaxy field-l"></span>
+                        <span class="cosmic-scene-label">OBSERVABLE UNIVERSE</span>
+                        <span class="cosmic-scene-note">~93 billion light-years across</span>
+                    </div>
+                    <div class="kuiper-belt" aria-hidden="true"><span>KUIPER BELT</span></div>
+                    <div class="oort-cloud-shell" aria-hidden="true"></div>
+                    <button class="region-button oort-region" id="oort-button" type="button" aria-pressed="false">
+                        <span>Oort Cloud</span>
+                    </button>
+                    <button class="region-button nearby-stars-region" id="nearby-stars-button" type="button" aria-pressed="false">
+                        <span>Nearby stars</span>
+                    </button>
+                    <button class="region-button milky-way-region" id="milky-way-button" type="button" aria-pressed="false">
+                        <span>Milky Way</span>
+                    </button>
+                    <button class="region-button local-group-region" id="local-group-button" type="button" aria-pressed="false">
+                        <span>Local Group</span>
+                    </button>
+                    <button class="region-button laniakea-region" id="laniakea-button" type="button" aria-pressed="false">
+                        <span>Laniakea</span>
+                    </button>
+                    <button class="region-button cosmic-web-region" id="cosmic-web-button" type="button" aria-pressed="false">
+                        <span>Cosmic Web</span>
+                    </button>
+                    <button class="region-button observable-universe-region" id="observable-universe-button" type="button" aria-pressed="false">
+                        <span>Observable Universe</span>
+                    </button>
+                    <div class="solar-system-core" id="solar-system-core">
+                        <div class="asteroid-belt" aria-hidden="true"></div>
+                        <button class="region-button asteroid-region" id="asteroid-button" type="button" aria-pressed="false">
+                            <span>Asteroid Belt</span>
+                        </button>
+                        <div class="orbit-container" id="orbit-container"></div>
+                        <button class="sun-button" id="sun-button" type="button" aria-label="Select the Sun" aria-pressed="false">
+                            <span class="sun-label">SUN</span>
+                        </button>
+                    </div>
+                    <button class="region-button kuiper-region" id="kuiper-button" type="button" aria-pressed="false">
+                        <span>Kuiper Belt</span>
+                    </button>
+                </div>
+                <div class="world-picker" id="world-picker" role="group" aria-label="Select a world"></div>
+            </div>
+
+            <aside class="world-details" aria-live="polite" aria-atomic="true">
+                <div class="detail-heading">
+                    <span class="world-indicator" id="world-indicator" aria-hidden="true"></span>
+                    <div>
+                        <p class="eyebrow" id="world-category"></p>
+                        <h2 id="world-name">Earth</h2>
+                    </div>
+                </div>
+                <p class="world-summary" id="world-summary"></p>
+                <dl class="world-facts">
+                    <div><dt id="world-distance-label">Average distance from Sun</dt><dd id="world-distance"></dd></div>
+                    <div><dt id="world-diameter-label">Diameter</dt><dd id="world-diameter"></dd></div>
+                    <div><dt id="world-year-label">One orbit around the Sun</dt><dd id="world-year"></dd></div>
+                </dl>
+                <div class="world-fact">
+                    <span aria-hidden="true">✦</span>
+                    <p id="world-highlight"></p>
+                </div>
+                <p class="selection-hint">Select a planet, nearby star, or cosmic region on the map; the buttons below it are another option.</p>
+            </aside>
+        </section>
+
+        <aside class="scale-note">
+            <strong>How to read this map:</strong> Zoom levels are schematic, not a continuous distance scale. Star and galaxy positions, structure paths, and sizes are illustrative. The Oort Cloud is hypothesized, Laniakea's boundary is approximate, and the observable-universe boundary represents a horizon, not a physical edge.
+        </aside>
+
+        <section class="sources" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Keep exploring</h2>
+            <p>Read more about the planets and the objects that share our Solar System.</p>
+            <div class="source-links">
+                <a href="Planets.html">Planet guide</a>
+                <a href="Moons.html">Moons</a>
+                <a href="Dwarf Planet.html">Dwarf planet guide</a>
+                <a href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener noreferrer">NASA Solar System facts ↗</a>
+                <a href="https://science.nasa.gov/solar-system/asteroids/" target="_blank" rel="noopener noreferrer">NASA asteroid facts ↗</a>
+                <a href="https://science.nasa.gov/solar-system/kuiper-belt/" target="_blank" rel="noopener noreferrer">NASA Kuiper Belt ↗</a>
+                <a href="https://science.nasa.gov/solar-system/oort-cloud/" target="_blank" rel="noopener noreferrer">NASA Oort Cloud ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <footer><a href="Home.html">← Back to CosmoVerse</a><span>Interactive Solar System map · CosmoVerse</span></footer>
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>
+

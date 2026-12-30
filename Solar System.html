@@ -1,0 +1,772 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CosmoVerse - The Sun</title>
+<script src="mission-tracker.js" data-mission-id="sun-study" defer></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050515;
+    color: #e0e0ff;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 150px, cyan, transparent),
+    radial-gradient(1px 1px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 200px, #ff00ff, transparent);
+
+    background-size: 350px 350px;
+    animation: twinkle 8s linear infinite;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10,10,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,255,255,0.2);
+}
+
+.nav-brand {
+    color: cyan;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #b19cd9;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: cyan;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown summary {
+    color: #b19cd9;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: " ▾";
+    color: cyan;
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown[open] summary {
+    color: cyan;
+}
+
+.nav-links .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 110;
+    display: none;
+    min-width: 150px;
+    padding: 8px;
+    list-style: none;
+    background: rgba(10,10,30,0.96);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+}
+
+.nav-dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.nav-links > li:hover .dropdown-menu,
+.nav-links > li:focus-within .dropdown-menu {
+    display: block;
+}
+
+.nav-links .dropdown-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.nav-links .dropdown-menu li a:hover {
+    background: rgba(0,255,255,0.1);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+.hero h2 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #aaa;
+    letter-spacing: 3px;
+}
+
+/* 3D SUN */
+
+#sun-container {
+    width: 100%;
+    height: 420px;
+    position: relative;
+}
+
+#sun-container canvas {
+    display: block;
+}
+
+/* FACTS SECTION */
+
+.facts-section {
+    max-width: 1000px;
+    margin: 10px auto 100px;
+    padding: 20px;
+}
+
+.facts-title {
+    text-align: center;
+    font-size: 38px;
+    color: #ffb347;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #ff6500 ;
+}
+
+.facts-intro {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.facts-card {
+    background: linear-gradient(180deg, rgba(18, 18, 38, 0.9), rgba(8, 8, 20, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 25px 60px rgba(0,0,0,0.35);
+}
+
+.facts-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.fact-card {
+    background: linear-gradient(180deg, rgba(30, 30, 56, 0.88), rgba(16, 16, 30, 0.9));
+    border: 1px solid rgba(255, 180, 71, 0.2);
+    border-radius: 16px;
+    padding: 20px 18px 18px;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.04), 0 10px 24px rgba(255, 180, 71, 0.12);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(255, 180, 71, 0.16);
+}
+
+.fact-card::before {
+    content: "☀";
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: #ffad33;
+    font-size: 20px;
+}
+
+.fact-card strong {
+    display: block;
+    margin: 0 0 10px 28px;
+    color: #00ffff;
+    font-size: 1.05rem;
+}
+
+.fact-card span {
+    display: block;
+    margin-left: 28px;
+    color: #d5d5ed;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(10,10,30,0.8);
+    color: #777;
+    border-top: 1px solid rgba(0,255,255,0.15);
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    #sun-container {
+        height: 320px;
+    }
+
+    .facts-title {
+        font-size: 29px;
+    }
+}
+.button-wrap {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.space-btn-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.space-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+    color: #050515;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.space-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+}
+</style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+
+    <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Solar System</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="solar-system-map.html">Interactive Solar System Map 🪐</a></li>
+                    <li><a href="Solar System.html">Sun ☀️</a></li>
+                    <li><a href="Planets.html">Planets 🌎</a></li>
+                    <li><a href="Moons.html">Moons 🌕</a></li>
+                    <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Achievements</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="ISRO.html">ISRO</a></li>
+                    <li><a href="NASA.html">NASA</a></li>
+                    <li><a href="CNSA.html">CNSA</a></li>
+                    <li><a href="Roscosmos.html">Roscosmos</a></li>
+                    <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                    <li><a href="NASA Mission.html">NASA Missions</a></li>
+                    <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                    <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Cosmic Bodies</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Stars.html">Stars</a></li>
+                    <li><a href="Nebula.html">Nebulae</a></li>
+                    <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                    <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                    <li><a href="Asteroids.html">Asteroids</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Theories</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                    <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                    <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                    <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                    <li><a href="Antimatter.html">Antimatter</a></li>
+                    <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                    <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                    <li><a href="String Theory.html">String Theory</a></li>
+                    <li><a href="Rocket Science.html">Rocket Science</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Paradoxes</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                </ul>
+            </details>
+        </li>
+        <li>
+           <details class="nav-dropdown">
+               <summary>Black Holes</summary>
+               <ul class="dropdown-menu">
+                   <li><a href="Black Hole.html">Black Holes</a></li>
+                   <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                   <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+               </ul>
+           </details>
+        </li>
+        <li><a href="About Us.html">About Us</a></li>
+    </ul>
+</nav>
+
+<script>
+    document.querySelectorAll(".nav-links > li").forEach(item => {
+        const dropdown = item.querySelector("details.nav-dropdown");
+        if (!dropdown) return;
+        item.addEventListener("mouseenter", () => { dropdown.open = true; });
+        item.addEventListener("mouseleave", () => { dropdown.open = false; });
+    });
+</script>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h1>1. THE SUN</h1>
+
+    <p>OUR STAR · THE HEART OF OUR SOLAR SYSTEM</p>
+
+    <div id="sun-container"></div>
+    <a class="space-btn-link" href="solar-system-map.html">
+        <button class="space-btn" type="button">Explore the Interactive Solar System Map 🪐</button>
+    </a>
+
+</section>
+
+<!-- SUN FACTS SECTION -->
+
+<section class="facts-section">
+
+    <h2 class="facts-title">☀ Amazing Facts About the Sun</h2>
+
+    <p class="facts-intro">
+        The Sun is more than just a bright light in our sky.
+        It is a massive star that makes life on Earth possible.
+        Let's discover some fascinating facts about it!
+    </p>
+
+    <div class="facts-card">
+
+        <ul class="facts-grid">
+
+            <li class="fact-card">
+                <strong>Age</strong>
+                <span>The Sun is approximately 4.6 billion years old!</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Size</strong>
+                <span>The Sun has a diameter of approximately 1.39 million kilometres, making it about 109 times wider than Earth.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Temperature</strong>
+                <span>Its surface temperature is around 5,500°C, while its core reaches approximately 15 million°C.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Composition</strong>
+                <span>The Sun is made mainly of hydrogen and helium.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Distance from Earth</strong>
+                <span>It is approximately 150 million kilometres away from Earth.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Light Travel Time</strong>
+                <span>Sunlight takes about 8 minutes and 20 seconds to reach Earth.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Gravity</strong>
+                <span>The Sun's powerful gravity holds the planets and other objects in our solar system in their orbits.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Energy Source</strong>
+                <span>The Sun produces energy through nuclear fusion, converting hydrogen into helium.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Solar Flares</strong>
+                <span>The Sun releases powerful bursts of energy and radiation called solar flares.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Life Cycle</strong>
+                <span>The Sun is currently a middle-aged star. In about 5 billion years, it is expected to become a red giant.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Rotation</strong>
+                <span>The Sun rotates at different speeds depending on latitude because it is made of hot plasma rather than solid material.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Importance to Earth</strong>
+                <span>Solar energy provides light and warmth, drives weather patterns and supports life on our planet.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Original Colour</strong>
+                <span>Even though the Sun appears yellow or orange from Earth's surface, its true colour is white because it emits all visible wavelengths of light together with roughly equal intensity.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Magnetic Field</strong>
+                <span>The Sun has a powerful magnetic field that twists and loops, creating sunspots and enormous solar storms.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Solar Wind</strong>
+                <span>The Sun constantly releases a stream of charged particles called the solar wind, which travels through space and affects planetary atmospheres.</span>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <div class="button-wrap">
+        <a href="Planets.html" class="space-btn-link">
+            <button class="space-btn">Learn About The Planets</button>
+        </a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    Copyright © 2026 CosmoVerse. All rights reserved.
+</footer>
+
+<!-- THREE.JS -->
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+}
+</script>
+
+<script type="module">
+
+import * as THREE from 'three';
+
+const container = document.getElementById('sun-container');
+
+// SCENE
+
+const scene = new THREE.Scene();
+
+// CAMERA
+
+const camera = new THREE.PerspectiveCamera(
+    45,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    1000
+);
+
+camera.position.z = 5.5;
+
+// RENDERER
+
+const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true
+});
+
+renderer.setSize(
+    container.clientWidth,
+    container.clientHeight
+);
+
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
+
+container.appendChild(renderer.domElement);
+
+// SUN TEXTURE
+
+const textureCanvas = document.createElement('canvas');
+
+textureCanvas.width = 1024;
+textureCanvas.height = 512;
+
+const ctx = textureCanvas.getContext('2d');
+
+const gradient = ctx.createLinearGradient(0, 0, 1024, 512);
+
+gradient.addColorStop(0, '#ffdc48');
+gradient.addColorStop(0.3, '#ff8c00');
+gradient.addColorStop(0.6, '#ff4500');
+gradient.addColorStop(1, '#ffbd32');
+
+ctx.fillStyle = gradient;
+ctx.fillRect(0, 0, 1024, 512);
+
+// SOLAR SURFACE DETAILS
+
+for (let i = 0; i < 4000; i++) {
+
+    const x = Math.random() * 1024;
+    const y = Math.random() * 512;
+    const radius = Math.random() * 8 + 1;
+
+    const colors = [
+        'rgba(255,255,100,0.35)',
+        'rgba(120,20,0,0.25)',
+        'rgba(255,140,0,0.4)',
+        'rgba(255,230,100,0.3)'
+    ];
+
+    ctx.beginPath();
+
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+
+    ctx.fillStyle =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    ctx.fill();
+}
+
+const sunTexture = new THREE.CanvasTexture(textureCanvas);
+sunTexture.colorSpace = THREE.SRGBColorSpace;
+
+// SUN SPHERE
+
+const sunGeometry = new THREE.SphereGeometry(1.4, 96, 96);
+
+const sunMaterial = new THREE.MeshBasicMaterial({
+    map: sunTexture
+});
+
+const sun = new THREE.Mesh(sunGeometry, sunMaterial);
+
+scene.add(sun);
+
+// OUTER GLOW
+
+const glowGeometry = new THREE.SphereGeometry(1.65, 64, 64);
+
+const glowMaterial = new THREE.MeshBasicMaterial({
+    color: 0xff6600,
+    transparent: true,
+    opacity: 0.18,
+    side: THREE.BackSide
+});
+
+const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+
+sun.add(glow);
+
+// CORONA
+
+const coronaGeometry = new THREE.SphereGeometry(1.9, 64, 64);
+
+const coronaMaterial = new THREE.MeshBasicMaterial({
+    color: 0xffa52a,
+    transparent: true,
+    opacity: 0.12,
+    side: THREE.BackSide
+});
+
+const corona = new THREE.Mesh(coronaGeometry, coronaMaterial);
+
+sun.add(corona);
+
+// STARS
+
+const starGeometry = new THREE.BufferGeometry();
+
+const positions = [];
+
+for (let i = 0; i < 1500; i++) {
+
+    positions.push(
+        (Math.random() - 0.5) * 80,
+        (Math.random() - 0.5) * 80,
+        -Math.random() * 30
+    );
+
+}
+
+starGeometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(positions, 3)
+);
+
+const starMaterial = new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.07
+});
+
+const stars = new THREE.Points(starGeometry, starMaterial);
+
+scene.add(stars);
+
+// ANIMATION
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    sun.rotation.y += 0.002;
+    sun.rotation.x += 0.0003;
+
+    stars.rotation.y += 0.0001;
+
+    renderer.render(scene, camera);
+
+}
+
+animate();
+
+// RESPONSIVE
+
+window.addEventListener('resize', () => {
+
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(width, height);
+
+});
+
+</script>
+
+</body>
+</html>
+

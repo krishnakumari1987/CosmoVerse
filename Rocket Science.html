@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <script src="mission-tracker.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse - Rocket Science</title>
+    <style>
+        :root {
+            --cyan: #00ffff;
+            --blue: #27b4f5;
+            --orange: #ffb347;
+            --violet: #b19cd9;
+            --bg: #050515;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: #e0e0ff; overflow-x: hidden; }
+        .stars {
+            position: fixed; inset: 0; pointer-events: none; z-index: -2;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 100px 150px, var(--cyan), transparent),
+                radial-gradient(1px 1px at 200px 80px, #fff, transparent),
+                radial-gradient(2px 2px at 300px 200px, #ff00ff, transparent);
+            background-size: 350px 350px; opacity: .7;
+            animation: starDrift 18s linear infinite;
+        }
+        @keyframes starDrift { to { transform: translateY(-200px); } }
+        nav {
+            position: sticky; top: 0; z-index: 100; display: flex;
+            justify-content: space-between; align-items: center;
+            padding: 18px 40px; background: rgba(10,10,30,.92);
+            border-bottom: 1px solid rgba(0,255,255,.2); backdrop-filter: blur(12px);
+        }
+        .nav-brand { color: var(--cyan); font-size: 1.45rem; font-weight: 700; letter-spacing: 2px; text-decoration: none; }
+        .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+        .nav-links a, .nav-dropdown summary {
+            color: var(--violet); text-decoration: none; cursor: pointer;
+            transition: .2s; font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links a.active, .nav-dropdown summary:hover { color: var(--cyan); text-shadow: 0 0 10px rgba(0,255,255,.7); }
+        .nav-dropdown { position: relative; }
+        .nav-dropdown summary { list-style: none; }
+        .nav-dropdown summary::-webkit-details-marker { display: none; }
+        .nav-dropdown summary::after { content: " ▾"; color: var(--cyan); }
+        .dropdown-menu {
+            display: none; position: absolute; top: 100%; right: 0; z-index: 110;
+            min-width: 175px; padding: 8px; list-style: none;
+            background: rgba(10,10,30,.98); border: 1px solid rgba(0,255,255,.25);
+            border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.45);
+        }
+        .nav-dropdown[open] > .dropdown-menu,
+        .nav-dropdown:hover > .dropdown-menu,
+        .nav-dropdown:focus-within > .dropdown-menu { display: block; }
+        .dropdown-menu a { display: block; padding: 9px 11px; border-radius: 8px; white-space: nowrap; }
+        .dropdown-menu a:hover { background: rgba(0,255,255,.1); }
+
+        .page-layout {
+            display: grid; grid-template-columns: 190px minmax(0,1fr);
+            gap: 24px; max-width: 1450px; margin: 28px auto 80px; padding: 0 24px;
+        }
+        .section-nav {
+            position: sticky; top: 94px; align-self: start; display: grid; gap: 4px;
+            padding: 14px 8px; background: rgba(12,12,31,.86);
+            border: 1px solid rgba(0,255,255,.15); border-radius: 14px;
+        }
+        .section-nav a {
+            padding: 8px 10px; border-radius: 8px; color: #b9b4d2;
+            text-decoration: none; font-size: .82rem;
+        }
+        .section-nav a:hover { color: var(--cyan); background: rgba(0,255,255,.08); }
+        .content { min-width: 0; }
+
+        .hero, .section {
+            background: linear-gradient(155deg, rgba(23,20,39,.96), rgba(9,9,24,.96));
+            border: 1px solid rgba(0,255,255,.14); border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.28);
+        }
+        .hero {
+            min-height: 520px; display: grid; grid-template-columns: 1fr 1.15fr;
+            align-items: center; gap: 20px; padding: 42px;
+            overflow: hidden; scroll-margin-top: 100px;
+        }
+        .hero h1 { color: #8feaff; font-size: clamp(42px,7vw,76px); letter-spacing: .13em; text-shadow: 0 0 25px rgba(0,217,255,.75); }
+        .hero h2 { margin-top: 8px; color: var(--orange); font-size: clamp(20px,3vw,34px); }
+        .hero p { max-width: 520px; margin: 18px auto 0; color: #d6d1f0; line-height: 1.9; letter-spacing: .02em; }
+
+        /* 3D rocket launch scene */
+        .rocket-stage {
+            height: 430px; position: relative; perspective: 900px;
+            overflow: hidden; border-radius: 18px;
+            background: radial-gradient(circle at 70% 25%, rgba(80,140,255,.22), transparent 20%), linear-gradient(165deg, #08091d 45%, #16284a 46%, #10182a 100%);
+        }
+        .rocket-stage::after {
+            content: ""; position: absolute; left: -5%; bottom: -38%; width: 110%; height: 55%;
+            border-radius: 50% 50% 0 0; background: #24385a;
+            box-shadow: inset 0 15px 35px rgba(130,180,255,.25);
+            transform: rotateX(68deg);
+        }
+        .rocket-3d {
+            --flame: #ff7b00;
+            position: absolute; z-index: 3; left: 50%; bottom: 70px;
+            width: 80px; height: 260px; transform-style: preserve-3d;
+            transform: translateX(-50%) rotateY(-18deg) rotateZ(2deg);
+            animation: launch 7s ease-in-out infinite;
+        }
+        @keyframes launch {
+            0%, 10% { transform: translateX(-50%) translateY(55px) rotateY(-18deg) rotateZ(2deg); }
+            55%, 85% { transform: translateX(-50%) translateY(-150px) rotateY(18deg) rotateZ(-4deg); }
+            100% { transform: translateX(-50%) translateY(55px) rotateY(-18deg) rotateZ(2deg); }
+        }
+        .nose {
+            position: absolute; left: 20px; top: 0; width: 40px; height: 65px;
+            border-radius: 50% 50% 12% 12% / 70% 70% 10% 10%;
+            background: linear-gradient(90deg,#aeb8c9 0,#fff 45%,#717c91 100%);
+            box-shadow: inset -8px 0 12px rgba(0,0,0,.25);
+        }
+        .body {
+            position: absolute; left: 20px; top: 54px; width: 40px; height: 145px;
+            background: linear-gradient(90deg,#8690a2,#fff 45%,#747f94);
+            border-left: 2px solid rgba(255,255,255,.7);
+        }
+        .window { position: absolute; z-index: 2; left: 31px; top: 95px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #aef,#126); border: 2px solid #ddd; }
+        .fin { position: absolute; bottom: 61px; width: 28px; height: 55px; background: linear-gradient(135deg,#78839a,#cbd3df); }
+        .fin.left { left: -3px; clip-path: polygon(100% 0,100% 100%,0 100%,35% 45%); }
+        .fin.right { right: -3px; clip-path: polygon(0 0,0 100%,100% 100%,65% 45%); }
+        .engine { position: absolute; left: 25px; bottom: 51px; width: 30px; height: 18px; background: #3a4050; border-radius: 3px 3px 10px 10px; }
+        .flame {
+            position: absolute; left: 23px; bottom: -20px; width: 34px; height: 75px;
+            border-radius: 50% 50% 60% 60%; transform-origin: top;
+            background: radial-gradient(ellipse at top, #fff 0 12%, #5df 25%, #ffb347 52%, rgba(255,80,0,.15) 75%, transparent 78%);
+            filter: blur(1px); animation: flame .12s alternate infinite;
+        }
+        @keyframes flame { from { transform: scaleX(.8) scaleY(.85); } to { transform: scaleX(1.15) scaleY(1.12); } }
+
+        .section { margin-top: 24px; padding: 38px; scroll-margin-top: 100px; }
+        .section h2 { color: var(--blue); font-size: clamp(28px,4vw,42px); margin-bottom: 12px; }
+        .status-banner {
+            margin: 24px 0 38px; padding: 23px 26px; color: #f0edff;
+            background: linear-gradient(135deg, rgba(36,31,66,.96), rgba(9,9,24,.96));
+            border: 1px solid rgba(255,179,71,.42); border-left: 4px solid #ffb347;
+            border-radius: 14px; line-height: 1.8; box-shadow: 0 14px 35px rgba(0,0,0,.24);
+        }
+        .status-banner strong { color: #ffd18a; }
+        .section-heading {
+            text-align: center; margin-bottom: 28px;
+        }
+        .section-heading h2 {
+            color: #8feaff; font-size: clamp(2rem,4vw,3rem);
+            letter-spacing: .07em; text-shadow: 0 0 18px rgba(0,217,255,.4);
+        }
+        .section-heading p {
+            max-width: 760px; margin: 14px auto 0; color: #b7b6d1; line-height: 1.8;
+        }
+        .launch-flow {
+            display: grid; grid-template-columns: repeat(5,1fr);
+            gap: 12px; margin: 8px 0 24px;
+        }
+        .launch-flow-step {
+            position: relative; padding: 18px 12px; text-align: center;
+            background: linear-gradient(145deg,rgba(20,45,68,.94),rgba(13,15,37,.96));
+            border: 1px solid rgba(143,234,255,.26); border-radius: 16px;
+            box-shadow: 0 12px 28px rgba(0,0,0,.24);
+            animation: stepPulse 4s ease-in-out infinite;
+        }
+        .launch-flow-step:nth-child(2) { animation-delay:-.8s; }
+        .launch-flow-step:nth-child(3) { animation-delay:-1.6s; }
+        .launch-flow-step:nth-child(4) { animation-delay:-2.4s; }
+        .launch-flow-step:nth-child(5) { animation-delay:-3.2s; }
+        .launch-flow-step strong { display:block; color:#8feaff; margin-bottom:7px; }
+        .launch-flow-step span { color:#c4c2d6; font-size:.88rem; line-height:1.55; }
+        @keyframes stepPulse {
+            0%,100% { transform: translateY(0); border-color:rgba(143,234,255,.26); }
+            50% { transform: translateY(-7px); border-color:#8feaff; box-shadow:0 16px 32px rgba(0,217,255,.12); }
+        }
+        .flowchart-panel {
+            min-height: 390px; margin: 18px 0 28px; overflow:hidden;
+            border-radius:28px; perspective:1400px;
+            background:linear-gradient(160deg,rgba(18,18,37,.98),rgba(10,10,25,.96));
+            border:1px solid rgba(143,234,255,.22);
+            box-shadow:0 35px 80px rgba(0,0,0,.38),inset 0 0 30px rgba(143,234,255,.05);
+        }
+        .engine-diagram {
+            width:340px;height:330px;margin:30px auto;position:relative;
+            transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-14deg);
+        }
+        .engine-chamber {
+            position:absolute;left:95px;top:28px;width:150px;height:210px;
+            border:2px solid rgba(143,234,255,.75);border-radius:50% 50% 35% 35%;
+            background:linear-gradient(135deg,rgba(255,179,71,.82),rgba(55,90,140,.76));
+            box-shadow:0 24px 35px rgba(0,0,0,.45),0 0 24px rgba(143,234,255,.22);
+            animation:engineFloat 5s ease-in-out infinite;
+        }
+        .engine-chamber::before {
+            content:"";position:absolute;left:48px;bottom:-45px;width:54px;height:70px;
+            background:linear-gradient(90deg,#69748a,#e8edf5,#69748a);
+            clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);
+        }
+        .engine-path {
+            position:absolute;left:170px;top:235px;width:8px;height:90px;
+            border-radius:50%;background:linear-gradient(#fff,#5df,#ffb347,transparent);
+            box-shadow:0 0 18px #ffb347;animation:exhaust 1.1s ease-in-out infinite;
+        }
+        .engine-label {
+            position:absolute;padding:8px 10px;border-radius:10px;
+            background:rgba(10,10,30,.88);border:1px solid rgba(143,234,255,.3);
+            color:#dceaff;font-size:.78rem;transform:rotateZ(14deg) rotateX(-58deg);
+        }
+        .engine-label.a { left:-25px;top:70px; }.engine-label.b { right:-50px;top:95px; }.engine-label.c { left:-25px;bottom:30px; }
+        @keyframes engineFloat { 50% { transform:translateY(-10px) translateZ(18px); } }
+        @keyframes exhaust { 50% { transform:scaleY(1.35);opacity:.72; } }
+        .section-intro { color: #b9b9d1; line-height: 1.8; margin-bottom: 24px; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 18px; }
+        .card {
+            padding: 20px; background: rgba(26,26,52,.78); border: 1px solid rgba(255,255,255,.08);
+            border-radius: 16px; transition: .25s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: rgba(0,255,255,.35); }
+        .card h3 { color: #00eaff; margin-bottom: 10px; }
+        .card p, .card li { color: #d5d5ed; line-height: 1.65; font-size: .94rem; }
+        .card ul { padding-left: 18px; }
+
+        .formula-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+        .formula {
+            min-height: 150px; display:flex; flex-direction:column; justify-content:center;
+            text-align:center; padding:18px; border-radius:16px;
+            background: linear-gradient(145deg,rgba(0,255,255,.07),rgba(255,180,71,.05));
+            border:1px solid rgba(0,255,255,.16);
+        }
+        .formula strong { color:#ffca7a; font-size:1.35rem; margin-bottom:10px; }
+        .formula span { color:#cfd0ea; line-height:1.55; }
+
+        .orbit-demo { height: 280px; perspective: 800px; display:grid; place-items:center; }
+        .orbit-system {
+            position: relative; width: 230px; height: 230px; transform-style: preserve-3d;
+            transform: rotateX(62deg) rotateZ(-18deg);
+        }
+        .planet {
+            position:absolute; inset:72px; border-radius:50%;
+            background:radial-gradient(circle at 30% 28%,#70d7ff,#176ba0 58%,#08223c);
+            box-shadow:0 0 28px rgba(70,180,255,.6); transform:rotateX(-62deg);
+        }
+        .orbit-ring {
+            position:absolute; inset:18px; border:2px solid rgba(0,255,255,.7);
+            border-radius:50%; transform-style:preserve-3d;
+        }
+        .orbit-ring.two { inset:-10px; border-color:rgba(255,180,71,.45); }
+        .satellite {
+            position:absolute; width:14px; height:14px; border-radius:50%; background:#fff;
+            box-shadow:0 0 14px #00ffff; top:18px; left:108px;
+            animation:satelliteOrbit 4s linear infinite; transform-origin:7px 98px;
+        }
+        @keyframes satelliteOrbit { to { transform: rotateZ(360deg); } }
+
+        .timeline { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+        .phase { position:relative; padding:18px; border-top:3px solid var(--orange); background:rgba(255,255,255,.035); border-radius:0 0 12px 12px; }
+        .phase strong { display:block; color:var(--orange); margin-bottom:8px; }
+        .phase p { color:#d5d5ed; line-height:1.55; font-size:.91rem; }
+        .mini-timeline {
+            margin:26px auto 10px;padding:28px 20px 34px;overflow:hidden;
+            background:linear-gradient(180deg,rgba(20,19,43,.88),rgba(7,7,22,.92));
+            border:1px solid rgba(0,217,255,.2);border-radius:24px;
+            box-shadow:0 20px 55px rgba(0,0,0,.32);
+        }
+        .mini-track-scroll { overflow-x:auto;padding:12px 4px 20px;scrollbar-color:#56528f #111125; }
+        .mini-track {
+            position:relative;display:grid;grid-template-columns:repeat(6,minmax(110px,1fr));
+            min-width:720px;list-style:none;perspective:700px;transform:rotateX(18deg);
+        }
+        .mini-track::before {
+            content:"";position:absolute;top:23px;left:8%;right:8%;height:7px;border-radius:50%;
+            background:linear-gradient(90deg,#ffb347,#ff6a62,#a887ff,#54c7ff,#50ffad,#d7efff);
+            box-shadow:0 0 18px rgba(125,132,255,.65);
+        }
+        .mini-track li {
+            --node-color:#ffb347;position:relative;z-index:1;display:flex;
+            flex-direction:column;align-items:center;gap:7px;text-align:center;
+        }
+        .mini-track li:nth-child(2){--node-color:#ff796c}.mini-track li:nth-child(3){--node-color:#ad91ff}
+        .mini-track li:nth-child(4){--node-color:#63c9ff}.mini-track li:nth-child(5){--node-color:#50ffb4}.mini-track li:nth-child(6){--node-color:#d7efff}
+        .mini-node {
+            width:28px;height:28px;border:1px solid rgba(255,255,255,.65);border-radius:50%;
+            background:radial-gradient(circle at 30% 25%,#fff,var(--node-color) 35%,#15152c);
+            box-shadow:inset -6px -5px 9px rgba(0,0,0,.65),0 0 18px var(--node-color);
+            animation:nodePulse 3s ease-in-out infinite alternate;
+        }
+        .mini-track li:nth-child(even) .mini-node { animation-delay:-1.5s; }
+        .mini-stage {color:#e4e1f7;font-size:.82rem;font-weight:700}.mini-date{color:#9c99b7;font-size:.76rem}
+        @keyframes nodePulse { from{transform:translateZ(0) scale(.94)} to{transform:translateZ(16px) scale(1.08)} }
+
+        table { width:100%; border-collapse:collapse; margin-top:10px; }
+        th,td { padding:12px; border:1px solid rgba(255,255,255,.08); text-align:left; }
+        th { color:#00eaff; background:rgba(0,255,255,.06); }
+        td { color:#d5d5ed; }
+        footer { text-align:center; padding:30px; color:#777; border-top:1px solid rgba(0,255,255,.15); }
+
+        @media (max-width:900px) {
+            .hero { grid-template-columns:1fr; }
+            .rocket-stage { height:380px; }
+            .launch-flow { grid-template-columns:repeat(2,1fr); }
+            .launch-flow-step:last-child { grid-column:1/-1; }
+        }
+        @media (max-width:650px) {
+            nav { padding:14px 16px; flex-direction:column; gap:12px; }
+            .nav-links { gap:12px; flex-wrap:wrap; justify-content:center; font-size:.82rem; }
+            .page-layout { display:block; padding:0 12px; }
+            .section-nav { position:sticky; top:112px; display:flex; overflow-x:auto; margin-bottom:12px; z-index:90; }
+            .section-nav a { white-space:nowrap; }
+            .hero { padding:24px 18px; min-height:0; }
+            .rocket-stage { height:320px; }
+            .section { padding:24px 18px; }
+            table { font-size:.82rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+        }
+    </style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <nav aria-label="Main navigation">
+        <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+        <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Solar System</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Solar System.html">Sun ☀️</a></li>
+                        <li><a href="Planets.html">Planets 🌎</a></li>
+                        <li><a href="Moons.html">Moons 🌕</a></li>
+                        <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Achievements</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="ISRO.html">ISRO</a></li>
+                        <li><a href="NASA.html">NASA</a></li>
+                        <li><a href="CNSA.html">CNSA</a></li>
+                        <li><a href="Roscosmos.html">Roscosmos</a></li>
+                        <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                        <li><a href="NASA Mission.html">NASA Missions</a></li>
+                        <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                        <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Cosmic Bodies</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Stars.html">Stars</a></li>
+                        <li><a href="Nebula.html">Nebulae</a></li>
+                        <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                        <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                        <li><a href="Asteroids.html">Asteroids</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Theories</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                        <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                        <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                        <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                        <li><a href="Antimatter.html">Antimatter</a></li>
+                        <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                        <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                        <li><a href="String Theory.html">String Theory</a></li>
+                        <li><a class="active" href="Rocket Science.html" aria-current="page">Rocket Science</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Paradoxes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                    </ul>
+                </details>
+            </li>
+            <li>
+               <details class="nav-dropdown">
+                   <summary>Black Holes</summary>
+                   <ul class="dropdown-menu">
+                       <li><a href="Black Hole.html">Black Holes</a></li>
+                       <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                       <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+                   </ul>
+               </details>
+            </li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="page-layout">
+        <aside class="section-nav" aria-label="Rocket Science sections">
+            <a href="#overview">Overview</a><a href="#principles">Core Principles</a>
+            <a href="#propulsion">Propulsion</a><a href="#stages">Stages</a>
+            <a href="#trajectory">Trajectory</a><a href="#orbit">Orbit</a>
+            <a href="#launch">Launch</a><a href="#recovery">Recovery</a>
+            <a href="#future">Future</a>
+        </aside>
+        <div class="content">
+            <header class="hero" id="overview">
+                <div>
+                    <h1>Rocket Science</h1>
+                    <h2>From Newton's Laws to Orbit</h2>
+                    <p>A rocket works by carrying fuel and oxidizer, accelerating hot exhaust backward, and using the resulting thrust to move in the opposite direction. The principles apply in the atmosphere and in the vacuum of space.</p>
+                </div>
+                <div class="rocket-stage" aria-label="Animated 3D rocket launch">
+                    <div class="rocket-3d">
+                        <div class="nose"></div><div class="body"></div><div class="window"></div>
+                        <div class="fin left"></div><div class="fin right"></div>
+                        <div class="engine"></div><div class="flame"></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="status-banner">
+                <strong>The launch principle:</strong> A rocket is not pushed forward by the atmosphere. It accelerates by conserving momentum as it expels hot mass backward, allowing it to work in air and in space.
+            </div>
+
+            <section class="section" aria-label="Rocket launch sequence">
+                <header class="section-heading">
+                    <h2>Launch Sequence</h2>
+                    <p>Each phase changes the vehicle's speed, altitude, structure, and operating environment.</p>
+                </header>
+                <div class="launch-flow">
+                    <div class="launch-flow-step"><strong>Ignition</strong><span>Combustion builds controlled pressure.</span></div>
+                    <div class="launch-flow-step"><strong>Liftoff</strong><span>Thrust exceeds vehicle weight.</span></div>
+                    <div class="launch-flow-step"><strong>Max Q</strong><span>Aerodynamic pressure peaks.</span></div>
+                    <div class="launch-flow-step"><strong>Separation</strong><span>Used stages are discarded.</span></div>
+                    <div class="launch-flow-step"><strong>Orbit</strong><span>The payload reaches free fall.</span></div>
+                </div>
+                <div class="flowchart-panel" aria-label="Animated 3D engine diagram">
+                    <div class="engine-diagram">
+                        <div class="engine-chamber"></div>
+                        <div class="engine-path"></div>
+                        <div class="engine-label a">Fuel + oxidizer</div>
+                        <div class="engine-label b">Combustion</div>
+                        <div class="engine-label c">High-speed exhaust</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="principles">
+                <h2>Core Principles</h2>
+                <p class="section-intro">Every launch is a balance among thrust, gravity, drag, vehicle mass, and the rocket's changing momentum.</p>
+                <div class="card-grid">
+                    <article class="card"><h3>Newton's Third Law</h3><p>For every force, an equal and opposite force acts. Expanding exhaust pushes the rocket forward.</p></article>
+                    <article class="card"><h3>Momentum Conservation</h3><p>Rapidly ejecting mass backward gives the rocket forward momentum, even where no air exists.</p></article>
+                    <article class="card"><h3>Gravity</h3><p>Earth's gravity continuously bends a vehicle's path downward. A sufficient sideways velocity can keep it falling around Earth.</p></article>
+                    <article class="card"><h3>Drag</h3><p>Atmospheric resistance is largest near dense air. Rockets minimize it with streamlined shapes and pass through it quickly.</p></article>
+                    <article class="card"><h3>Max Q</h3><p>Maximum dynamic pressure is a point of high aerodynamic stress. Engines may throttle here to protect the vehicle.</p></article>
+                    <article class="card"><h3>Mass Ratio</h3><p>Propellant can dominate a rocket's launch mass. Most of the fuel is needed to accelerate earlier fuel and structures.</p></article>
+                </div>
+                <div class="formula-grid" style="margin-top:18px">
+                    <div class="formula"><strong>F = ma</strong><span>Net force equals mass times acceleration.</span></div>
+                    <div class="formula"><strong>T = ṁvₑ + (Pₑ-P₀)Aₑ</strong><span>Thrust depends on exhaust mass flow, exhaust speed, and pressure difference.</span></div>
+                    <div class="formula"><strong>Δv = Ispg₀ ln(m₀/mf)</strong><span>The rocket equation describes possible velocity change.</span></div>
+                    <div class="formula"><strong>Specific Impulse</strong><span>Thrust divided by propellant weight flow; higher Isp is more propellant-efficient.</span></div>
+                </div>
+            </section>
+
+            <section class="section" id="propulsion">
+                <h2>Rocket Propulsion Systems</h2>
+                <div class="card-grid">
+                    <article class="card"><h3>Chemical Rockets</h3><ul><li>Use a fuel and oxidizer to produce hot gas.</li><li>Solid motors are simple and highly reliable.</li><li>Liquid engines can throttle and generally shut down and restart.</li></ul></article>
+                    <article class="card"><h3>Liquid Propellant Engines</h3><ul><li>Liquid oxygen is commonly paired with kerosene or liquid hydrogen.</li><li>Cryogenic propellants require insulation and careful handling.</li><li>Hypergolic fuels ignite on contact and are useful for spacecraft.</li></ul></article>
+                    <article class="card"><h3>Solid Rocket Motors</h3><ul><li>Contain premixed fuel and oxidizer in a grain.</li><li>Once ignited, output is difficult to stop or throttle.</li><li>High thrust-to-mass ratio supports boosters and launch assist.</li></ul></article>
+                    <article class="card"><h3>Electric Propulsion</h3><ul><li>Ion and Hall thrusters accelerate charged particles.</li><li>Very high Isp but low thrust.</li><li>Best for orbital transfers over long periods, not rapid liftoff.</li></ul></article>
+                    <article class="card"><h3>Nuclear Thermal</h3><p>A reactor heats propellant, typically hydrogen, through a nozzle. It offers higher Isp than chemical rockets but remains complex to develop.</p></article>
+                    <article class="card"><h3>Propellant Trends</h3><p>Energy density, storage, toxicity, cost, restartability, Isp, density, and infrastructure all affect engine choice.</p></article>
+                </div>
+            </section>
+
+            <section class="section" id="stages">
+                <h2>Stages and the Rocket Equation</h2>
+                <p class="section-intro">Staging discards empty tanks and engines. This reduces the mass that later stages must accelerate and improves achievable velocity.</p>
+                <div class="card-grid">
+                    <article class="card"><h3>Single-Stage</h3><p>Few moving parts, but a single structure must carry all launch mass to destination speed.</p></article>
+                    <article class="card"><h3>Serial Staging</h3><p>One stage burns, separates, and the next stage ignites. Most orbital launch vehicles use this arrangement.</p></article>
+                    <article class="card"><h3>Parallel Staging</h3><p>Side boosters burn alongside a core. Strap-on boosters provide high first-stage thrust.</p></article>
+                    <article class="card"><h3>Upper Stages</h3><p>Optimized for vacuum, upper stages perform trajectory correction and final orbital insertion.</p></article>
+                    <article class="card"><h3>Payload Fairing</h3><p>A protective nose shell shields satellites from air and heat until the vehicle reaches thin atmosphere.</p></article>
+                    <article class="card"><h3>Reusable Stages</h3><p>Recovery and refurbishment can reduce hardware cost, though fuel and maintenance requirements remain significant.</p></article>
+                </div>
+                <table>
+                    <thead><tr><th>Stage function</th><th>Main goal</th><th>Typical environment</th></tr></thead>
+                    <tbody>
+                        <tr><td>First stage</td><td>Lift away from ground, overcome drag and gravity</td><td>Dense to thin atmosphere</td></tr>
+                        <tr><td>Interstage</td><td>Separate and protect the next stage</td><td>Near-vacuum</td></tr>
+                        <tr><td>Upper stage</td><td>Build velocity and insert payload</td><td>Vacuum</td></tr>
+                        <tr><td>Kick stage</td><td>Deliver precise deployment or trajectory</td><td>Vacuum</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="section" id="trajectory">
+                <h2>Launch Trajectory</h2>
+                <div class="timeline">
+                    <article class="phase"><strong>1. Liftoff</strong><p>Engines provide thrust above the vehicle's weight; attitude control keeps it stable.</p></article>
+                    <article class="phase"><strong>2. Pitch-over</strong><p>The vehicle begins turning horizontally to build orbital sideways velocity.</p></article>
+                    <article class="phase"><strong>3. Gravity turn</strong><p>Gravity and guidance naturally bend the trajectory while aerodynamics decrease.</p></article>
+                    <article class="phase"><strong>4. Stage separation</strong><p>Explosive bolts, springs, or pneumatic systems separate used hardware safely.</p></article>
+                    <article class="phase"><strong>5. Fairing release</strong><p>The payload fairing separates after aerodynamic heating becomes less severe.</p></article>
+                    <article class="phase"><strong>6. Orbital insertion</strong><p>An upper stage raises velocity enough to enter or transfer between orbits.</p></article>
+                </div>
+                <div class="mini-timeline" aria-label="Compact 3D launch timeline">
+                    <div class="mini-track-scroll">
+                        <ol class="mini-track">
+                            <li><span class="mini-node"></span><span class="mini-stage">Ignition</span><span class="mini-date">T minus 0</span></li>
+                            <li><span class="mini-node"></span><span class="mini-stage">Liftoff</span><span class="mini-date">Ground</span></li>
+                            <li><span class="mini-node"></span><span class="mini-stage">Max Q</span><span class="mini-date">Dense air</span></li>
+                            <li><span class="mini-node"></span><span class="mini-stage">Separation</span><span class="mini-date">Thin air</span></li>
+                            <li><span class="mini-node"></span><span class="mini-stage">Fairing</span><span class="mini-date">Near vacuum</span></li>
+                            <li><span class="mini-node"></span><span class="mini-stage">Orbit</span><span class="mini-date">Free fall</span></li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="orbit">
+                <h2>Orbit: Continuous Free Fall</h2>
+                <p class="section-intro">An orbit is a curved path in which the spacecraft continuously falls toward Earth while moving forward enough to miss it.</p>
+                <div class="card-grid">
+                    <article class="card"><h3>Low Earth Orbit</h3><p>About 160-2,000 km; useful for imaging, human missions, and many communications satellites.</p></article>
+                    <article class="card"><h3>Polar Orbit</h3><p>Crosses near both poles and provides changing global ground coverage.</p></article>
+                    <article class="card"><h3>Geostationary Orbit</h3><p>Above the equator at about 35,786 km, where orbital period matches Earth's rotation.</p></article>
+                    <article class="card"><h3>Hohmann Transfer</h3><p>An efficient two-burn elliptical transfer used to move between circular orbits.</p></article>
+                    <article class="card"><h3>Escape Velocity</h3><p>At Earth's surface, roughly 11.2 km/s provides enough energy to leave Earth's gravity with no further propulsion.</p></article>
+                    <article class="card"><h3>Orbital Maneuvering</h3><p>Impulsive burns alter direction and speed. Plane changes are especially expensive in propellant.</p></article>
+                </div>
+                <div class="orbit-demo" aria-label="Animated 3D orbital model">
+                    <div class="orbit-system">
+                        <div class="orbit-ring"></div><div class="orbit-ring two"></div>
+                        <div class="planet"></div><div class="satellite"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="launch">
+                <h2>Launch Systems and Operations</h2>
+                <div class="card-grid">
+                    <article class="card"><h3>Guidance</h3><p>Inertial sensors, GPS, and onboard flight computers determine position and attitude.</p></article>
+                    <article class="card"><h3>Navigation</h3><p>Kalman filters and trajectory models estimate the vehicle's state from sensor data.</p></article>
+                    <article class="card"><h3>Control</h3><p>Gimbaled engines, control vanes, thrusters, or aerodynamic surfaces keep the vehicle stable.</p></article>
+                    <article class="card"><h3>Telecommunications</h3><p>Telemetry sends health and performance data; command links allow authorized ground updates.</p></article>
+                    <article class="card"><h3>Range Safety</h3><p>Launch ranges define hazards and can terminate a flight if it threatens populated areas.</p></article>
+                    <article class="card"><h3>Abort Systems</h3><p>Crewed spacecraft use escape towers or integrated launch abort systems; cargo vehicles use range termination systems.</p></article>
+                </div>
+            </section>
+
+            <section class="section" id="recovery">
+                <h2>Reuse, Landing, and Recovery</h2>
+                <div class="card-grid">
+                    <article class="card"><h3>Parachutes</h3><p>Capsules and boosters can decelerate in atmosphere, but landing loads and wind remain hazards.</p></article>
+                    <article class="card"><h3>Powered Landing</h3><p>Engines slow a stage near touchdown; grid fins and thrust vectoring control its attitude.</p></article>
+                    <article class="card"><h3>Ocean Landing</h3><p>Crew capsules commonly return under parachutes and are recovered by specialized ships.</p></article>
+                    <article class="card"><h3>Runway Landing</h3><p>The space shuttle used wings and a landing approach because it reentered the atmosphere at hypersonic speed.</p></article>
+                    <article class="card"><h3>Heat Shields</h3><p>A thermal protection system absorbs or ablates heat during atmospheric re-entry.</p></article>
+                    <article class="card"><h3>Refurbishment</h3><p>Reusable hardware must be inspected, replaced where needed, tested, and re-certified for another flight.</p></article>
+                </div>
+            </section>
+
+            <section class="section" id="future">
+                <h2>The Future of Rocketry</h2>
+                <div class="card-grid">
+                    <article class="card"><h3>Fully Reusable Launchers</h3><p>Recovering both stages could reduce hardware cost, but operational and maintenance savings depend on launch cadence.</p></article>
+                    <article class="card"><h3>Methane Engines</h3><p>Liquid methane can offer good performance and can be more practical to manufacture and store than hydrogen.</p></article>
+                    <article class="card"><h3>Reusable Upper Stages</h3><p>Recovery at these speeds is challenging because upper stages reach high velocity and often carry valuable payload systems.</p></article>
+                    <article class="card"><h3>Orbital Refueling</h3><p>Propellant depots could permit larger exploration missions, but add complexity and long-term cryogenic storage challenges.</p></article>
+                    <article class="card"><h3>New Propulsion</h3><p>Fusion, plasma, nuclear electric, and advanced high-Isp concepts remain major research areas.</p></article>
+                    <article class="card"><h3>Sustainable Launches</h3><p>Future work seeks cleaner propellants, lower noise, debris prevention, and responsible use of launch corridors.</p></article>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>Copyright © 2026 CosmoVerse. All rights reserved.</footer>
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+</body>
+</html>
+

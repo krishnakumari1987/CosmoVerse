@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Design a stable Earth orbit by choosing an altitude and launch speed in this interactive CosmoVerse game.">
+    <title>CosmoVerse | Orbit Architect</title>
+    <link rel="stylesheet" href="orbit.css">
+    <script src="orbit.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <a class="other-game" href="black-hole-rescue.html">Black Hole Rescue <span>↗</span></a>
+        </header>
+
+        <section class="layout" aria-label="Orbit Architect mission">
+            <aside class="mission-panel">
+                <p class="eyebrow">Orbital engineering · OA-02</p>
+                <h1>Orbit<br><em>Architect</em></h1>
+                <p class="intro">Choose an altitude and launch speed. Can you place your satellite in a stable circular orbit?</p>
+
+                <div class="control-block">
+                    <label for="altitude">Target altitude</label>
+                    <div class="input-output"><input id="altitude" type="range" min="250" max="2000" step="50" value="500"><output id="altitudeOutput" for="altitude">500 km</output></div>
+                </div>
+                <div class="control-block">
+                    <label for="velocity">Launch velocity</label>
+                    <div class="input-output"><input id="velocity" type="range" min="6" max="10.5" step="0.01" value="7.62"><output id="velocityOutput" for="velocity">7.62 km/s</output></div>
+                </div>
+
+                <div class="ideal-speed">
+                    <span>Ideal circular speed</span>
+                    <strong id="idealSpeed">7.62 km/s</strong>
+                    <button id="setIdeal" type="button">Set recommended speed</button>
+                </div>
+
+                <div class="mission-actions">
+                    <button id="launchButton" class="launch-button" type="button">Launch orbit test <span>→</span></button>
+                    <button id="resetButton" class="reset-button" type="button">Reconfigure</button>
+                </div>
+
+                <div class="mission-status" aria-live="polite">
+                    <span class="status-label">Mission status</span>
+                    <strong id="statusText">Set your orbit parameters.</strong>
+                    <span id="bestScore">Best score · —</span>
+                </div>
+
+                <p class="physics-note">Simplified two-body Newtonian model. Earth is treated as spherical; drag and other bodies are ignored.</p>
+            </aside>
+
+            <div class="arena">
+                <canvas id="orbitCanvas" aria-label="Earth orbit simulation showing the target orbit and satellite trajectory"></canvas>
+                <div class="arena-hud">
+                    <span><i></i> EARTH ORBIT SIMULATOR</span>
+                    <span id="flightReadout">READY · 1,000× SIM TIME</span>
+                </div>
+                <div class="legend">
+                    <span><i class="legend-target"></i> Target orbit</span>
+                    <span><i class="legend-path"></i> Satellite path</span>
+                </div>
+            </div>
+        </section>
+    </main>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

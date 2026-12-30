@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse | Signal Pulse</title>
+    <link rel="stylesheet" href="reaction.css">
+    <script src="reaction.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <main class="shell">
+        <header>
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <p>Reflex protocol</p>
+        </header>
+        <section class="game-layout">
+            <aside>
+                <p class="eyebrow">Reaction training</p>
+                <h1>Signal<br><em>Pulse</em></h1>
+                <p>Wait for the pulse to turn cyan. Strike immediately — a move too soon is a false start.</p>
+                <div class="stats">
+                    <div><span>Current</span><strong id="current">—</strong></div>
+                    <div><span>Best</span><strong id="best">—</strong></div>
+                </div>
+                <div class="attempts">
+                    <span>Recent pulses</span>
+                    <div id="history"></div>
+                </div>
+            </aside>
+            <button id="pulse" class="pulse idle" type="button" aria-label="Signal pulse test">
+                <span class="rings"></span>
+                <span class="pulse-copy">
+                    <strong id="pulseTitle">Start test</strong>
+                    <small id="pulseHint">Press or tap to begin</small>
+                </span>
+            </button>
+        </section>
+    </main>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

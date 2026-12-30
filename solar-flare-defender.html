@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rotate animated solar shields and defend satellites from incoming solar flares.">
+    <title>CosmoVerse | Solar Flare Defender</title>
+    <link rel="stylesheet" href="flare.css">
+    <script src="flare.js" defer></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <p>Helios Defense Network</p>
+        </header>
+        <section class="layout">
+            <aside class="mission-panel">
+                <p class="eyebrow">Solar storm · SFD-03</p>
+                <h1>Solar Flare<br><em>Defender</em></h1>
+                <p class="intro">Rotate the orbital shield to intercept incoming flares before they reach the satellites.</p>
+                <div class="stats">
+                    <div><span>Deflected</span><strong id="score">0</strong></div>
+                    <div><span>Satellites</span><strong id="satellites">3</strong></div>
+                </div>
+                <div class="energy-track"><span id="energyBar"></span></div>
+                <p class="control-heading">Shield controls</p>
+                <div class="control-row"><span><kbd>A</kbd><kbd>D</kbd></span><span>Rotate shield</span></div>
+                <div class="control-row"><span><kbd>←</kbd><kbd>→</kbd></span><span>Alternate controls</span></div>
+                <p id="missionStatus" class="mission-status" aria-live="polite">The Sun is stable. Activate the defense array.</p>
+                <button id="startButton" type="button">Begin storm watch</button>
+            </aside>
+            <section class="arena" aria-label="Solar flare defense area">
+                <canvas id="flareCanvas"></canvas>
+                <div class="arena-hud"><span><i></i> HELIOS ACTIVE</span><span id="stormReadout">STORM: LOW</span></div>
+                <div class="touch-controls" aria-label="Touch shield controls">
+                    <button type="button" data-direction="left" aria-label="Rotate shield left">↶</button>
+                    <button type="button" data-direction="right" aria-label="Rotate shield right">↷</button>
+                </div>
+            </section>
+        </section>
+    </main>
+    <p class="copyright">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>
