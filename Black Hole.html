@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse - Black Holes</title>
+    <script src="mission-tracker.js" data-mission-id="black-hole" defer></script>
+    <style>
+        /* CSS Reset & Space Theme Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #050515;
+            color: #e0e0ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        /* Animated Starry Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #00ffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ff00ff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.7;
+            z-index: -1;
+            animation: twinkle 5s infinite linear;
+        }
+
+        @keyframes twinkle {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-200px); }
+        }
+
+        /* Glowing Nebula Effect */
+        .nebula {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 0, 130, 0.15) 0%, rgba(5, 5, 21, 0) 60%);
+            z-index: -2;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 10, 30, 0.6);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: clamp(12px, 1.4vw, 18px);
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+
+        .nav-links li a {
+            color: #b19cd9;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active-link {
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown summary {
+            color: #b19cd9;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .nav-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .nav-dropdown summary::after {
+            content: " ▾";
+            color: #00ffff;
+        }
+
+        .nav-dropdown summary:hover,
+        .nav-dropdown[open] summary {
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        .nav-links .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 110;
+            display: none;
+            min-width: 150px;
+            padding: 8px;
+            list-style: none;
+            background: rgba(10, 10, 30, 0.96);
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-dropdown[open] .dropdown-menu {
+            display: block;
+        }
+
+        .nav-links > li:hover .dropdown-menu,
+        .nav-links > li:focus-within .dropdown-menu {
+            display: block;
+        }
+
+        .nav-links .dropdown-menu li a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-links .dropdown-menu li a:hover {
+            background: rgba(0, 255, 255, 0.1);
+        }
+
+        @media (max-width: 1050px) {
+            nav { flex-direction: column; gap: 15px; }
+            .nav-links { justify-content: center; flex-wrap: wrap; gap: 12px 18px; }
+        }
+
+        /* Main Content Structure */
+        main {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Content Card Styling */
+        .card {
+            background: rgba(15, 15, 35, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(0, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+        }
+         
+         h3 {
+            font-size: 2.2rem;
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #d0d0ff;
+        }
+
+        /* Space Button */
+        .space-btn {
+            background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+            color: #050515;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .space-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+        }
+
+        /* View Management Classes */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #6c757d;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .blackhole-page-layout {
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 12px;
+            max-width: 1560px;
+            margin: 0 auto;
+        }
+        .blackhole-page-content { min-width: 0; }
+        .blackhole-nav {
+            position: sticky;
+            top: 96px;
+            align-self: start;
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 8px;
+            background: rgba(10,10,30,0.9);
+            border: 1px solid rgba(143,234,255,0.28);
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+            backdrop-filter: blur(12px);
+        }
+        .blackhole-nav a {
+            display: block;
+            padding: 9px 10px;
+            border-radius: 10px;
+            color: #b7dce8;
+            text-decoration: none;
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }
+        .blackhole-nav a::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin: 0 8px 1px 0;
+            border: 1px solid #8feaff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(143,234,255,0.6);
+        }
+        .blackhole-nav a:hover,
+        .blackhole-nav a:focus-visible {
+            color: #8feaff;
+            background: rgba(0,217,255,0.1);
+            outline: none;
+        }
+        .blackhole-page-layout [id] { scroll-margin-top: 112px; }
+        .blackhole-hero { padding: 74px 20px 34px; text-align: center; }
+        .blackhole-hero h1 {
+            color: #8feaff;
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            letter-spacing: 0.13em;
+            text-shadow: 0 0 25px rgba(0,217,255,0.75);
+        }
+        .blackhole-hero p {
+            max-width: 820px;
+            margin: 18px auto 0;
+            color: #d6d1f0;
+            line-height: 1.9;
+            font-size: 1.04rem;
+        }
+        #ton618-stage {
+            position: relative;
+            width: min(900px, 92%);
+            height: 430px;
+            margin: 28px auto 12px;
+            overflow: hidden;
+        }
+        #ton618-stage::after {
+            content: none;
+        }
+        #ton618-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .ton618-label {
+            position: absolute;
+            z-index: 3;
+            left: 24px;
+            bottom: 18px;
+            text-align: left;
+            pointer-events: none;
+        }
+        .ton618-label strong {
+            display: block;
+            color: #fff5d6;
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            letter-spacing: 0.14em;
+            text-shadow: 0 0 14px rgba(255,170,75,0.75);
+        }
+        .ton618-label span {
+            color: #aaa4be;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+        }
+        .status-banner,
+        .blackhole-note {
+            margin: 0 auto 38px;
+            max-width: 900px;
+            padding: 23px 26px;
+            color: #f0edff;
+            background: linear-gradient(135deg, rgba(36,31,66,0.96), rgba(9,9,24,0.96));
+            border: 1px solid rgba(255,179,71,0.42);
+            border-left: 4px solid #ffb347;
+            border-radius: 14px;
+            line-height: 1.8;
+        }
+        .status-banner strong,
+        .blackhole-note strong { color: #ffd18a; }
+        .section-shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto 72px; }
+        .section-heading { text-align: center; margin-bottom: 28px; }
+        .section-heading h2 {
+            color: #8feaff;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            text-shadow: 0 0 18px rgba(0,217,255,0.4);
+        }
+        .section-heading p {
+            max-width: 760px;
+            margin: 14px auto 0;
+            color: #b7b6d1;
+            line-height: 1.8;
+        }
+        .blackhole-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .blackhole-card {
+            background: linear-gradient(180deg, rgba(28,28,52,0.95), rgba(12,12,24,0.96));
+            border: 1px solid rgba(143,234,255,0.20);
+            border-radius: 20px;
+            padding: 20px 18px 18px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 18px 34px rgba(0,0,0,0.22);
+        }
+        .blackhole-card h3 { margin: 0 0 10px; color: #8feaff; font-size: 1.2rem; }
+        .blackhole-card p { margin: 0; color: #d8d4ee; line-height: 1.8; }
+        .blackhole-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            margin-top: 28px;
+        }
+        .flow-step {
+            padding: 18px 15px;
+            text-align: center;
+            background: linear-gradient(145deg, rgba(20,45,68,0.94), rgba(13,15,37,0.96));
+            border: 1px solid rgba(143,234,255,0.26);
+            border-radius: 16px;
+        }
+        .flow-step strong { display: block; margin-bottom: 7px; color: #8feaff; }
+        .flow-step span { color: #c4c2d6; font-size: 0.9rem; line-height: 1.6; }
+        .timeline-section { width: min(950px, calc(100% - 32px)); margin: 0 auto 80px; }
+        .timeline-title {
+            color: #8feaff;
+            text-align: center;
+            font-size: clamp(28px, 4vw, 40px);
+            text-shadow: 0 0 15px rgba(0,217,255,0.55);
+        }
+        .timeline-intro {
+            max-width: 760px;
+            margin: 14px auto 42px;
+            color: #aaa;
+            text-align: center;
+            line-height: 1.8;
+        }
+        .cosmic-timeline { position: relative; list-style: none; padding: 4px 0 4px 38px; }
+        .cosmic-timeline::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            bottom: 10px;
+            left: 14px;
+            width: 2px;
+            background: linear-gradient(#8feaff, #9b74ff, #ff806b, #ffb347);
+            box-shadow: 0 0 14px rgba(0,217,255,0.55);
+        }
+        .timeline-event {
+            --event-color: #8feaff;
+            position: relative;
+            margin-bottom: 22px;
+            padding: 24px 26px;
+            background: linear-gradient(135deg, rgba(24,22,47,0.96), rgba(9,9,24,0.94));
+            border: 1px solid rgba(143,234,255,0.22);
+            border-radius: 18px;
+        }
+        .timeline-event::before {
+            content: "";
+            position: absolute;
+            top: 30px;
+            left: -30px;
+            width: 14px;
+            height: 14px;
+            border: 3px solid #050515;
+            border-radius: 50%;
+            background: var(--event-color);
+            box-shadow: 0 0 16px var(--event-color);
+        }
+        .timeline-date {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--event-color);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+        .timeline-event h3 { margin: 0 0 8px; color: #f0edff; font-size: 1.25rem; }
+        .timeline-event p { color: #c4c2d6; line-height: 1.75; }
+        .blackhole-note {
+            margin: 24px auto 0;
+            background: rgba(0,217,255,0.06);
+            border: 1px solid rgba(143,234,255,0.2);
+        }
+        .blackhole-sources {
+            width: min(1050px, calc(100% - 32px));
+            margin: 0 auto 70px;
+            color: #aaa;
+            line-height: 1.8;
+        }
+        .blackhole-sources h2 { color: #8feaff; margin-bottom: 12px; }
+        .blackhole-sources ul { padding-left: 22px; }
+        .blackhole-sources a { color: #8feaff; }
+        .button-wrap { text-align: center; margin: 30px 0; }
+        .space-btn-link { text-decoration: none; }
+        @media (max-width: 650px) {
+            nav { padding: 15px; flex-direction: column; gap: 15px; }
+            .nav-links { width: 100%; justify-content: center; gap: 12px 15px; flex-wrap: wrap; white-space: normal; }
+            .blackhole-page-layout { display: block; }
+            .blackhole-nav {
+                position: sticky;
+                top: 112px;
+                flex-direction: row;
+                width: calc(100% - 20px);
+                max-height: none;
+                overflow-x: auto;
+                overflow-y: hidden;
+                margin: 10px auto 16px;
+            }
+            .blackhole-nav a { flex: 0 0 auto; white-space: nowrap; }
+            .section-shell, .timeline-section, .blackhole-sources { width: calc(100% - 24px); }
+            #ton618-stage { width: 100%; height: 300px; }
+            .ton618-label { left: 16px; bottom: 12px; }
+        }
+    </style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+
+    <!-- Background Space Elements -->
+    <div class="stars"></div>
+    <div class="nebula"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+        <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Solar System</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Solar System.html">Sun ☀️</a></li>
+                        <li><a href="Planets.html">Planets 🌎</a></li>
+                        <li><a href="Moons.html">Moons 🌕</a></li>
+                        <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Achievements</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="ISRO.html">ISRO</a></li>
+                        <li><a href="NASA.html">NASA</a></li>
+                        <li><a href="CNSA.html">CNSA</a></li>
+                        <li><a href="Roscosmos.html">Roscosmos</a></li>
+                        <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                        <li><a href="NASA Mission.html">NASA Missions</a></li>
+                        <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                        <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Cosmic Bodies</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Stars.html">Stars</a></li>
+                        <li><a href="Nebula.html">Nebulae</a></li>
+                        <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                        <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                        <li><a href="Asteroids.html">Asteroids</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Theories</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                        <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                        <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                        <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                        <li><a href="Antimatter.html">Antimatter</a></li>
+                        <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                        <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                        <li><a href="String Theory.html">String Theory</a></li>
+                        <li><a href="Rocket Science.html">Rocket Science</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Paradoxes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                    </ul>
+                </details>
+            </li>
+            <li>
+               <details class="nav-dropdown">
+                   <summary>Black Holes</summary>
+                   <ul class="dropdown-menu">
+                       <li><a class="active" href="Black Hole.html" aria-current="page">Black Holes</a></li>
+                       <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                       <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+                   </ul>
+               </details>
+            </li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+
+        const container = document.getElementById('ton618-canvas');
+        const stage = document.getElementById('ton618-stage');
+        if (!container || !stage) throw new Error('TON 618 visualization container not found');
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+        camera.position.set(0, 0.9, 5.5);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        container.replaceChildren(renderer.domElement);
+
+        const starPositions = [];
+        for (let i = 0; i < 1300; i++) {
+            starPositions.push(
+                (Math.random() - 0.5) * 28,
+                (Math.random() - 0.5) * 18,
+                -Math.random() * 24 - 2
+            );
+        }
+        const starGeometry = new THREE.BufferGeometry();
+        starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+        const starField = new THREE.Points(
+            starGeometry,
+            new THREE.PointsMaterial({ color: 0xe9efff, size: 0.035, transparent: true, opacity: 0.82 })
+        );
+        scene.add(starField);
+
+        const blackHoleGroup = new THREE.Group();
+        scene.add(blackHoleGroup);
+
+        const hole = new THREE.Mesh(
+            new THREE.SphereGeometry(1.05, 96, 96),
+            new THREE.MeshBasicMaterial({ color: 0x000000 })
+        );
+        blackHoleGroup.add(hole);
+
+        const glow = new THREE.Mesh(
+            new THREE.SphereGeometry(1.28, 64, 64),
+            new THREE.MeshBasicMaterial({
+                color: 0xff8a3d,
+                transparent: true,
+                opacity: 0.14,
+                side: THREE.BackSide,
+                blending: THREE.AdditiveBlending
+            })
+        );
+        blackHoleGroup.add(glow);
+
+        const outerGlow = new THREE.Mesh(
+            new THREE.SphereGeometry(1.52, 64, 64),
+            new THREE.MeshBasicMaterial({
+                color: 0x9d63ff,
+                transparent: true,
+                opacity: 0.08,
+                side: THREE.BackSide,
+                blending: THREE.AdditiveBlending
+            })
+        );
+        blackHoleGroup.add(outerGlow);
+
+        const diskCanvas = document.createElement('canvas');
+        diskCanvas.width = 1024;
+        diskCanvas.height = 512;
+        const diskCtx = diskCanvas.getContext('2d');
+        const diskGradient = diskCtx.createRadialGradient(512, 256, 80, 512, 256, 500);
+        diskGradient.addColorStop(0, 'rgba(255,255,238,1)');
+        diskGradient.addColorStop(0.08, 'rgba(255,244,155,1)');
+        diskGradient.addColorStop(0.16, 'rgba(255,188,87,1)');
+        diskGradient.addColorStop(0.30, 'rgba(255,112,48,0.98)');
+        diskGradient.addColorStop(0.48, 'rgba(230,66,55,0.92)');
+        diskGradient.addColorStop(0.68, 'rgba(133,62,168,0.55)');
+        diskGradient.addColorStop(0.84, 'rgba(70,74,190,0.25)');
+        diskGradient.addColorStop(1, 'rgba(20,20,80,0)');
+        diskCtx.fillStyle = diskGradient;
+        diskCtx.fillRect(0, 0, 1024, 512);
+
+        for (let i = 0; i < 900; i++) {
+            diskCtx.beginPath();
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 100 + Math.random() * 390;
+            const x = 512 + Math.cos(angle) * radius;
+            const y = 256 + Math.sin(angle) * radius * 0.48;
+            diskCtx.arc(x, y, Math.random() * 2.5 + 0.4, 0, Math.PI * 2);
+            diskCtx.fillStyle = Math.random() > 0.55
+                ? `rgba(255,${120 + Math.random() * 110},70,${0.12 + Math.random() * 0.55})`
+                : `rgba(210,180,255,${0.08 + Math.random() * 0.4})`;
+            diskCtx.fill();
+        }
+
+        const diskTexture = new THREE.CanvasTexture(diskCanvas);
+        diskTexture.colorSpace = THREE.SRGBColorSpace;
+        const diskGroup = new THREE.Group();
+        diskGroup.rotation.x = 1.24;
+        blackHoleGroup.add(diskGroup);
+
+        const disk = new THREE.Mesh(
+            new THREE.CircleGeometry(3.05, 128),
+            new THREE.MeshBasicMaterial({
+                map: diskTexture,
+                transparent: true,
+                opacity: 0.98,
+                side: THREE.DoubleSide,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            })
+        );
+        diskGroup.add(disk);
+
+        const orbitPositions = [];
+        const orbitColors = [];
+        for (let i = 0; i < 1800; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 1.25 + Math.pow(Math.random(), 0.65) * 2.3;
+            orbitPositions.push(Math.cos(angle) * radius, Math.sin(angle) * radius, (Math.random() - 0.5) * 0.025);
+            if (radius < 1.8) {
+                orbitColors.push(1.0, 0.72, 0.32);
+            } else if (radius < 2.7) {
+                orbitColors.push(1.0, 0.28, 0.12);
+            } else {
+                orbitColors.push(0.58, 0.38, 0.95);
+            }
+        }
+        const orbitGeometry = new THREE.BufferGeometry();
+        orbitGeometry.setAttribute('position', new THREE.Float32BufferAttribute(orbitPositions, 3));
+        orbitGeometry.setAttribute('color', new THREE.Float32BufferAttribute(orbitColors, 3));
+        const orbitParticles = new THREE.Points(
+            orbitGeometry,
+            new THREE.PointsMaterial({
+                size: 0.018,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.82,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            })
+        );
+        diskGroup.add(orbitParticles);
+
+        const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(1.30, 0.045, 16, 128),
+            new THREE.MeshBasicMaterial({
+                color: 0xffd69a,
+                transparent: true,
+                opacity: 0.98,
+                blending: THREE.AdditiveBlending
+            })
+        );
+        blackHoleGroup.add(ring);
+
+        const lensRing = new THREE.Mesh(
+            new THREE.TorusGeometry(1.62, 0.018, 10, 128),
+            new THREE.MeshBasicMaterial({
+                color: 0xff9a55,
+                transparent: true,
+                opacity: 0.72,
+                blending: THREE.AdditiveBlending
+            })
+        );
+        lensRing.scale.y = 0.58;
+        blackHoleGroup.add(lensRing);
+
+        const shadowRing = new THREE.Mesh(
+            new THREE.RingGeometry(1.07, 1.18, 128),
+            new THREE.MeshBasicMaterial({
+                color: 0xff8e45,
+                transparent: true,
+                opacity: 0.58,
+                side: THREE.DoubleSide,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            })
+        );
+        shadowRing.position.z = 0.04;
+        blackHoleGroup.add(shadowRing);
+
+        let targetX = 0;
+        let targetY = 0;
+        container.addEventListener('pointermove', event => {
+            const rect = container.getBoundingClientRect();
+            targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.42;
+            targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.25;
+        });
+        container.addEventListener('pointerleave', () => {
+            targetX = 0;
+            targetY = 0;
+        });
+
+        function resize() {
+            const rect = stage.getBoundingClientRect();
+            renderer.setSize(rect.width, rect.height);
+            camera.aspect = rect.width / rect.height;
+            camera.updateProjectionMatrix();
+        }
+
+        function animate(time) {
+            requestAnimationFrame(animate);
+            diskTexture.offset.x = time * 0.000018;
+            disk.rotation.z += 0.0012;
+            diskGroup.rotation.z -= 0.00025;
+            orbitParticles.rotation.z -= 0.0011;
+            ring.rotation.z += 0.0018;
+            starField.rotation.z += 0.00008;
+            glow.scale.setScalar(1 + Math.sin(time * 0.0014) * 0.025);
+            outerGlow.scale.setScalar(1 + Math.cos(time * 0.0011) * 0.035);
+            blackHoleGroup.rotation.y += (targetX - blackHoleGroup.rotation.y) * 0.035;
+            blackHoleGroup.rotation.x += (targetY - blackHoleGroup.rotation.x) * 0.035;
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate(0);
+    </script>
+
+    <div class="blackhole-page-layout">
+        <aside class="blackhole-nav" aria-label="Black hole sections">
+            <a href="#blackhole-top">Overview</a>
+            <a href="#blackhole-basics">The Basics</a>
+            <a href="#blackhole-types">Types</a>
+            <a href="#blackhole-formation">How They Form</a>
+            <a href="#blackhole-timeline">Discovery Timeline</a>
+            <a href="#blackhole-structure">Anatomy</a>
+            <a href="#blackhole-effects">Effects and Signals</a>
+            <a href="#blackhole-evidence">Evidence</a>
+            <a href="#blackhole-myths">Facts and Myths</a>
+            <a href="#blackhole-questions">Open Questions</a>
+            <a href="#blackhole-sources">Further Reading</a>
+        </aside>
+
+        <main class="blackhole-page-content">
+            <section class="blackhole-hero" id="blackhole-top">
+                <h1>BLACK HOLES</h1>
+                <div id="ton618-stage" aria-label="Hyper-realistic artistic 3D visualization of the TON 618 black hole">
+                    <div id="ton618-canvas"></div>
+                    <div class="ton618-label">
+                        <strong>TON 618</strong>
+                        <span>ULTRAMASSIVE QUASAR BLACK HOLE</span>
+                    </div>
+                </div>
+                <p>
+                    A black hole is a region of spacetime where gravity is so strong that, once past the event
+                    horizon, nothing and no signal can return to the outside universe. Black holes are real
+                    astrophysical objects described by general relativity.
+                </p>
+            </section>
+
+            <div class="status-banner">
+                <strong>What we know:</strong> Astronomers have observed compact objects with black-hole
+                properties, detected gravitational waves from mergers, and imaged hot material around
+                supermassive black holes. The nature of the central singularity is not yet understood.
+            </div>
+
+            <section class="section-shell" aria-labelledby="blackhole-basics">
+                <header class="section-heading">
+                    <h2 id="blackhole-basics">The Central Idea</h2>
+                    <p>Gravity can curve spacetime until a region becomes causally separated from the outside universe.</p>
+                </header>
+                <div class="blackhole-grid">
+                    <article class="blackhole-card">
+                        <h3>Extreme gravity</h3>
+                        <p>A black hole packs a large amount of mass into a very small region. The exact size depends on the mass and rotation.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Event horizon</h3>
+                        <p>The event horizon is the boundary beyond which light and matter cannot escape back to the external universe.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Not cosmic vacuum cleaners</h3>
+                        <p>Far from a black hole, gravity follows ordinary orbital rules. Objects are pulled in only after entering its strong-gravity region.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Described by spacetime</h3>
+                        <p>General relativity explains a black hole as highly curved spacetime rather than as ordinary matter hiding behind a surface.</p>
+                    </article>
+                </div>
+                <div class="blackhole-flow" aria-label="Simplified collapse and black hole formation sequence">
+                    <div class="flow-step"><strong>Massive object</strong><span>A star or compact gas system accumulates enough mass.</span></div>
+                    <div class="flow-step"><strong>Gravity wins</strong><span>Outward pressure can no longer support the object.</span></div>
+                    <div class="flow-step"><strong>Collapse</strong><span>Material reaches a state inside an event horizon.</span></div>
+                    <div class="flow-step"><strong>Black hole</strong><span>The region keeps mass and angular momentum.</span></div>
+                    <div class="flow-step"><strong>Signals remain</strong><span>Nearby matter and waves reveal the hole indirectly.</span></div>
+                </div>
+                <div class="blackhole-note">
+                    <strong>Important:</strong> The event horizon is not a solid surface. Falling through it may be locally uneventful
+                    for a large black hole, even though the outside universe can never receive a return signal.
+                </div>
+            </section>
+
+            <section class="section-shell" aria-labelledby="blackhole-types">
+                <header class="section-heading">
+                    <h2 id="blackhole-types">Types of Black Holes</h2>
+                    <p>Black holes are classified mainly by mass, origin, spin, and charge.</p>
+                </header>
+                <div class="blackhole-grid">
+                    <article class="blackhole-card">
+                        <h3>Stellar-mass</h3>
+                        <p>Usually several to tens of solar masses, formed from the collapse of massive stars or merger products.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Intermediate-mass</h3>
+                        <p>Likely hundreds to hundreds of thousands of solar masses. Evidence for these objects is growing but less complete.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Supermassive</h3>
+                        <p>Millions to billions of solar masses, found near the centers of many galaxies, including the Milky Way.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Primordial candidates</h3>
+                        <p>Hypothetical small black holes that could have formed in the early universe. They have not been confirmed.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-shell" aria-labelledby="blackhole-formation">
+                <header class="section-heading">
+                    <h2 id="blackhole-formation">How Black Holes Form</h2>
+                    <p>Most known black holes come from stellar collapse or growth at galactic centers.</p>
+                </header>
+                <div class="blackhole-grid">
+                    <article class="blackhole-card">
+                        <h3>Core-collapse</h3>
+                        <p>A very massive star ends fusion and can leave a compact core beyond what neutron degeneracy pressure can support.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Neutron-star merger</h3>
+                        <p>A merger can produce a remnant too massive to remain a neutron star, leaving a newly formed black hole.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Black-hole merger</h3>
+                        <p>Two black holes orbit, lose energy through gravitational waves, and combine into a larger rotating hole.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Galactic growth</h3>
+                        <p>Supermassive holes grow through gas accretion and mergers with other compact objects over cosmic time.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="timeline-section" aria-labelledby="blackhole-timeline">
+                <h2 class="timeline-title" id="blackhole-timeline">A Black Hole Timeline</h2>
+                <p class="timeline-intro">The idea began as a prediction of physics, then grew into an observed and measurable astronomical object.</p>
+                <ol class="cosmic-timeline">
+                    <li class="timeline-event" style="--event-color: #c5a7ff;">
+                        <span class="timeline-date">1783-1915</span>
+                        <h3>Early escape-velocity ideas and relativity</h3>
+                        <p>Natural philosophers imagined “dark stars,” while Einstein's general relativity later supplied a modern description of spacetime.</p>
+                    </li>
+                    <li class="timeline-event" style="--event-color: #8feaff;">
+                        <span class="timeline-date">1916</span>
+                        <h3>Karl Schwarzschild finds a solution</h3>
+                        <p>The Schwarzschild solution described the spacetime around a nonrotating, uncharged spherical mass.</p>
+                    </li>
+                    <li class="timeline-event" style="--event-color: #63c9ff;">
+                        <span class="timeline-date">1967</span>
+                        <h3>The term “black hole” becomes widespread</h3>
+                        <p>Physicist John Wheeler helped popularize the phrase that described these objects compactly.</p>
+                    </li>
+                    <li class="timeline-event" style="--event-color: #54c7b4;">
+                        <span class="timeline-date">1974</span>
+                        <h3>Stephen Hawking predicts Hawking radiation</h3>
+                        <p>Quantum calculations suggested that black holes may slowly emit radiation and eventually lose mass.</p>
+                    </li>
+                    <li class="timeline-event" style="--event-color: #ffb347;">
+                        <span class="timeline-date">2015-2019 onward</span>
+                        <h3>Direct evidence strengthens</h3>
+                        <p>LIGO detected gravitational waves from mergers, while the Event Horizon Telescope imaged radio emission around supermassive holes.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="section-shell" aria-labelledby="blackhole-structure">
+                <header class="section-heading">
+                    <h2 id="blackhole-structure">Parts of a Black Hole</h2>
+                    <p>Different regions have different roles, even if the event horizon hides the interior from outside observers.</p>
+                </header>
+                <div class="blackhole-grid">
+                    <article class="blackhole-card">
+                        <h3>Event horizon</h3>
+                        <p>The boundary defining the region from which no causal signal can escape.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Accretion disk</h3>
+                        <p>Hot gas may orbit outside the hole, heat up, emit radiation, and eventually fall inward.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Photon ring</h3>
+                        <p>Light can follow strongly curved paths near the hole, producing rings and bright regions in images.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Singularity or unknown interior</h3>
+                        <p>General relativity predicts a region where known laws break down, but quantum gravity may replace the classical singularity.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-shell" aria-labelledby="blackhole-effects">
+                <header class="section-heading">
+                    <h2 id="blackhole-effects">Near a Black Hole</h2>
+                    <p>Extremely strong gravity produces several distinctive effects.</p>
+                </header>
+                <div class="blackhole-grid">
+                    <article class="blackhole-card">
+                        <h3>Gravitational redshift</h3>
+                        <p>Light escaping from deep in a gravitational field loses energy and appears shifted to longer wavelengths.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Time dilation</h3>
+                        <p>Outside observers see clocks deeper in the field appear to run more slowly as they approach the horizon.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Tidal forces</h3>
+                        <p>Differences in gravity across an object can stretch it. The effect may be stronger near small holes.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Jets and radiation</h3>
+                        <p>Magnetic fields around accreting holes can launch fast jets, producing radio and high-energy emission.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-shell" aria-labelledby="blackhole-evidence">
+                <header class="section-heading">
+                    <h2 id="blackhole-evidence">Evidence and Observation</h2>
+                    <p>Black holes are detected mainly through gravity and radiation from surrounding matter.</p>
+                </header>
+                <div class="blackhole-grid">
+                    <article class="blackhole-card">
+                        <h3>Orbiting stars</h3>
+                        <p>Stars near the Milky Way's center show that a very massive compact object lies there.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>X-rays and radio</h3>
+                        <p>Hot accretion disks and jets emit detectable X-rays and radio waves.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Gravitational waves</h3>
+                        <p>Interferometers measure spacetime ripples produced by compact-object mergers.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Event-horizon imaging</h3>
+                        <p>Radio telescopes combine into an Earth-size array to observe the shadow and ring around nearby supermassive holes.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-shell" aria-labelledby="blackhole-myths">
+                <header class="section-heading">
+                    <h2 id="blackhole-myths">Facts and Misconceptions</h2>
+                    <p>Many common ideas about black holes exaggerate or simplify their behavior.</p>
+                </header>
+                <div class="blackhole-grid">
+                    <article class="blackhole-card">
+                        <h3>They do not suck everything in</h3>
+                        <p>A planet or star at a safe distance follows its orbit just as it would around an ordinary object of the same mass.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>You cannot escape inside</h3>
+                        <p>Once past the event horizon, all future paths lead inward under classical general relativity.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>They are not visible directly</h3>
+                        <p>We observe effects, radiation, orbiting matter, gravitational waves, and the black-hole shadow rather than the horizon itself.</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Hawking radiation is weak</h3>
+                        <p>Astrophysical black holes are much colder than their surroundings and gain matter faster than predicted Hawking radiation loses it.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-shell" aria-labelledby="blackhole-questions">
+                <header class="section-heading">
+                    <h2 id="blackhole-questions">Questions Scientists Are Still Asking</h2>
+                    <p>Black holes connect gravity, quantum physics, thermodynamics, and the evolution of galaxies.</p>
+                </header>
+                <div class="blackhole-grid">
+                    <article class="blackhole-card">
+                        <h3>What happens at the singularity?</h3>
+                        <p>How can general relativity and quantum physics combine to describe the deepest interior?</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>What is the information paradox?</h3>
+                        <p>Can information about matter remain consistent if a black hole evaporates completely?</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>How do supermassive holes grow?</h3>
+                        <p>How did they become so massive so early in cosmic history?</p>
+                    </article>
+                    <article class="blackhole-card">
+                        <h3>Are primordial holes real?</h3>
+                        <p>Could small black holes from the early universe explain some dark-matter observations?</p>
+                    </article>
+                </div>
+                <div class="blackhole-note">
+                    <strong>In short:</strong> Black holes are not empty holes or ordinary matter under extreme pressure.
+                    They are extreme regions of spacetime whose properties are measured through surrounding matter and gravitational signals.
+                </div>
+            </section>
+
+            <section class="blackhole-sources" aria-labelledby="blackhole-sources">
+                <h2 id="blackhole-sources">Further Reading</h2>
+                <ul>
+                    <li><a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener noreferrer">NASA: Black Holes</a> — educational introduction and latest observations.</li>
+                    <li><a href="https://www.ligo.caltech.edu/page/what-are-black-holes" target="_blank" rel="noopener noreferrer">LIGO: What Are Black Holes?</a> — how gravitational-wave astronomy studies mergers.</li>
+                    <li><a href="https://eventhorizontelescope.org/" target="_blank" rel="noopener noreferrer">Event Horizon Telescope</a> — images and research about supermassive black-hole environments.</li>
+                    <li><a href="Theory Of Reletivity.html">CosmoVerse: Theory of Relativity</a> — the framework used to describe black-hole spacetime.</li>
+                </ul>
+            </section>
+
+            <div class="button-wrap">
+                <a href="Theory Of Reletivity.html" class="space-btn-link">
+                    <button class="space-btn">Explore: Theory of Relativity</button>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>Copyright © 2026 CosmoVerse. All rights reserved. Scientists continue to explore black holes and the nature of spacetime.</p>
+    </footer>
+</body>
+</html>

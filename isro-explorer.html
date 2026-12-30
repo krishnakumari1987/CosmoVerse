@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <script src="mission-tracker.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore major ISRO missions through an interactive mission atlas.">
+    <title>CosmoVerse | ISRO Mission Atlas</title>
+    <link rel="stylesheet" href="isro-explorer.css">
+    <script src="isro-explorer.js" defer></script>
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <nav aria-label="Main navigation">
+            <a href="Home.html">Home</a>
+            <a href="ISRO.html">ISRO overview</a>
+            <a class="current-link" href="isro-explorer.html" aria-current="page">Mission Atlas</a>
+                    <a href="paradoxes.html">Paradoxes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">India's journey to space</p>
+            <h1 id="page-title">ISRO Mission Atlas</h1>
+            <p>
+                Follow the milestones, choose a destination, and see how India's space programme grew from its first
+                satellite to lunar, solar, and human-spaceflight missions.
+            </p>
+        </section>
+
+        <section class="atlas" aria-label="Interactive ISRO mission atlas">
+            <div class="mission-browser">
+                <div class="browser-heading">
+                    <div>
+                        <p class="eyebrow">Choose a mission</p>
+                        <h2>Explore the programme</h2>
+                    </div>
+                    <span class="mission-count" id="mission-count" aria-live="polite">9 missions</span>
+                </div>
+
+                <div class="filters" role="group" aria-label="Filter missions by destination or programme">
+                    <button class="filter-chip selected" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-chip" type="button" data-filter="access" aria-pressed="false">Launch systems</button>
+                    <button class="filter-chip" type="button" data-filter="moon" aria-pressed="false">Moon</button>
+                    <button class="filter-chip" type="button" data-filter="mars" aria-pressed="false">Mars</button>
+                    <button class="filter-chip" type="button" data-filter="sun" aria-pressed="false">Sun</button>
+                    <button class="filter-chip" type="button" data-filter="earth" aria-pressed="false">Earth & navigation</button>
+                    <button class="filter-chip" type="button" data-filter="astronomy" aria-pressed="false">Astronomy</button>
+                    <button class="filter-chip" type="button" data-filter="human" aria-pressed="false">Human spaceflight</button>
+                </div>
+
+                <div class="mission-grid" id="mission-grid" aria-label="Mission choices">
+                    <button class="mission-choice selected" type="button" data-mission="aryabhata" data-category="earth" aria-pressed="true">
+                        <span class="choice-year">1975</span>
+                        <span class="choice-name">Aryabhata</span>
+                        <span class="choice-destination">First satellite</span>
+                    </button>
+                    <button class="mission-choice" type="button" data-mission="slv3" data-category="access" aria-pressed="false">
+                        <span class="choice-year">1980</span>
+                        <span class="choice-name">SLV-3 / Rohini</span>
+                        <span class="choice-destination">Launch capability</span>
+                    </button>
+                    <button class="mission-choice" type="button" data-mission="chandrayaan1" data-category="moon" aria-pressed="false">
+                        <span class="choice-year">2008</span>
+                        <span class="choice-name">Chandrayaan-1</span>
+                        <span class="choice-destination">Moon</span>
+                    </button>
+                    <button class="mission-choice" type="button" data-mission="mom" data-category="mars" aria-pressed="false">
+                        <span class="choice-year">2013–14</span>
+                        <span class="choice-name">Mars Orbiter Mission</span>
+                        <span class="choice-destination">Mars</span>
+                    </button>
+                    <button class="mission-choice" type="button" data-mission="astrosat" data-category="astronomy" aria-pressed="false">
+                        <span class="choice-year">2015</span>
+                        <span class="choice-name">AstroSat</span>
+                        <span class="choice-destination">Deep space</span>
+                    </button>
+                    <button class="mission-choice" type="button" data-mission="navic" data-category="earth" aria-pressed="false">
+                        <span class="choice-year">2013–18</span>
+                        <span class="choice-name">NavIC</span>
+                        <span class="choice-destination">Earth orbit</span>
+                    </button>
+                    <button class="mission-choice" type="button" data-mission="chandrayaan3" data-category="moon" aria-pressed="false">
+                        <span class="choice-year">2023</span>
+                        <span class="choice-name">Chandrayaan-3</span>
+                        <span class="choice-destination">Lunar surface</span>
+                    </button>
+                    <button class="mission-choice" type="button" data-mission="aditya" data-category="sun" aria-pressed="false">
+                        <span class="choice-year">2023–24</span>
+                        <span class="choice-name">Aditya-L1</span>
+                        <span class="choice-destination">Sun–Earth L1</span>
+                    </button>
+                    <button class="mission-choice" type="button" data-mission="gaganyaan" data-category="human" aria-pressed="false">
+                        <span class="choice-year">In development</span>
+                        <span class="choice-name">Gaganyaan</span>
+                        <span class="choice-destination">Human spaceflight</span>
+                    </button>
+                </div>
+            </div>
+
+            <article class="mission-detail" id="mission-detail" aria-live="polite" aria-atomic="true">
+                <div class="route-visual" id="route-visual" data-destination="earth" aria-hidden="true">
+                    <div class="route-stars"></div>
+                    <svg class="route-path" viewBox="0 0 640 260" role="presentation">
+                        <path id="route-line" d="M92 174 Q250 40 497 122"></path>
+                    </svg>
+                    <div class="route-earth"><span>EARTH</span></div>
+                    <div class="route-target" id="route-target"><span id="route-label">ORBIT</span></div>
+                    <div class="route-caption">Conceptual route · not to scale</div>
+                </div>
+
+                <div class="detail-body">
+                    <div class="detail-topline">
+                        <span class="detail-category" id="detail-category">EARTH & NAVIGATION</span>
+                        <span class="detail-year" id="detail-year">1975</span>
+                    </div>
+                    <h2 id="detail-name">Aryabhata</h2>
+                    <p class="detail-destination" id="detail-destination">Destination: Earth orbit</p>
+                    <p class="detail-summary" id="detail-summary">
+                        India's first satellite began the country's space journey and helped build early spacecraft engineering experience.
+                    </p>
+
+                    <div class="mission-fact">
+                        <span class="fact-icon" aria-hidden="true">✦</span>
+                        <div>
+                            <strong>Why it matters</strong>
+                            <p id="detail-impact">A first step in developing national capability in satellite design, testing, and operations.</p>
+                        </div>
+                    </div>
+
+                    <div class="mission-milestone">
+                        <span class="milestone-line" aria-hidden="true"></span>
+                        <span class="milestone-dot" aria-hidden="true"></span>
+                        <div>
+                            <span class="milestone-label">Mission milestone</span>
+                            <p id="detail-milestone">Launched on 19 April 1975.</p>
+                        </div>
+                    </div>
+                    <a class="guide-link" href="ISRO Mission.html">Read the full ISRO mission guide <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+        </section>
+
+        <section class="atlas-note">
+            <strong>How to read this atlas:</strong> dates and route sketches are simplified for exploration. The diagram
+            does not show real distances, orbital paths, or mission durations. Gaganyaan is a programme in development;
+            future milestones are not presented as completed events.
+        </section>
+
+        <section class="sources" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Continue exploring</h2>
+            <p>Use the overview for highlights, or visit ISRO for primary mission updates.</p>
+            <div class="source-links">
+                <a href="ISRO.html">ISRO overview</a>
+                <a href="ISRO Mission.html">Detailed ISRO mission guide</a>
+                <a href="https://www.isro.gov.in/" target="_blank" rel="noopener noreferrer">Official ISRO website ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="Home.html">← Back to CosmoVerse</a>
+        <span>Interactive mission atlas · CosmoVerse</span>
+    </footer>
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>
+

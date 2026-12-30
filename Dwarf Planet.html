@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse - Dwarf Planets</title>
+    <script src="mission-tracker.js" data-mission-id="dwarf-worlds" defer></script>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050515;
+    color: #e0e0ff;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 150px, cyan, transparent),
+    radial-gradient(1px 1px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 200px, #ff00ff, transparent);
+
+    background-size: 350px 350px;
+    animation: twinkle 8s linear infinite;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10,10,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,255,255,0.2);
+}
+
+.nav-brand {
+    color: cyan;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #b19cd9;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: cyan;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown summary {
+    color: #b19cd9;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: " ▾";
+    color: cyan;
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown[open] summary {
+    color: cyan;
+}
+
+.nav-links .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 110;
+    display: none;
+    min-width: 150px;
+    padding: 8px;
+    list-style: none;
+    background: rgba(10,10,30,0.96);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+}
+
+.nav-dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.nav-links > li:hover .dropdown-menu,
+.nav-links > li:focus-within .dropdown-menu {
+    display: block;
+}
+
+.nav-links .dropdown-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.nav-links .dropdown-menu li a:hover {
+    background: rgba(0,255,255,0.1);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+.hero h2 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #aaa;
+    letter-spacing: 3px;
+}
+
+/* 3D SUN */
+
+#sun-container {
+    width: 100%;
+    height: 420px;
+    position: relative;
+}
+
+#sun-container canvas {
+    display: block;
+}
+
+/* FACTS SECTION */
+
+.facts-section {
+    max-width: 1000px;
+    margin: 10px auto 100px;
+    padding: 20px;
+}
+
+.facts-title {
+    text-align: center;
+    font-size: 38px;
+    color: #ffb347;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #ff6500 ;
+}
+
+.facts-intro {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.facts-card {
+    background: linear-gradient(180deg, rgba(18, 18, 38, 0.9), rgba(8, 8, 20, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 25px 60px rgba(0,0,0,0.35);
+}
+
+.facts-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.fact-card {
+    background: linear-gradient(180deg, rgba(30, 30, 56, 0.88), rgba(16, 16, 30, 0.9));
+    border: 1px solid rgba(255, 180, 71, 0.2);
+    border-radius: 16px;
+    padding: 20px 18px 18px;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.04), 0 10px 24px rgba(255, 180, 71, 0.12);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(255, 180, 71, 0.16);
+}
+
+.fact-card::before {
+    content: "☀";
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: #ffad33;
+    font-size: 20px;
+}
+
+.fact-card strong {
+    display: block;
+    margin: 0 0 10px 28px;
+    color: #00ffff;
+    font-size: 1.05rem;
+}
+
+.fact-card span {
+    display: block;
+    margin-left: 28px;
+    color: #d5d5ed;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(10,10,30,0.8);
+    color: #777;
+    border-top: 1px solid rgba(0,255,255,0.15);
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    #sun-container {
+        height: 320px;
+    }
+
+    .facts-title {
+        font-size: 29px;
+    }
+}
+.button-wrap {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.space-btn-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.space-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+    color: #050515;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.space-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+}
+
+/* DWARF PLANET SHOWCASE */
+
+.planet-nav {
+    position: fixed;
+    top: 50%;
+    left: 24px;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    transform: translateY(-50%);
+    background: rgba(10,10,30,0.82);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 30px;
+    backdrop-filter: blur(12px);
+}
+
+.planet-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px 9px 9px;
+    border-radius: 22px;
+    color: #b19cd9;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+
+.planet-nav a:hover,
+.planet-nav a:focus-visible {
+    color: cyan;
+    background: rgba(0,255,255,0.12);
+    outline: none;
+}
+
+.planet-nav-dot {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    border: 2px solid cyan;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0,255,255,0.7);
+}
+
+.planet-nav-label {
+    white-space: nowrap;
+}
+
+.planet-section {
+    scroll-margin-top: 110px;
+}
+
+.hero {
+    min-height: 72vh;
+}
+
+.hero h1 {
+    color: #54C7B4;
+    text-shadow: 0 0 25px #44AB9A;
+    letter-spacing: 6px;
+}
+
+.hero p {
+    max-width: 700px;
+    line-height: 1.7;
+}
+
+.dwarf-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 20px 10px;
+    text-align: center;
+}
+
+.dwarf-showcase h2 {
+    margin-bottom: 10px;
+    color: var(--planet-color);
+    font-size: clamp(25px, 4vw, 40px);
+    letter-spacing: 6px;
+    text-shadow: 0 0 18px var(--planet-color);
+}
+
+.dwarf-showcase p {
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+.dwarf-orbit {
+    width: min(360px, 78vw);
+    aspect-ratio: 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    perspective: 900px;
+    animation: dwarfFloat 5s ease-in-out infinite;
+}
+
+.dwarf-sphere {
+    width: 68%;
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+    background-size: 200% 100%;
+    animation: surfaceDrift 32s linear infinite;
+    box-shadow:
+        inset -30px -12px 40px rgba(0,0,0,0.75),
+        inset 10px 0 24px rgba(255,255,255,0.28),
+        0 0 42px color-mix(in srgb, var(--planet-color) 45%, transparent);
+}
+
+.dwarf-sphere::before,
+.dwarf-sphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.dwarf-sphere::before {
+    background:
+        radial-gradient(ellipse at 28% 24%, rgba(255,255,255,0.55), transparent 22%),
+        radial-gradient(ellipse at 70% 78%, rgba(0,0,0,0.3), transparent 45%);
+}
+
+.dwarf-sphere::after {
+    background: linear-gradient(105deg, transparent 28%, rgba(255,255,255,0.17) 48%, transparent 67%);
+    transform: translateX(-120%);
+    animation: lightSweep 8s ease-in-out infinite;
+}
+
+.ceres-sphere {
+    --planet-color: #bdb8ae;
+    background-color: #77736b;
+    background-image:
+        radial-gradient(ellipse at 28% 34%, #bdb7aa 0 3%, transparent 4%),
+        radial-gradient(ellipse at 65% 58%, #433f3c 0 5%, #928b7e 6% 8%, transparent 9%),
+        radial-gradient(ellipse at 76% 28%, #d2cabb 0 2%, transparent 3%),
+        radial-gradient(ellipse at 42% 72%, #514c47 0 4%, transparent 5%),
+        repeating-linear-gradient(12deg, transparent 0 22px, rgba(220,215,203,0.16) 24px 26px, transparent 30px 45px),
+        linear-gradient(125deg, #b0a99a, #544f49 52%, #8f887a);
+}
+
+.pluto-sphere {
+    --planet-color: #e2a983;
+    background-color: #94644f;
+    background-image:
+        radial-gradient(ellipse at 38% 56%, #f5dfb2 0 16%, #dfc99e 17% 23%, transparent 24%),
+        radial-gradient(ellipse at 72% 29%, #633f36 0 5%, #b58468 6% 12%, transparent 13%),
+        radial-gradient(ellipse at 26% 24%, #d6ae90 0 7%, transparent 8%),
+        repeating-linear-gradient(165deg, transparent 0 18px, rgba(60,35,34,0.22) 20px 22px, transparent 25px 38px),
+        linear-gradient(135deg, #d9b396, #784c40 55%, #c28e70);
+}
+
+.haumea-sphere {
+    width: 76%;
+    height: 54%;
+    border-radius: 48%;
+    --planet-color: #b8dce8;
+    background-color: #a7c7d2;
+    background-image:
+        radial-gradient(ellipse at 34% 32%, #e6f4f6 0 6%, transparent 7%),
+        radial-gradient(ellipse at 68% 63%, #7299a8 0 5%, transparent 6%),
+        repeating-linear-gradient(14deg, transparent 0 15px, rgba(255,255,255,0.22) 17px 19px, transparent 23px 34px),
+        linear-gradient(140deg, #e0f0f3, #7295a2 58%, #c4dbe0);
+    transform: rotate(-12deg);
+}
+
+.makemake-sphere {
+    --planet-color: #e9a47e;
+    background-color: #a66347;
+    background-image:
+        radial-gradient(ellipse at 25% 63%, #dfb29a 0 5%, transparent 6%),
+        radial-gradient(ellipse at 68% 36%, #733f32 0 7%, #bd8062 8% 12%, transparent 13%),
+        radial-gradient(ellipse at 47% 25%, #e7c2a8 0 3%, transparent 4%),
+        repeating-linear-gradient(30deg, transparent 0 20px, rgba(70,35,28,0.2) 22px 24px, transparent 28px 42px),
+        linear-gradient(125deg, #d29776, #7d4938 55%, #c17b5c);
+}
+
+.eris-sphere {
+    --planet-color: #d3dded;
+    background-color: #aeb8c7;
+    background-image:
+        radial-gradient(ellipse at 30% 38%, #f4f6f7 0 5%, transparent 6%),
+        radial-gradient(ellipse at 70% 64%, #697684 0 5%, #aeb8c7 6% 9%, transparent 10%),
+        radial-gradient(ellipse at 56% 24%, #e6eaed 0 3%, transparent 4%),
+        repeating-linear-gradient(150deg, transparent 0 24px, rgba(255,255,255,0.18) 26px 28px, transparent 32px 48px),
+        linear-gradient(135deg, #e6e9eb, #818d9c 57%, #c4ccd4);
+}
+
+.haumea-orbit::before {
+    content: "";
+    position: absolute;
+    width: 92%;
+    height: 30%;
+    border: 2px solid rgba(223,241,247,0.75);
+    border-radius: 50%;
+    transform: rotateX(68deg) rotateZ(-12deg);
+    box-shadow: 0 0 14px rgba(184,220,232,0.55);
+}
+
+@keyframes dwarfFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes surfaceDrift {
+    from { background-position: 0 center; }
+    to { background-position: 200% center; }
+}
+
+@keyframes lightSweep {
+    0%, 25% { transform: translateX(-120%); }
+    65%, 100% { transform: translateX(120%); }
+}
+
+.facts-section {
+    max-width: 1000px;
+    margin: 35px auto 80px;
+    padding: 20px;
+    scroll-margin-top: 110px;
+}
+
+.facts-section .facts-title {
+    color: var(--planet-color, cyan);
+    text-shadow: 0 0 15px var(--planet-color, cyan);
+}
+
+.facts-card ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.facts-card li {
+    position: relative;
+    padding: 20px 18px 18px 46px;
+    color: #d5d5ed;
+    font-size: 16px;
+    line-height: 1.7;
+    background: linear-gradient(180deg, rgba(30,30,56,0.88), rgba(16,16,30,0.9));
+    border: 1px solid color-mix(in srgb, var(--planet-color, cyan) 35%, transparent);
+    border-radius: 16px;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.04), 0 10px 24px color-mix(in srgb, var(--planet-color, cyan) 12%, transparent);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.facts-card li:hover {
+    transform: translateY(-4px);
+}
+
+.facts-card li::before {
+    content: "✦";
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: var(--planet-color, cyan);
+    font-size: 20px;
+}
+
+.facts-card strong {
+    display: block;
+    margin: 0 0 8px;
+    color: cyan;
+    font-size: 1.05rem;
+}
+
+@media (max-width: 650px) {
+    .planet-nav {
+        left: 8px;
+        padding: 6px;
+    }
+
+    .planet-nav a {
+        width: 38px;
+        height: 38px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .planet-nav-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .facts-card {
+        padding: 20px;
+    }
+
+    .facts-title {
+        font-size: 29px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+
+    <!-- Background Space Elements -->
+    <div class="stars"></div>
+    <div class="nebula"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+        <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Solar System</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Solar System.html">Sun ☀️</a></li>
+                        <li><a href="Planets.html">Planets 🌎</a></li>
+                        <li><a href="Moons.html">Moons 🌕</a></li>
+                        <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Achievements</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="ISRO.html">ISRO</a></li>
+                        <li><a href="NASA.html">NASA</a></li>
+                        <li><a href="CNSA.html">CNSA</a></li>
+                        <li><a href="Roscosmos.html">Roscosmos</a></li>
+                        <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                        <li><a href="NASA Mission.html">NASA Missions</a></li>
+                        <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                        <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Cosmic Bodies</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Stars.html">Stars</a></li>
+                        <li><a href="Nebula.html">Nebulae</a></li>
+                        <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                        <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                        <li><a href="Asteroids.html">Asteroids</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Theories</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                        <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                        <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                        <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                        <li><a href="Antimatter.html">Antimatter</a></li>
+                        <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                        <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                        <li><a href="String Theory.html">String Theory</a></li>
+                        <li><a href="Rocket Science.html">Rocket Science</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Paradoxes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                    </ul>
+                </details>
+            </li>
+            <li>
+               <details class="nav-dropdown">
+                   <summary>Black Holes</summary>
+                   <ul class="dropdown-menu">
+                       <li><a href="Black Hole.html">Black Holes</a></li>
+                       <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                       <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+                   </ul>
+               </details>
+            </li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+
+    <aside class="planet-nav" aria-label="Dwarf planet sections">
+        <a href="#ceres" title="Go to Ceres"><span class="planet-nav-dot" aria-hidden="true"></span><span class="planet-nav-label">Ceres</span></a>
+        <a href="#pluto" title="Go to Pluto"><span class="planet-nav-dot" aria-hidden="true"></span><span class="planet-nav-label">Pluto</span></a>
+        <a href="#haumea" title="Go to Haumea"><span class="planet-nav-dot" aria-hidden="true"></span><span class="planet-nav-label">Haumea</span></a>
+        <a href="#makemake" title="Go to Makemake"><span class="planet-nav-dot" aria-hidden="true"></span><span class="planet-nav-label">Makemake</span></a>
+        <a href="#eris" title="Go to Eris"><span class="planet-nav-dot" aria-hidden="true"></span><span class="planet-nav-label">Eris</span></a>
+    </aside>
+
+    <main>
+        <section class="hero">
+            <h1>4. DWARF PLANETS</h1>
+            <p>SMALL WORLDS · BIG STORIES FROM THE EDGE OF OUR SOLAR SYSTEM</p>
+        </section>
+
+        <section class="dwarf-showcase planet-section" id="ceres" style="--planet-color: #bdb8ae;">
+            <h2>1. CERES</h2>
+            <p>THE LARGEST OBJECT IN THE ASTEROID BELT</p>
+            <div class="dwarf-orbit" role="img" aria-label="Animated 3D-style model of cratered Ceres">
+                <div class="dwarf-sphere ceres-sphere"></div>
+            </div>
+        </section>
+        <section class="facts-section" style="--planet-color: #bdb8ae;">
+            <h2 class="facts-title">☄ Amazing Facts About Ceres</h2>
+            <p class="facts-intro">Ceres is the only dwarf planet in the inner solar system. It travels through the asteroid belt between Mars and Jupiter.</p>
+            <div class="facts-card"><ul>
+                <li><strong>First Discovered:</strong> Giuseppe Piazzi spotted Ceres in 1801. It was first classified as a planet, then an asteroid, and later a dwarf planet.</li>
+                <li><strong>Size:</strong> Ceres is about 940 kilometers across and contains roughly one-third of the asteroid belt's total mass.</li>
+                <li><strong>Where It Lives:</strong> Its orbit lies in the main asteroid belt, about 2.8 times farther from the Sun than Earth on average.</li>
+                <li><strong>A Year:</strong> Ceres takes about 4.6 Earth years to complete one trip around the Sun.</li>
+                <li><strong>A Day:</strong> It rotates once in about 9 hours, making its day short compared with its year.</li>
+                <li><strong>Bright Crater Spots:</strong> The bright deposits in Occator Crater are mostly salts left behind by briny liquid reaching the surface.</li>
+                <li><strong>Water-Rich World:</strong> Ceres contains water ice and hydrated minerals; evidence suggests salty water has moved beneath its crust.</li>
+                <li><strong>NASA's Dawn Mission:</strong> The Dawn spacecraft orbited Ceres from 2015 to 2018 and mapped its surface in detail.</li>
+            </ul></div>
+        </section>
+
+        <section class="dwarf-showcase planet-section" id="pluto" style="--planet-color: #e2a983;">
+            <h2>2. PLUTO</h2>
+            <p>THE HEART-SHAPED WORLD OF THE KUIPER BELT</p>
+            <div class="dwarf-orbit" role="img" aria-label="Animated 3D-style model of Pluto with its bright heart-shaped region">
+                <div class="dwarf-sphere pluto-sphere"></div>
+            </div>
+        </section>
+        <section class="facts-section" style="--planet-color: #e2a983;">
+            <h2 class="facts-title">❤️ Amazing Facts About Pluto</h2>
+            <p class="facts-intro">Beyond Neptune, Pluto is a cold, complex world with mountains, glaciers, a thin atmosphere, and a remarkable family of moons.</p>
+            <div class="facts-card"><ul>
+                <li><strong>Size:</strong> Pluto is about 2,377 kilometers in diameter, roughly one-fifth Earth's diameter.</li>
+                <li><strong>Kuiper Belt:</strong> It orbits the Sun in the distant Kuiper Belt, at an average distance of about 5.9 billion kilometers.</li>
+                <li><strong>Long Year:</strong> One orbit takes about 248 Earth years; Pluto completed its first observed full orbit since discovery in 1930 in 2178.</li>
+                <li><strong>Slow Day:</strong> Pluto rotates once every 6.4 Earth days, in the opposite direction to most planets.</li>
+                <li><strong>Five Moons:</strong> Pluto's known moons are Charon, Styx, Nix, Kerberos, and Hydra. Charon is so large that both bodies orbit a shared point in space.</li>
+                <li><strong>Demoted in 2006:</strong> Pluto was reclassified from a planet to a dwarf planet in 2006 after the IAU set new rules for a celestial body to be considered a planet.</li>
+                <li><strong>Heart on Pluto:</strong> The bright, heart-shaped region is called Tombaugh Regio; part of it is a broad plain of nitrogen ice.</li>
+                <li><strong>Ice Mountains:</strong> Some mountains are made of water ice, which is hard and strong at Pluto's extremely low temperatures.</li>
+                <li><strong>New Horizons:</strong> NASA's spacecraft flew past Pluto in 2015, revealing its varied terrain and hazy atmosphere.</li>
+            </ul></div>
+        </section>
+
+        <section class="dwarf-showcase planet-section" id="haumea" style="--planet-color: #b8dce8;">
+            <h2>3. HAUMEA</h2>
+            <p>A FAST-SPINNING, ICY WORLD WITH A RING</p>
+            <div class="dwarf-orbit haumea-orbit" role="img" aria-label="Animated 3D-style model of elongated Haumea and its ring">
+                <div class="dwarf-sphere haumea-sphere"></div>
+            </div>
+        </section>
+        <section class="facts-section" style="--planet-color: #b8dce8;">
+            <h2 class="facts-title">❄ Amazing Facts About Haumea</h2>
+            <p class="facts-intro">Haumea is a distant, rapidly rotating dwarf planet. Its fast spin stretches it into an unusual elongated shape.</p>
+            <div class="facts-card"><ul>
+                <li><strong>Elongated Shape:</strong> Haumea is not spherical; its rapid rotation gives it the shape of an elongated ellipsoid, roughly 2,000 kilometers along its longest axis.</li>
+                <li><strong>Very Fast Spin:</strong> One rotation takes only about 3.9 hours, one of the shortest days among large solar-system objects.</li>
+                <li><strong>Kuiper Belt Home:</strong> Haumea orbits beyond Neptune and takes about 284 Earth years to circle the Sun.</li>
+                <li><strong>Two Moons:</strong> It has two known moons, Hiʻiaka and Namaka.</li>
+                <li><strong>Known Ring:</strong> Haumea was the first known dwarf planet found to have a ring, discovered through observations in 2017.</li>
+                <li><strong>Icy Surface:</strong> Its bright surface contains crystalline water ice, which is unusual on an ancient, cold world exposed to space.</li>
+                <li><strong>Family of Fragments:</strong> Several icy Kuiper Belt objects share similar orbits and are thought to be fragments from an ancient collision involving Haumea.</li>
+                <li><strong>Name:</strong> Haumea is named after the Hawaiian goddess associated with childbirth and fertility.</li>
+            </ul></div>
+        </section>
+
+        <section class="dwarf-showcase planet-section" id="makemake" style="--planet-color: #e9a47e;">
+            <h2>4. MAKEMAKE</h2>
+            <p>A BRIGHT, FROZEN WORLD BEYOND NEPTUNE</p>
+            <div class="dwarf-orbit" role="img" aria-label="Animated 3D-style model of reddish Makemake">
+                <div class="dwarf-sphere makemake-sphere"></div>
+            </div>
+        </section>
+        <section class="facts-section" style="--planet-color: #e9a47e;">
+            <h2 class="facts-title">✨ Amazing Facts About Makemake</h2>
+            <p class="facts-intro">Makemake is a bright, distant dwarf planet in the Kuiper Belt, named for a creator deity of the Rapa Nui people of Easter Island.</p>
+            <div class="facts-card"><ul>
+                <li><strong>Size:</strong> Makemake is about 1,430 kilometers across, making it one of the largest known Kuiper Belt objects.</li>
+                <li><strong>Far from the Sun:</strong> Its average distance is about 45 astronomical units, or roughly 6.8 billion kilometers.</li>
+                <li><strong>Long Year:</strong> Makemake takes about 305 Earth years to complete an orbit around the Sun.</li>
+                <li><strong>Short Day:</strong> It rotates about once every 22.5 hours.</li>
+                <li><strong>Frozen Surface:</strong> Its surface is extremely cold and covered with volatile ices, including methane and likely ethane.</li>
+                <li><strong>One Known Moon:</strong> A small, faint moon nicknamed MK 2 was discovered in observations announced in 2016.</li>
+                <li><strong>Discovered in 2005:</strong> Makemake was found by a team led by astronomer Michael Brown and was officially recognized as a dwarf planet in 2008.</li>
+                <li><strong>Thin or No Atmosphere:</strong> Observations indicate Makemake lacks a substantial global atmosphere, though gases may form a temporary atmosphere near its closest approach to the Sun.</li>
+            </ul></div>
+        </section>
+
+        <section class="dwarf-showcase planet-section" id="eris" style="--planet-color: #d3dded;">
+            <h2>5. ERIS</h2>
+            <p>A DENSE, FROZEN WORLD IN THE DISTANT DISK</p>
+            <div class="dwarf-orbit" role="img" aria-label="Animated 3D-style model of icy Eris">
+                <div class="dwarf-sphere eris-sphere"></div>
+            </div>
+        </section>
+        <section class="facts-section" style="--planet-color: #d3dded;">
+            <h2 class="facts-title">🔹 Amazing Facts About Eris</h2>
+            <p class="facts-intro">Eris is a distant, icy dwarf planet whose discovery helped prompt astronomers to define what counts as a planet.</p>
+            <div class="facts-card"><ul>
+                <li><strong>Similar in Size to Pluto:</strong> Eris is about 2,326 kilometers across, close to Pluto in size, but it is more massive.</li>
+                <li><strong>Remote Orbit:</strong> Eris currently travels through a distant region beyond the Kuiper Belt. Its average distance from the Sun is about 68 astronomical units.</li>
+                <li><strong>Longest Year:</strong> Eris takes about 558 Earth years to complete one orbit around the Sun.</li>
+                <li><strong>A Day:</strong> Eris rotates once in about 25.9 hours.</li>
+                <li><strong>Moon Dysnomia:</strong> Eris has one known moon, Dysnomia, whose orbit helps astronomers estimate Eris's mass.</li>
+                <li><strong>Frozen Surface:</strong> Methane ice on its surface reflects sunlight, giving Eris a bright, pale appearance.</li>
+                <li><strong>Discovery:</strong> Eris was discovered in 2005. Its discovery, along with other distant worlds, contributed to the 2006 definition of dwarf planets.</li>
+                <li><strong>Very Cold:</strong> Because it is so far from the Sun, Eris receives little sunlight and has an exceptionally frigid surface.</li>
+            </ul></div>
+        </section>
+    </main>
+
+    <footer>
+        Copyright © 2026 CosmoVerse. All rights reserved.
+    </footer>
+</body>
+</html>

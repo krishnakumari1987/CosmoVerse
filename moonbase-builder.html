@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build a safe lunar base by placing habitats, power, oxygen, water, communications, and research modules.">
+    <title>CosmoVerse | Moonbase Builder</title>
+    <link rel="stylesheet" href="moonbase.css">
+    <script src="moonbase.js" defer></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <p>Lunar Habitat Division</p>
+        </header>
+        <section class="layout">
+            <aside class="mission-panel">
+                <p class="eyebrow">South Pole mission · LB-04</p>
+                <h1>Moonbase<br><em>Builder</em></h1>
+                <p class="intro">Place six essential modules on the 4 × 4 grid. Keep connected systems close enough and leave the central crater clear.</p>
+                <div class="resources">
+                    <div><span>Power</span><strong id="power">0%</strong></div>
+                    <div><span>Safety</span><strong id="safety">0%</strong></div>
+                </div>
+                <div class="module-list" id="moduleList"></div>
+                <p id="missionStatus" class="mission-status" aria-live="polite">Select a module, then choose an open grid tile.</p>
+                <button id="checkButton" type="button">Check base</button>
+                <button id="resetButton" class="reset" type="button">Reset layout</button>
+            </aside>
+            <section class="build-area" aria-label="Lunar base construction grid">
+                <div class="build-heading"><div><p class="eyebrow">Construction site</p><h2>Shackleton Sector</h2></div><span>GRAVITY 0.16g</span></div>
+                <div class="grid-wrap">
+                    <div class="grid" id="grid" aria-label="Moonbase 4 by 4 grid"></div>
+                    <div class="crater-label">CRATER<br>RESTRICTED</div>
+                </div>
+            </section>
+        </section>
+    </main>
+    <p class="copyright">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

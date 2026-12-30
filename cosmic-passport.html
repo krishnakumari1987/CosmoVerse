@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <script src="mission-tracker.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your CosmoVerse discoveries, stamp completed space missions, and unlock explorer badges.">
+    <title>CosmoVerse | Cosmic Passport</title>
+    <link rel="stylesheet" href="cosmic-passport.css">
+    <script src="lesson-badges.js" defer></script>
+    <script src="cosmic-passport.js" defer></script>
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <nav aria-label="Main navigation">
+            <a href="Home.html">Home</a>
+            <a href="cosmic-explorer.html">Cosmic Explorer</a>
+                    <a href="paradoxes.html">Paradoxes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Mission Control · Explorer log</p>
+            <h1 id="page-title">Cosmic Passport</h1>
+            <p class="intro-copy">
+                Keep a record of the worlds, scales, and ideas you explore. Complete missions to collect stamps
+                and unlock explorer badges.
+            </p>
+        </section>
+
+        <section class="passport-overview" aria-label="Passport progress">
+            <article class="passport-card">
+                <div class="passport-card-top">
+                    <div>
+                        <p class="card-eyebrow">CosmoVerse Exploration Agency</p>
+                        <h2>Explorer Passport</h2>
+                    </div>
+                    <span class="passport-emblem" aria-hidden="true">✦</span>
+                </div>
+                <div class="passport-card-bottom">
+                    <div>
+                        <span class="passport-label">Crew class</span>
+                        <strong>Curious Observer</strong>
+                    </div>
+                    <div>
+                        <span class="passport-label">Flight log</span>
+                        <strong>Stored on this device</strong>
+                    </div>
+                </div>
+                <span class="passport-orbit orbit-a" aria-hidden="true"></span>
+                <span class="passport-orbit orbit-b" aria-hidden="true"></span>
+            </article>
+
+            <article class="progress-panel">
+                <div class="progress-heading">
+                    <div>
+                        <p class="eyebrow">Your exploration progress</p>
+                        <h2><span id="stamp-count">0</span> of <span id="mission-total">17</span> missions stamped</h2>
+                    </div>
+                    <span class="progress-icon" aria-hidden="true">🚀</span>
+                </div>
+                <progress id="passport-progress" max="17" value="0" aria-label="Passport mission progress"
+                          aria-valuetext="0 of 17 missions stamped"></progress>
+                <p class="next-badge" id="next-badge">Stamp your first mission to earn Rookie Explorer.</p>
+                <p class="storage-note">Progress is saved in this browser only. No account or sign-in required.</p>
+            </article>
+        </section>
+
+        <section class="badge-section" aria-labelledby="badge-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Achievements</p>
+                    <h2 id="badge-heading">Explorer badges</h2>
+                </div>
+                <span class="section-caption">One badge for every mission, plus exploration milestones</span>
+            </div>
+            <div class="badge-list" id="badge-list" aria-live="polite"></div>
+        </section>
+
+        <section class="badge-section" aria-labelledby="lesson-badge-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Lesson achievements</p>
+                    <h2 id="lesson-badge-heading">Lesson badges</h2>
+                </div>
+                <span class="section-caption">Earn a unique badge by completing each lesson quiz</span>
+            </div>
+            <div class="badge-list" id="lesson-badge-list" aria-live="polite"></div>
+        </section>
+
+        <section class="mission-section" aria-labelledby="mission-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Choose your next destination</p>
+                    <h2 id="mission-heading">Mission board</h2>
+                </div>
+                <button class="reset-button" id="clear-progress" type="button">Reset passport</button>
+            </div>
+            <p class="mission-instructions">Complete a mission's lesson quiz and answer at least 7 of 10 questions correctly to earn its mission badge.</p>
+            <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+            <div class="mission-grid" id="mission-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="Home.html">← Back to CosmoVerse</a>
+        <span>Your journey, saved locally</span>
+    </footer>
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>
+

@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <script src="mission-tracker.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn what cosmic rays are, why ultra-high-energy cosmic rays are difficult to explain, and how the GZK cutoff narrows their possible sources.">
+    <title>CosmoVerse - Cosmic Ray Paradox</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050515;
+    color: #e0e0ff;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 150px, cyan, transparent),
+    radial-gradient(1px 1px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 200px, #ff00ff, transparent);
+
+    background-size: 350px 350px;
+    animation: twinkle 8s linear infinite;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10,10,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,255,255,0.2);
+}
+
+.nav-brand {
+    color: cyan;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #b19cd9;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: cyan;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown summary {
+    color: #b19cd9;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: " ▾";
+    color: cyan;
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown[open] summary {
+    color: cyan;
+}
+
+.nav-links .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 110;
+    display: none;
+    min-width: 150px;
+    padding: 8px;
+    list-style: none;
+    background: rgba(10,10,30,0.96);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+}
+
+.nav-dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.nav-links > li:hover .dropdown-menu,
+.nav-links > li:focus-within .dropdown-menu {
+    display: block;
+}
+
+.nav-links .dropdown-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.nav-links .dropdown-menu li a:hover {
+    background: rgba(0,255,255,0.1);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+.hero h2 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #aaa;
+    letter-spacing: 3px;
+}
+
+/* 3D SUN */
+
+#sun-container {
+    width: 100%;
+    height: 420px;
+    position: relative;
+}
+
+#sun-container canvas {
+    display: block;
+}
+
+/* FACTS SECTION */
+
+.facts-section {
+    max-width: 1000px;
+    margin: 10px auto 100px;
+    padding: 20px;
+}
+
+.facts-title {
+    text-align: center;
+    font-size: 38px;
+    color: #ffb347;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #ff6500 ;
+}
+
+.facts-intro {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.facts-card {
+    background: linear-gradient(180deg, rgba(18, 18, 38, 0.9), rgba(8, 8, 20, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 25px 60px rgba(0,0,0,0.35);
+}
+
+.facts-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.fact-card {
+    background: linear-gradient(180deg, rgba(30, 30, 56, 0.88), rgba(16, 16, 30, 0.9));
+    border: 1px solid rgba(255, 180, 71, 0.2);
+    border-radius: 16px;
+    padding: 20px 18px 18px;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.04), 0 10px 24px rgba(255, 180, 71, 0.12);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(255, 180, 71, 0.16);
+}
+
+.fact-card::before {
+    content: "☀";
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: #ffad33;
+    font-size: 20px;
+}
+
+.fact-card strong {
+    display: block;
+    margin: 0 0 10px 28px;
+    color: #00ffff;
+    font-size: 1.05rem;
+}
+
+.fact-card span {
+    display: block;
+    margin-left: 28px;
+    color: #d5d5ed;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(10,10,30,0.8);
+    color: #777;
+    border-top: 1px solid rgba(0,255,255,0.15);
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    #sun-container {
+        height: 320px;
+    }
+
+    .facts-title {
+        font-size: 29px;
+    }
+}
+.button-wrap {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.space-btn-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.space-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+    color: #050515;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.space-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+}
+
+/* COSMIC TIMELINE */
+
+.hero h1 {
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+}
+
+.hero p {
+    max-width: 760px;
+    line-height: 1.8;
+    letter-spacing: 1.5px;
+}
+
+.timeline-section {
+    width: min(950px, calc(100% - 32px));
+    margin: 0 auto 80px;
+}
+
+.timeline-title,
+.mini-timeline-title {
+    color: #ffb347;
+    text-align: center;
+    font-size: clamp(28px, 4vw, 40px);
+    text-shadow: 0 0 15px rgba(255,101,0,0.65);
+}
+
+.timeline-intro {
+    max-width: 760px;
+    margin: 14px auto 42px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.cosmic-timeline {
+    position: relative;
+    list-style: none;
+    padding: 4px 0 4px 38px;
+}
+
+.cosmic-timeline::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 14px;
+    width: 2px;
+    background: linear-gradient(#fff0b3, #ff8a40, #9b74ff, #00d9ff);
+    box-shadow: 0 0 14px rgba(0,217,255,0.55);
+}
+
+.timeline-event {
+    --event-color: #ffb347;
+    position: relative;
+    margin-bottom: 22px;
+    padding: 24px 26px;
+    background: linear-gradient(135deg, rgba(24,22,47,0.96), rgba(9,9,24,0.94));
+    border: 1px solid rgba(255,180,71,0.22);
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.24);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.timeline-event::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: -30px;
+    width: 14px;
+    height: 14px;
+    border: 3px solid #050515;
+    border-radius: 50%;
+    background: var(--event-color);
+    box-shadow: 0 0 16px var(--event-color);
+}
+
+.timeline-event:hover {
+    transform: translateX(5px);
+    border-color: var(--event-color);
+}
+
+.timeline-date {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--event-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.timeline-event h3 {
+    margin-bottom: 8px;
+    color: #f0edff;
+    font-size: 1.25rem;
+}
+
+.timeline-event p {
+    color: #c4c2d6;
+    line-height: 1.75;
+}
+
+.timeline-note {
+    margin: 24px 0 0;
+    color: #9693ad;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+/* COMPACT 3D TIMELINE */
+
+.mini-timeline {
+    margin: 0 auto 76px;
+    padding: 28px 20px 34px;
+    width: min(1050px, calc(100% - 32px));
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(20,19,43,0.88), rgba(7,7,22,0.92));
+    border: 1px solid rgba(0,217,255,0.2);
+    border-radius: 24px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.32), inset 0 0 28px rgba(91,84,255,0.08);
+}
+
+.mini-timeline-title {
+    color: #8feaff;
+    font-size: clamp(22px, 3vw, 30px);
+    text-shadow: 0 0 15px rgba(0,217,255,0.55);
+}
+
+.mini-timeline-caption {
+    margin: 9px 0 28px;
+    color: #9693ad;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.mini-track-scroll {
+    overflow-x: auto;
+    padding: 12px 4px 20px;
+    scrollbar-color: #56528f #111125;
+}
+
+.mini-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(110px, 1fr));
+    min-width: 620px;
+    list-style: none;
+    perspective: 700px;
+    transform: rotateX(18deg);
+}
+
+.mini-track::before {
+    content: "";
+    position: absolute;
+    top: 23px;
+    left: 10%;
+    right: 10%;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #ffb347, #ff6a62, #a887ff, #54c7ff);
+    box-shadow: 0 0 18px rgba(125,132,255,0.65), 0 8px 12px rgba(0,0,0,0.7);
+    transform: translateZ(-18px);
+}
+
+.mini-track li {
+    --node-color: #ffb347;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+}
+
+.mini-track li:nth-child(2) { --node-color: #ff796c; }
+.mini-track li:nth-child(3) { --node-color: #ad91ff; }
+.mini-track li:nth-child(4) { --node-color: #63c9ff; }
+.mini-track li:nth-child(5) { --node-color: #d7efff; }
+
+.mini-node {
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #fff, var(--node-color) 35%, #15152c 100%);
+    box-shadow: inset -6px -5px 9px rgba(0,0,0,0.65), 0 0 18px var(--node-color);
+    animation: nodePulse 3s ease-in-out infinite alternate;
+}
+
+.mini-track li:nth-child(even) .mini-node {
+    animation-delay: -1.5s;
+}
+
+.mini-stage {
+    color: #e4e1f7;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.mini-date {
+    color: #9c99b7;
+    font-size: 0.76rem;
+}
+
+@keyframes nodePulse {
+    from { transform: translateZ(0) scale(0.94); }
+    to { transform: translateZ(16px) scale(1.08); }
+}
+
+@media (max-width: 650px) {
+    .timeline-section {
+        width: calc(100% - 24px);
+    }
+
+    .timeline-event {
+        padding: 20px 18px;
+    }
+
+    .timeline-event::before {
+        left: -30px;
+    }
+
+    .mini-timeline {
+        width: calc(100% - 24px);
+        padding: 24px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.nav-links a.active {
+    color: cyan;
+}
+
+.hero h1 {
+    color: #8feaff;
+    text-shadow: 0 0 25px rgba(0,217,255,0.65);
+}
+
+.hero p {
+    max-width: 760px;
+    line-height: 1.8;
+    letter-spacing: 1.5px;
+}
+
+.evidence-section,
+.multiverse-section {
+    width: min(1050px, calc(100% - 32px));
+    margin: 0 auto 70px;
+}
+
+.evidence-grid,
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.evidence-card,
+.model-card {
+    padding: 22px;
+    background: linear-gradient(160deg, rgba(22,22,47,0.96), rgba(8,8,24,0.96));
+    border: 1px solid rgba(0,217,255,0.18);
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.25);
+}
+
+.evidence-card h3,
+.model-card h3 {
+    margin-bottom: 10px;
+    color: #8feaff;
+    font-size: 1.2rem;
+}
+
+.evidence-card p,
+.model-card p {
+    color: #c4c2d6;
+    line-height: 1.75;
+}
+
+.status-banner {
+    margin: 0 auto 38px;
+    padding: 23px 26px;
+    max-width: 900px;
+    color: #f0edff;
+    background: linear-gradient(135deg, rgba(36,31,66,0.96), rgba(9,9,24,0.96));
+    border: 1px solid rgba(255,179,71,0.42);
+    border-left: 4px solid #ffb347;
+    border-radius: 14px;
+    line-height: 1.8;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.24);
+}
+
+.status-banner strong {
+    color: #ffd18a;
+}
+
+.evidence-section .timeline-intro,
+.multiverse-section .timeline-intro {
+    margin-bottom: 30px;
+}
+
+.multiverse-section .timeline-title {
+    color: #c5a7ff;
+    text-shadow: 0 0 15px rgba(165,125,255,0.55);
+}
+
+.model-card {
+    border-color: rgba(165,125,255,0.22);
+}
+
+.model-card h3 {
+    color: #c5a7ff;
+}
+
+.science-note {
+    margin-top: 24px;
+    padding: 18px 20px;
+    color: #bdb9d2;
+    background: rgba(165,125,255,0.07);
+    border: 1px solid rgba(165,125,255,0.2);
+    border-radius: 14px;
+    line-height: 1.75;
+}
+
+.sources {
+    width: min(1050px, calc(100% - 32px));
+    margin: 0 auto 70px;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.sources h2 {
+    margin-bottom: 12px;
+    color: #8feaff;
+}
+
+.sources ul {
+    padding-left: 22px;
+}
+
+.sources a {
+    color: #8feaff;
+}
+
+@media (max-width: 650px) {
+    .status-banner {
+        padding: 19px;
+    }
+
+    .evidence-section,
+    .multiverse-section,
+    .sources {
+        width: calc(100% - 24px);
+    }
+}
+.space-btn {
+            background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+            color: #050515;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .space-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+        }
+</style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+
+    <!-- Background Space Elements -->
+    <div class="stars"></div>
+    <div class="nebula"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+        <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Solar System</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Solar System.html">Sun ☀️</a></li>
+                        <li><a href="Planets.html">Planets 🌎</a></li>
+                        <li><a href="Moons.html">Moons 🌕</a></li>
+                        <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Achievements</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="ISRO.html">ISRO</a></li>
+                        <li><a href="NASA.html">NASA</a></li>
+                        <li><a href="CNSA.html">CNSA</a></li>
+                        <li><a href="Roscosmos.html">Roscosmos</a></li>
+                        <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                        <li><a href="NASA Mission.html">NASA Missions</a></li>
+                        <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                        <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Cosmic Bodies</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Stars.html">Stars</a></li>
+                        <li><a href="Nebula.html">Nebulae</a></li>
+                        <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                        <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                        <li><a href="Asteroids.html">Asteroids</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Theories</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                        <li><a class="active" href="Multiverse.html">Universe / Multiverse</a></li>
+                        <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                        <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                        <li><a href="Antimatter.html">Antimatter</a></li>
+                        <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                        <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                        <li><a href="String Theory.html">String Theory</a></li>
+                        <li><a href="Rocket Science.html">Rocket Science</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Paradoxes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a class="active" href="Cosmic Ray Paradox.html" aria-current="page">Cosmic Ray Paradox ⚡</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+               <details class="nav-dropdown">
+                   <summary>Black Holes</summary>
+                   <ul class="dropdown-menu">
+                       <li><a href="Black Hole.html">Black Holes</a></li>
+                       <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                       <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+                   </ul>
+               </details>
+            </li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+
+    <main>
+        <section class="hero" aria-labelledby="cosmic-ray-title">
+            <h1 id="cosmic-ray-title">COSMIC RAY PARADOX</h1>
+            <p>
+                Why can particles from space carry more energy than particles accelerated in
+                human-made laboratories—and how can the universe keep delivering such particles
+                across enormous distances?
+            </p>
+        </section>
+
+        <p class="status-banner">
+            <strong>Short answer:</strong> Cosmic rays are not light rays. They are high-speed
+            particles—mostly protons and atomic nuclei—that strike Earth from space. The paradox
+            is strongest at ultra-high energies, where known physics predicts a maximum travel
+            distance and yet rare particles appear to have been detected above that limit.
+        </p>
+
+        <section class="evidence-section" aria-labelledby="what-are-cosmic-rays">
+            <h2 class="timeline-title" id="what-are-cosmic-rays">What Are Cosmic Rays?</h2>
+            <p class="timeline-intro">
+                Cosmic rays are particles accelerated to relativistic speeds by energetic
+                astrophysical processes. They interact with Earth's atmosphere and create cascades
+                of secondary particles called air showers.
+            </p>
+            <div class="evidence-grid">
+                <article class="evidence-card">
+                    <h3>Protons</h3>
+                    <p>Hydrogen nuclei are the most common component of cosmic rays near Earth, especially at lower energies.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Atomic nuclei</h3>
+                    <p>Cosmic rays also contain helium and heavier nuclei. Their composition helps scientists infer possible sources.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Electrons and positrons</h3>
+                    <p>A smaller fraction consists of electrons and antimatter particles such as positrons.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Secondary particles</h3>
+                    <p>Primary cosmic rays collide with air molecules, producing muons, pions, gamma rays, and other particles.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="multiverse-section" aria-labelledby="energy-scale">
+            <h2 class="timeline-title" id="energy-scale">The Energy Scale</h2>
+            <p class="timeline-intro">
+                Cosmic-ray energies cover a vast range. A low-energy cosmic-ray particle may carry
+                only a little more energy than radiation at the top of the atmosphere, while a
+                single ultra-high-energy particle can carry as much kinetic energy as a fast-moving ball.
+            </p>
+            <div class="model-grid">
+                <article class="model-card">
+                    <h3>GeV range</h3>
+                    <p>Billion-electron-volt particles are common and strongly affected by the Sun's magnetic activity.</p>
+                </article>
+                <article class="model-card">
+                    <h3>TeV to PeV range</h3>
+                    <p>Trillion to quadrillion electron volts—energies associated with supernova remnants and powerful particle accelerators.</p>
+                </article>
+                <article class="model-card">
+                    <h3>EeV range</h3>
+                    <p>Exa-electron-volt particles exceed 10¹⁸ eV. Their origins remain uncertain and their arrival is extremely rare.</p>
+                </article>
+                <article class="model-card">
+                    <h3>Above 100 EeV</h3>
+                    <p>The rarest particles approach or exceed the GZK cutoff region, about 5 × 10¹⁹ eV for protons.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="timeline-section" aria-labelledby="cosmic-ray-history">
+            <h2 class="timeline-title" id="cosmic-ray-history">A Brief History</h2>
+            <p class="timeline-intro">The study of cosmic rays began with unexplained radiation detected during high-altitude balloon flights.</p>
+            <ol class="cosmic-timeline">
+                <li class="timeline-event" style="--event-color: #ffb347;">
+                    <span class="timeline-date">1912</span>
+                    <h3>Victor Hess discovers cosmic radiation</h3>
+                    <p>Hess flew electroscopes in balloons and found that radiation increased with altitude, suggesting an extraterrestrial origin.</p>
+                </li>
+                <li class="timeline-event" style="--event-color: #ff796c;">
+                    <span class="timeline-date">1930s</span>
+                    <h3>Particles and air showers are identified</h3>
+                    <p>Observations revealed that cosmic rays create cascades of secondary particles as they enter Earth's atmosphere.</p>
+                </li>
+                <li class="timeline-event" style="--event-color: #ad91ff;">
+                    <span class="timeline-date">1966</span>
+                    <h3>The GZK cutoff is proposed</h3>
+                    <p>Kenneth Greisen, Vadim Kuzmin, and Georgiy Zatsepin showed that extreme-energy protons should lose energy through cosmic microwave background photons.</p>
+                </li>
+                <li class="timeline-event" style="--event-color: #63c9ff;">
+                    <span class="timeline-date">1991</span>
+                    <h3>The “Oh-My-God!” particle</h3>
+                    <p>The Fly's Eye detector recorded a particle with an estimated energy near 3 × 10²⁰ eV—far beyond the expected cutoff if it traveled a cosmological distance.</p>
+                </li>
+                <li class="timeline-event" style="--event-color: #d7efff;">
+                    <span class="timeline-date">2004 onward</span>
+                    <h3>Modern observatories</h3>
+                    <p>The Pierre Auger Observatory and Telescope Array use surface detectors and fluorescence telescopes to study the rarest air showers.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="evidence-section" aria-labelledby="gzk-cutoff">
+            <h2 class="timeline-title" id="gzk-cutoff">The GZK Cutoff</h2>
+            <p class="timeline-intro">
+                The GZK cutoff is the central feature of the cosmic-ray energy paradox. It is not a
+                claim that particles cannot be created with extremely high energy; it limits how far
+                a very energetic proton can travel through the present universe.
+            </p>
+            <div class="evidence-grid">
+                <article class="evidence-card">
+                    <h3>The cosmic microwave background</h3>
+                    <p>The universe is filled with low-energy microwave photons left over from the early hot universe.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>The pion-production threshold</h3>
+                    <p>At sufficient energy, a proton can strike a CMB photon and produce a pion, losing part of its energy.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Distance shrinks</h3>
+                    <p>Repeated interactions limit proton travel to a scale of roughly tens of megaparsecs at the highest energies.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>The apparent conflict</h3>
+                    <p>Events near or above the cutoff may require nearby sources, nearby but unusual sources, or particles heavier than isolated protons.</p>
+                </article>
+            </div>
+            <p class="science-note">
+                The cutoff applies mainly to protons at these energies. Heavy nuclei can behave
+                differently because they may break apart through interactions with background
+                radiation. Therefore, composition is an essential clue.
+            </p>
+        </section>
+
+        <section class="multiverse-section" aria-labelledby="possible-answers">
+            <h2 class="timeline-title" id="possible-answers">Possible Explanations</h2>
+            <p class="timeline-intro">
+                Scientists have several explanations. A complete answer must also reproduce the
+                measured energy spectrum, arrival directions, composition, and event rate.
+            </p>
+            <div class="model-grid">
+                <article class="model-card">
+                    <h3>Nearby astrophysical accelerators</h3>
+                    <p>Active galaxies, radio galaxy lobes, gamma-ray bursts, or extreme magnetized regions may accelerate particles close enough to avoid major GZK losses.</p>
+                </article>
+                <article class="model-card">
+                    <h3>Heavy nuclei</h3>
+                    <p>Iron or other heavy nuclei may reach Earth with a high total energy while individual nucleons are below the proton cutoff threshold.</p>
+                </article>
+                <article class="model-card">
+                    <h3>Measurement uncertainty</h3>
+                    <p>Air-shower reconstructions estimate energy indirectly, so detector calibration and interpretation can shift event classifications.</p>
+                </article>
+                <article class="model-card">
+                    <h3>Incomplete source models</h3>
+                    <p>Magnetic fields can alter arrival directions, and unusual mixtures of sources or compositions can create spectra that differ from simple predictions.</p>
+                </article>
+                <article class="model-card">
+                    <h3>New physics</h3>
+                    <p>Some models propose changes in special relativity or interactions at extreme energies. These ideas remain highly constrained by observations.</p>
+                </article>
+                <article class="model-card">
+                    <h3>Exotic particle production</h3>
+                    <p>Top-down models suggest ultra-high-energy particles might come from decaying superheavy relics or topological defects, but such models lack direct evidence.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="evidence-section" aria-labelledby="how-we-measure">
+            <h2 class="timeline-title" id="how-we-measure">How Scientists Study Cosmic Rays</h2>
+            <p class="timeline-intro">
+                At extremely high energies, direct balloon or satellite detectors collect too few
+                particles. Large ground observatories instead study the giant air showers created
+                in Earth's atmosphere.
+            </p>
+            <div class="evidence-grid">
+                <article class="evidence-card">
+                    <h3>Particle detectors</h3>
+                    <p>Stations on the ground measure shower particles when they reach Earth's surface.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Fluorescence telescopes</h3>
+                    <p>They observe ultraviolet light emitted by nitrogen molecules as a shower passes through the atmosphere.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Radio detection</h3>
+                    <p>Radio antennas observe electromagnetic emission produced by charged particles in an air shower.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Arrival-direction maps</h3>
+                    <p>Researchers compare the directions of cosmic rays with galaxy distributions and known energetic objects.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="evidence-section" aria-labelledby="limits">
+            <h2 class="timeline-title" id="limits">What Is and Is Not Proven</h2>
+            <div class="evidence-grid">
+                <article class="evidence-card">
+                    <h3>Confirmed</h3>
+                    <p>Cosmic rays exist, contain several particle types, span a huge energy range, and produce observable air showers.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Supported but evolving</h3>
+                    <p>The GZK effect is predicted by well-tested particle and radiation physics, and observed spectra show suppression near its scale.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Not fully known</h3>
+                    <p>Most ultra-high-energy events do not point unambiguously to a specific source or reveal one exact acceleration mechanism.</p>
+                </article>
+                <article class="evidence-card">
+                    <h3>Not proof of new physics</h3>
+                    <p>An unusual or apparently super-cutoff event does not by itself require exotic particles or a violation of relativity.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="sources" aria-labelledby="cosmic-ray-sources">
+            <h2 id="cosmic-ray-sources">Further Reading</h2>
+            <ul>
+                <li><a href="https://www.cosmos.esa.int/web/cosmic-rays" target="_blank" rel="noopener noreferrer">ESA Cosmic Rays</a> — space-based perspective on cosmic-ray research.</li>
+                <li><a href="https://www.auger.org/" target="_blank" rel="noopener noreferrer">Pierre Auger Observatory</a> — observatory for ultra-high-energy cosmic rays.</li>
+                <li><a href="https://telescopearray.org/" target="_blank" rel="noopener noreferrer">Telescope Array</a> — ground-based cosmic-ray observatory in Utah.</li>
+                <li><a href="https://science.nasa.gov/astrophysics/focus-areas/particle-astrophysics/" target="_blank" rel="noopener noreferrer">NASA Particle Astrophysics</a> — cosmic rays and related high-energy phenomena.</li>
+            </ul>
+        </section>
+
+        <div class="button-wrap">
+            <a href="Hawking Radiation.html" class="space-btn-link">
+                <button class="space-btn">Explore: Hawking Radiation</button>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Copyright © 2026 CosmoVerse. All rights reserved. Cosmic rays remain natural messengers from the universe's most extreme environments.</p>
+    </footer>
+</body>
+</html>

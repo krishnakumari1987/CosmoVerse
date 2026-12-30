@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Europa's hidden ocean, collect science samples, and return safely to your lander.">
+    <title>CosmoVerse | Europa Deep Dive</title>
+    <link rel="stylesheet" href="europa.css">
+    <script src="europa.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <a href="Moons.html">Europa field notes ↗</a>
+    </header>
+    <main>
+        <section class="intro">
+            <p class="eyebrow">Subsurface expedition · EDD-01</p>
+            <h1>Europa Deep Dive</h1>
+            <p>Explore a fictional section of Europa's hidden ocean. Recover three science readings, then guide the sub back to the lander before its battery runs out.</p>
+        </section>
+        <section class="mission">
+            <aside class="mission-panel">
+                <p class="eyebrow">Mission control</p>
+                <h2>Ocean survey</h2>
+                <p class="mission-copy">Avoid the warm vent plumes: they drain extra power.</p>
+                <div class="readout"><span>Samples</span><strong id="sample-count">0 / 3</strong></div>
+                <div class="readout"><span>Battery</span><strong id="battery-value">100%</strong></div>
+                <progress id="battery-bar" max="100" value="100" aria-label="Submersible battery"></progress>
+                <p id="mission-status" class="mission-status" role="status" aria-live="polite">Recover the three ocean readings.</p>
+                <div class="controls" aria-label="Submersible direction controls">
+                    <button type="button" data-dir="up" aria-label="Move up">↑</button>
+                    <button type="button" data-dir="left" aria-label="Move left">←</button>
+                    <button type="button" data-dir="down" aria-label="Move down">↓</button>
+                    <button type="button" data-dir="right" aria-label="Move right">→</button>
+                </div>
+                <p class="control-help">Use arrow keys or WASD. Touch controls also available.</p>
+                <button class="restart" id="restart" type="button">Restart expedition</button>
+            </aside>
+            <div class="ocean-panel">
+                <canvas id="ocean" width="900" height="520" aria-label="Top-down Europa ocean map. Collect three science readings and return to the lander."></canvas>
+                <div class="map-legend"><span>◆ Lander</span><span>✦ Ocean reading</span><span>◉ Warm vent</span></div>
+            </div>
+        </section>
+        <p class="science-note">Europa is thought to have a global ocean beneath its icy crust. The sample sites and submersible shown here are fictional.</p>
+    </main>
+</body>
+</html>

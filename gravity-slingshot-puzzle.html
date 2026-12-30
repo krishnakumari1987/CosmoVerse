@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plan a low-fuel gravity-assist trajectory around a giant planet in this interactive puzzle.">
+    <title>CosmoVerse | Gravity Slingshot Puzzle</title>
+    <link rel="stylesheet" href="slingshot.css">
+    <script src="slingshot.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <a href="Rocket Science.html">Rocket science ↗</a>
+    </header>
+    <main>
+        <section class="intro">
+            <p class="eyebrow">Trajectory lab · GSP-01</p>
+            <h1>Gravity Slingshot Puzzle</h1>
+            <p>Set a launch angle and speed. Let the planet bend your path toward the distant beacon while avoiding a close flyby.</p>
+        </section>
+        <section class="mission">
+            <aside class="controls-panel">
+                <p class="eyebrow">Flight planning</p>
+                <h2>Reach the beacon</h2>
+                <p class="challenge">Find a safe flyby that reaches the target gate. Use the lowest launch speed you can manage.</p>
+                <label for="angle">Launch angle <output id="angle-value">0°</output></label>
+                <input id="angle" type="range" min="-45" max="45" step="1" value="0">
+                <div class="range-caption"><span>−45°</span><span>+45°</span></div>
+                <label for="speed">Launch speed <output id="speed-value">7.5 units</output></label>
+                <input id="speed" type="range" min="5" max="10" step="0.1" value="7.5">
+                <div class="range-caption"><span>Lower fuel</span><span>Higher speed</span></div>
+                <button id="launch" class="launch" type="button">Simulate trajectory →</button>
+                <button id="reset" class="reset" type="button">Reset flight plan</button>
+                <p id="flight-status" class="flight-status" role="status" aria-live="polite">The blue planet's gravity will curve your trajectory.</p>
+                <p class="best-speed">Best launch speed: <strong id="best-speed">—</strong></p>
+            </aside>
+            <div class="flight-panel">
+                <canvas id="flight-map" width="900" height="560" aria-label="Trajectory map showing spacecraft, gas giant, and target beacon."></canvas>
+                <div class="legend"><span><i class="legend-planet"></i> Planet</span><span><i class="legend-path"></i> Trajectory</span><span><i class="legend-target"></i> Target gate</span></div>
+            </div>
+        </section>
+        <p class="science-note">This is a simplified two-dimensional model. Real gravity assists depend on the spacecraft's velocity relative to a moving planet.</p>
+    </main>
+</body>
+</html>

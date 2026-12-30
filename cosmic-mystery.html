@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Investigate cosmic mysteries by studying evidence, choosing an explanation, and checking the scientific verdict.">
+    <title>CosmoVerse | Cosmic Mystery Files</title>
+    <link rel="stylesheet" href="cosmic-mystery.css">
+    <script src="cosmic-mystery.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <nav aria-label="Main navigation">
+            <a href="Home.html">Home</a>
+            <a href="cosmic-evidence-lab.html">Evidence Lab</a>
+            <a href="cosmic-passport.html">Cosmic Passport</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">CosmoVerse signature experience · Investigation desk</p>
+            <h1 id="page-title">Cosmic Mystery Files</h1>
+            <p class="intro-copy">
+                Every case starts with a cosmic question. Examine the clues, make your best call,
+                and see what the evidence actually tells us—and what is still unknown.
+            </p>
+            <div class="progress-summary" aria-live="polite">
+                <span class="progress-orbit" aria-hidden="true">✦</span>
+                <span><strong id="case-progress">0 / 5 cases solved</strong><small>Investigation record saved on this device</small></span>
+            </div>
+            <details class="evidence-guide">
+                <summary>How to read evidence labels</summary>
+                <div class="label-guide">
+                    <article><span class="evidence-label observed">Observed</span><p>Recorded directly by instruments, experiments, or geological samples.</p></article>
+                    <article><span class="evidence-label supported">Strongly supported</span><p>An interpretation backed by multiple independent lines of evidence.</p></article>
+                    <article><span class="evidence-label inferred">Inferred</span><p>A conclusion drawn from observations using scientific models.</p></article>
+                    <article><span class="evidence-label hypothesis">Hypothesis</span><p>A possible explanation that is still being tested or is not confirmed.</p></article>
+                </div>
+            </details>
+        </section>
+
+        <section class="case-room" aria-labelledby="case-list-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Choose a file</p>
+                    <h2 id="case-list-heading">Which mystery will you investigate?</h2>
+                </div>
+                <p class="section-note">There may not be a final answer for every case. Good science makes uncertainty visible.</p>
+            </div>
+            <div class="case-list" id="case-list" role="group" aria-label="Cosmic mystery cases"></div>
+        </section>
+
+        <section class="case-log" aria-labelledby="case-log-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Your field notes</p>
+                    <h2 id="case-log-heading">Solved case record</h2>
+                </div>
+                <p class="section-note">Select a solved case to review its clues and verdict.</p>
+            </div>
+            <p class="record-empty" id="record-empty">No cases solved yet. Your completed investigations will appear here.</p>
+            <ul class="record-list" id="record-list" aria-live="polite"></ul>
+        </section>
+
+        <section class="investigation" aria-labelledby="case-title">
+            <div class="case-heading">
+                <div>
+                    <p class="eyebrow" id="case-number">CASE 01</p>
+                    <h2 id="case-title"></h2>
+                </div>
+                <span class="case-status" id="case-status">OPEN CASE</span>
+            </div>
+            <p class="case-question" id="case-question"></p>
+
+            <div class="evidence-heading">
+                <div>
+                    <p class="eyebrow">Evidence locker</p>
+                    <h3>Examine the clues</h3>
+                </div>
+                <span id="evidence-count" class="evidence-count" aria-live="polite"></span>
+            </div>
+            <ol class="evidence-list" id="evidence-list" aria-live="polite"></ol>
+            <div class="evidence-controls">
+                <p class="hint" id="evidence-hint">Read each clue before making your call.</p>
+                <button class="primary-button" id="reveal-button" type="button">Reveal first clue</button>
+            </div>
+
+            <section class="decision" id="decision" aria-labelledby="decision-heading" hidden>
+                <div class="evidence-heading">
+                    <div>
+                        <p class="eyebrow">Your investigation</p>
+                        <h3 id="decision-heading">Which conclusion best fits the clues?</h3>
+                    </div>
+                </div>
+                <div class="answer-list" id="answer-list"></div>
+                <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="verdict" id="verdict" aria-labelledby="verdict-heading" hidden>
+                <p class="eyebrow">Case review · Evidence before certainty</p>
+                <h3 id="verdict-heading">Scientific verdict</h3>
+                <p id="verdict-copy"></p>
+                <a class="lesson-link" id="lesson-link" href="Home.html">Explore the full lesson →</a>
+            </section>
+        </section>
+
+        <p class="privacy-note" id="storage-note" role="status">
+            Your solved-case progress stays in this browser; no account is needed.
+        </p>
+    </main>
+
+    <footer>
+        <p>CosmoVerse · Follow the evidence. Keep asking questions.</p>
+    </footer>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

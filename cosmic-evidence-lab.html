@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the evidence behind cosmic claims and test your reasoning in interactive mission briefs.">
+    <title>CosmoVerse | Cosmic Evidence Lab</title>
+    <link rel="stylesheet" href="cosmic-evidence-lab.css">
+    <script src="mission-tracker.js" data-mission-id="evidence-lab" defer></script>
+    <script src="cosmic-evidence-lab.js" defer></script>
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <nav aria-label="Main navigation">
+            <a href="Home.html">Home</a>
+            <a href="cosmic-passport.html">Cosmic Passport</a>
+                    <a href="paradoxes.html">Paradoxes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Mission Control · Science desk</p>
+            <h1 id="page-title">Cosmic Evidence Lab</h1>
+            <p class="intro-copy">
+                Separate what astronomers measure from what they infer. Explore evidence labels, then classify
+                claims in interactive mission briefs.
+            </p>
+        </section>
+
+        <section class="evidence-trail" id="evidence-trail" aria-labelledby="trail-heading">
+            <div class="trail-header">
+                <div>
+                    <p class="eyebrow">CosmoVerse signature experience</p>
+                    <h2 id="trail-heading">Follow an evidence trail</h2>
+                    <p class="trail-intro">Start with the signal. Follow how scientists interpret it. End at the frontier of what we still don’t know.</p>
+                </div>
+                <p class="trail-record" id="trail-record" aria-live="polite">0 / 6 trails logged</p>
+            </div>
+
+            <div class="trail-cases" role="group" aria-label="Choose a cosmic question">
+                <button class="trail-case active" type="button" data-trail="hawking" aria-pressed="true">
+                    <span>Black holes</span><strong>Do they glow?</strong>
+                </button>
+                <button class="trail-case" type="button" data-trail="dark-matter" aria-pressed="false">
+                    <span>Hidden mass</span><strong>What bends the light?</strong>
+                </button>
+                <button class="trail-case" type="button" data-trail="expansion" aria-pressed="false">
+                    <span>Cosmic history</span><strong>How does space grow?</strong>
+                </button>
+                <button class="trail-case" type="button" data-trail="early-universe" aria-pressed="false">
+                    <span>Cosmic origins</span><strong>What does the afterglow tell us?</strong>
+                </button>
+                <button class="trail-case" type="button" data-trail="exoplanets" aria-pressed="false">
+                    <span>Other worlds</span><strong>How do we find distant planets?</strong>
+                </button>
+                <button class="trail-case" type="button" data-trail="gravitational-waves" aria-pressed="false">
+                    <span>Space-time signals</span><strong>Can we hear black holes collide?</strong>
+                </button>
+            </div>
+
+            <ol class="trail-steps" aria-label="Evidence trail stages">
+                <li><button class="trail-step active" type="button" data-trail-step="0"><span>01</span> Signal</button></li>
+                <li><button class="trail-step" type="button" data-trail-step="1" disabled><span>02</span> Model</button></li>
+                <li><button class="trail-step" type="button" data-trail-step="2" disabled><span>03</span> Frontier</button></li>
+            </ol>
+            <progress class="trail-progress" id="trail-progress" max="3" value="1" aria-label="Evidence trail progress"></progress>
+
+            <article class="trail-reading" aria-live="polite" aria-labelledby="trail-title">
+                <div class="trail-reading-top">
+                    <span class="trail-phase" id="trail-phase">Signal · What is measured?</span>
+                    <span class="trail-evidence-status" id="trail-status">Observed</span>
+                </div>
+                <h3 id="trail-title"></h3>
+                <p id="trail-copy"></p>
+                <a class="trail-reference" id="trail-reference" href="Hawking%20Radiation.html">Open the related lesson →</a>
+            </article>
+
+            <section class="instrument-panel" aria-labelledby="instrument-heading">
+                <div class="instrument-heading">
+                    <div>
+                        <p class="eyebrow">Inside the instrument</p>
+                        <h3 id="instrument-heading">How would we measure it?</h3>
+                    </div>
+                    <span class="schematic-tag">Interactive schematic · not real data</span>
+                </div>
+                <p class="instrument-description" id="instrument-description"></p>
+
+                <div class="instrument-view" data-instrument-view="hawking" hidden>
+                    <div class="temperature-scale" role="img" aria-label="Logarithmic temperature scale comparing the Hawking temperature to the cosmic microwave background">
+                        <span class="temperature-range">Temperature · logarithmic scale</span>
+                        <div class="temperature-track">
+                            <span class="temperature-marker" id="hawking-marker"></span>
+                            <span class="cmb-marker"></span>
+                        </div>
+                        <div class="temperature-labels">
+                            <span>10⁻⁸ K</span><span class="cmb-label">CMB · 2.725 K</span><span>10¹³ K</span>
+                        </div>
+                    </div>
+                </div>
+                <fieldset class="instrument-control" data-instrument-control="hawking" hidden>
+                    <legend>Change the black-hole mass</legend>
+                    <label for="hawking-mass">Mass, in kilograms (log scale)</label>
+                    <input id="hawking-mass" type="range" min="0" max="20" step="1" value="20">
+                    <output id="hawking-readout" for="hawking-mass"></output>
+                </fieldset>
+
+                <div class="instrument-view" data-instrument-view="dark-matter" hidden>
+                    <svg class="instrument-svg lens-svg" viewBox="0 0 440 170" role="img" aria-labelledby="lens-title lens-desc">
+                        <title id="lens-title">Gravitational lensing schematic</title>
+                        <desc id="lens-desc">Light from a distant galaxy bends around a foreground mass and appears as curved arcs.</desc>
+                        <circle cx="220" cy="85" r="13" class="lens-mass"></circle>
+                        <circle cx="220" cy="85" r="34" class="lens-orbit"></circle>
+                        <path id="lens-arc-top" class="lens-arc" d="M75 47 Q220 4 365 47"></path>
+                        <path id="lens-arc-bottom" class="lens-arc" d="M75 123 Q220 166 365 123"></path>
+                        <circle cx="72" cy="85" r="5" class="source-galaxy"></circle>
+                        <circle cx="368" cy="85" r="5" class="source-galaxy"></circle>
+                        <text x="20" y="157">background light</text>
+                        <text x="176" y="157">foreground mass</text>
+                        <text x="325" y="157">bent light</text>
+                    </svg>
+                </div>
+                <fieldset class="instrument-control" data-instrument-control="dark-matter" hidden>
+                    <legend>Illustrate a stronger lens</legend>
+                    <label for="lens-strength">Lens strength (conceptual)</label>
+                    <input id="lens-strength" type="range" min="0" max="100" step="1" value="50">
+                    <output id="lens-readout" for="lens-strength">Medium bend · schematic only</output>
+                </fieldset>
+
+                <div class="instrument-view" data-instrument-view="expansion" hidden>
+                    <svg class="instrument-svg spectrum-svg" viewBox="0 0 440 130" role="img" aria-labelledby="spectrum-title spectrum-desc">
+                        <title id="spectrum-title">Redshift measurement schematic</title>
+                        <desc id="spectrum-desc">A spectral absorption line shifts toward longer wavelengths as redshift increases.</desc>
+                        <defs>
+                            <linearGradient id="spectrum-gradient">
+                                <stop offset="0%" stop-color="#6557dc"></stop>
+                                <stop offset="35%" stop-color="#558fe2"></stop>
+                                <stop offset="55%" stop-color="#68ca9e"></stop>
+                                <stop offset="72%" stop-color="#f2d164"></stop>
+                                <stop offset="100%" stop-color="#e77669"></stop>
+                            </linearGradient>
+                        </defs>
+                        <rect x="35" y="38" width="370" height="34" rx="8" class="spectrum-band"></rect>
+                        <line id="redshift-marker" x1="312" y1="31" x2="312" y2="79" class="spectrum-line"></line>
+                        <text x="34" y="103">shorter wavelength</text>
+                        <text x="305" y="103">longer wavelength →</text>
+                    </svg>
+                </div>
+                <fieldset class="instrument-control" data-instrument-control="expansion" hidden>
+                    <legend>Shift the spectral line</legend>
+                    <label for="redshift-slider">Redshift z</label>
+                    <input id="redshift-slider" type="range" min="0" max="0.12" step="0.005" value="0">
+                    <output id="redshift-readout" for="redshift-slider">z = 0.000 · rest wavelength 656 nm</output>
+                </fieldset>
+
+                <div class="instrument-view cmb-instrument-view" data-instrument-view="early-universe" hidden>
+                    <div class="cmb-sky" id="cmb-sky" role="img" aria-label="Schematic temperature map of the cosmic microwave background; variations are exaggerated">
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <p class="schematic-caption">Temperature variations are greatly exaggerated for visibility.</p>
+                </div>
+                <fieldset class="instrument-control" data-instrument-control="early-universe" hidden>
+                    <legend>Adjust the map display</legend>
+                    <label for="cmb-contrast">Contrast stretch (display only)</label>
+                    <input id="cmb-contrast" type="range" min="1" max="10" step="1" value="4">
+                    <output id="cmb-readout" for="cmb-contrast">4× display contrast</output>
+                </fieldset>
+
+                <div class="instrument-view" data-instrument-view="exoplanets" hidden>
+                    <svg class="instrument-svg transit-svg" viewBox="0 0 440 150" role="img" aria-labelledby="transit-title transit-desc">
+                        <title id="transit-title">Exoplanet transit light-curve schematic</title>
+                        <desc id="transit-desc">A star's measured brightness dips slightly while a planet passes in front of it.</desc>
+                        <line x1="32" y1="25" x2="32" y2="118" class="chart-axis"></line>
+                        <line x1="32" y1="118" x2="420" y2="118" class="chart-axis"></line>
+                        <line x1="32" y1="43" x2="420" y2="43" class="chart-grid"></line>
+                        <path id="transit-curve" class="transit-curve" d="M32 43 H150 Q175 43 185 70 Q205 83 235 83 Q265 83 285 70 Q295 43 320 43 H420"></path>
+                        <text x="35" y="18">relative brightness</text>
+                        <text x="320" y="140">time →</text>
+                    </svg>
+                </div>
+                <fieldset class="instrument-control" data-instrument-control="exoplanets" hidden>
+                    <legend>Change the planet-to-star size ratio</legend>
+                    <label for="transit-ratio">Planet radius ÷ star radius</label>
+                    <input id="transit-ratio" type="range" min="0.02" max="0.15" step="0.01" value="0.08">
+                    <output id="transit-readout" for="transit-ratio">Transit depth ≈ 0.64%</output>
+                </fieldset>
+
+                <div class="instrument-view" data-instrument-view="gravitational-waves" hidden>
+                    <svg class="instrument-svg interferometer-svg" viewBox="0 0 440 170" role="img" aria-labelledby="wave-title wave-desc">
+                        <title id="wave-title">Laser interferometer and gravitational-wave schematic</title>
+                        <desc id="wave-desc">A laser is split along two perpendicular arms; a passing gravitational wave changes their relative lengths.</desc>
+                        <path d="M73 40 H195 V140" class="interferometer-arm"></path>
+                        <circle cx="73" cy="40" r="7" class="interferometer-mirror"></circle>
+                        <circle cx="195" cy="40" r="7" class="interferometer-mirror"></circle>
+                        <circle cx="195" cy="140" r="7" class="interferometer-mirror"></circle>
+                        <circle cx="73" cy="40" r="4" class="laser-source"></circle>
+                        <text x="48" y="25">laser</text>
+                        <text x="96" y="96">two perpendicular arms</text>
+                        <path id="waveform" class="waveform" d=""></path>
+                        <text x="278" y="28">measured strain</text>
+                        <text x="380" y="157">time →</text>
+                    </svg>
+                </div>
+                <fieldset class="instrument-control" data-instrument-control="gravitational-waves" hidden>
+                    <legend>Amplify the schematic signal</legend>
+                    <label for="wave-amplitude">Illustrative strain amplitude</label>
+                    <input id="wave-amplitude" type="range" min="1" max="10" step="1" value="5">
+                    <output id="wave-readout" for="wave-amplitude">Schematic amplitude · 5 / 10</output>
+                </fieldset>
+            </section>
+
+            <div class="trail-controls">
+                <p id="trail-feedback" role="status" aria-live="polite">Follow the trail one step at a time.</p>
+                <button class="primary-button" id="trail-next" type="button">Continue to the model →</button>
+            </div>
+            <noscript><p class="noscript-note">The evidence trails need JavaScript. The rest of the evidence lab remains available below.</p></noscript>
+        </section>
+
+        <section class="label-guide" aria-labelledby="labels-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Read the evidence</p>
+                    <h2 id="labels-heading">Four evidence labels</h2>
+                </div>
+                <p class="section-note">A label describes the support for a claim, not whether a question is interesting.</p>
+            </div>
+            <div class="label-grid">
+                <article class="label-card">
+                    <span class="evidence-label observed">Observed</span>
+                    <h3>Measured directly</h3>
+                    <p>Signals or patterns recorded by instruments, such as a spectrum or a microwave sky map.</p>
+                </article>
+                <article class="label-card">
+                    <span class="evidence-label supported">Strongly supported</span>
+                    <h3>Several lines agree</h3>
+                    <p>Independent observations converge on an explanation, even if some details remain unknown.</p>
+                </article>
+                <article class="label-card">
+                    <span class="evidence-label inferred">Inferred</span>
+                    <h3>Explains indirect effects</h3>
+                    <p>A proposed cause accounts for measured effects, although the cause itself may not be detected.</p>
+                </article>
+                <article class="label-card">
+                    <span class="evidence-label hypothesis">Hypothesis</span>
+                    <h3>Still being tested</h3>
+                    <p>A possible explanation or idea that has not been confirmed by decisive observations.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="evidence-library" aria-labelledby="library-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Case files</p>
+                    <h2 id="library-heading">Claims and their evidence</h2>
+                </div>
+                <p class="section-note">Filter the case files by evidence label.</p>
+            </div>
+            <div class="filter-list" role="group" aria-label="Filter evidence case files">
+                <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-button" data-filter="observed" aria-pressed="false">Observed</button>
+                <button type="button" class="filter-button" data-filter="supported" aria-pressed="false">Strongly supported</button>
+                <button type="button" class="filter-button" data-filter="inferred" aria-pressed="false">Inferred</button>
+                <button type="button" class="filter-button" data-filter="hypothesis" aria-pressed="false">Hypothesis</button>
+            </div>
+            <div class="case-grid" id="case-grid">
+                <article class="case-card" data-label="observed">
+                    <span class="evidence-label observed">Observed</span>
+                    <h3>The cosmic microwave background</h3>
+                    <p class="claim">A faint microwave signal fills the sky and contains measurable temperature variations.</p>
+                    <p class="evidence-copy">Radio and satellite instruments map this afterglow and its small fluctuations across the sky.</p>
+                </article>
+                <article class="case-card" data-label="supported">
+                    <span class="evidence-label supported">Strongly supported</span>
+                    <h3>The universe is expanding</h3>
+                    <p class="claim">On large scales, distances between unbound galaxies increase over time.</p>
+                    <p class="evidence-copy">Galaxy redshifts, distance measurements, and the cosmic microwave background fit an expanding-universe model.</p>
+                </article>
+                <article class="case-card" data-label="supported">
+                    <span class="evidence-label supported">Strongly supported</span>
+                    <h3>Astrophysical black holes</h3>
+                    <p class="claim">Compact objects with the properties predicted for black holes exist in the universe.</p>
+                    <p class="evidence-copy">Stellar orbits, gravitational-wave signals, and horizon-scale images provide independent evidence. The images show glowing material around a dark central region.</p>
+                </article>
+                <article class="case-card" data-label="inferred">
+                    <span class="evidence-label inferred">Inferred</span>
+                    <h3>The nature of dark matter</h3>
+                    <p class="claim">An unseen component appears to contribute gravity in galaxies and larger structures.</p>
+                    <p class="evidence-copy">Rotation curves and gravitational lensing reveal effects not explained by visible matter alone. The identity of dark matter has not been confirmed.</p>
+                </article>
+                <article class="case-card" data-label="hypothesis">
+                    <span class="evidence-label hypothesis">Hypothesis</span>
+                    <h3>Cosmic inflation</h3>
+                    <p class="claim">Space may have expanded extremely rapidly during a very early phase of cosmic history.</p>
+                    <p class="evidence-copy">Inflation can explain several features of the early universe, but the process and its mechanism have not been directly confirmed.</p>
+                </article>
+                <article class="case-card" data-label="hypothesis">
+                    <span class="evidence-label hypothesis">Hypothesis</span>
+                    <h3>Other universes</h3>
+                    <p class="claim">Some theories allow regions beyond our observable universe or separate universes.</p>
+                    <p class="evidence-copy">These ideas arise in some theoretical models, but no other universe has been directly observed.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="briefing" aria-labelledby="briefing-heading">
+            <div class="briefing-header">
+                <div>
+                    <p class="eyebrow">Interactive mission briefs</p>
+                    <h2 id="briefing-heading">Classify the claim</h2>
+                </div>
+                <p class="brief-count" id="brief-count">Brief 1 of 4</p>
+            </div>
+            <progress id="brief-progress" max="4" value="0" aria-label="Mission briefs completed"
+                      aria-valuetext="0 of 4 briefs completed"></progress>
+            <article class="brief-card" aria-labelledby="brief-title">
+                <p class="brief-context" id="brief-context"></p>
+                <h3 id="brief-title"></h3>
+                <p class="brief-question" id="brief-question">Which label best describes the evidence for this claim?</p>
+                <div class="answer-list" id="answer-list" role="group" aria-label="Choose an evidence label"></div>
+                <p class="brief-feedback" id="brief-feedback" role="status" aria-live="polite"></p>
+                <div class="brief-controls">
+                    <button class="primary-button" id="next-brief" type="button" disabled>Next brief</button>
+                    <button class="quiet-button" id="restart-briefs" type="button">Restart briefs</button>
+                </div>
+            </article>
+            <p class="completion-message" id="completion-message" hidden>All briefs complete. You separated observations from interpretations like a cosmic investigator.</p>
+            <noscript><p class="noscript-note">The evidence case files are available above. Enable JavaScript to use the interactive briefs and filters.</p></noscript>
+        </section>
+    </main>
+
+    <footer>
+        <a href="Home.html">← Back to CosmoVerse</a>
+        <span>Observe carefully. Label honestly.</span>
+    </footer>
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>
+

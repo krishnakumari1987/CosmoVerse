@@ -1,0 +1,323 @@
+:root {
+    --course-accent: #69d8ff;
+    --course-accent-two: #a78bfa;
+}
+
+.cosmo-course-dock {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1200;
+    width: min(390px, calc(100vw - 32px));
+    border: 1px solid rgba(105, 216, 255, 0.42);
+    border-radius: 20px;
+    background: rgba(7, 10, 28, 0.94);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.48), 0 0 28px rgba(105, 216, 255, 0.12);
+    backdrop-filter: blur(18px);
+    overflow: hidden;
+    color: #edf8ff;
+    font-family: "Segoe UI", sans-serif;
+    transform: translateY(0);
+    transition: transform 260ms ease, opacity 260ms ease;
+}
+
+.cosmo-course-dock.is-minimized {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+}
+
+.cosmo-course-dock.is-minimized .course-dock-body {
+    display: none;
+}
+
+.course-dock-bar {
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 8px 14px;
+    border-bottom: 1px solid rgba(105, 216, 255, 0.16);
+}
+
+.is-minimized .course-dock-bar {
+    min-height: 54px;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+}
+
+.course-dock-bar strong {
+    flex: 1;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.course-dock-bar button,
+.course-step-actions button {
+    border: 1px solid rgba(105, 216, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(105, 216, 255, 0.08);
+    color: #edf8ff;
+    cursor: pointer;
+}
+
+.course-dock-bar button {
+    width: 36px;
+    height: 36px;
+}
+
+.is-minimized .course-dock-bar strong,
+.is-minimized .course-dock-bar .course-toggle {
+    display: none;
+}
+
+.is-minimized .course-dock-bar .course-launch {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    border: 0;
+    background: transparent;
+    font-size: 1.2rem;
+}
+
+.course-dock-body {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    min-height: 188px;
+}
+
+.course-scene {
+    position: relative;
+    display: grid;
+    place-items: center;
+    perspective: 420px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(167, 139, 250, 0.22), transparent 38%),
+        linear-gradient(145deg, rgba(63, 118, 184, 0.12), rgba(4, 7, 20, 0.5));
+}
+
+.course-scene::before {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border: 1px solid rgba(105, 216, 255, 0.22);
+    border-radius: 50%;
+    transform: rotateX(68deg) translateZ(-8px);
+    box-shadow: 0 0 20px rgba(105, 216, 255, 0.12);
+}
+
+.course-orb {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 34% 28%, #fff 0 4%, var(--course-accent) 8%, var(--course-accent-two) 34%, #111b52 72%, #050718 100%);
+    box-shadow:
+        0 0 18px color-mix(in srgb, var(--course-accent) 72%, transparent),
+        inset -12px -9px 18px rgba(2, 4, 20, 0.76);
+    transform: rotateX(12deg) rotateY(-18deg);
+    animation: course-orbit-spin 9s linear infinite;
+}
+
+.course-orb::after {
+    content: "";
+    position: absolute;
+    left: -22px;
+    top: 24px;
+    width: 110px;
+    height: 18px;
+    border: 3px solid rgba(140, 216, 255, 0.72);
+    border-top-color: transparent;
+    border-radius: 50%;
+    transform: rotate(-12deg) rotateX(64deg);
+    box-shadow: 0 0 10px rgba(105, 216, 255, 0.34);
+}
+
+@keyframes course-orbit-spin {
+    to { transform: rotateX(12deg) rotateY(342deg); }
+}
+
+.course-step {
+    min-width: 0;
+    padding: 14px 14px 12px;
+}
+
+.course-kicker {
+    display: block;
+    color: var(--course-accent);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.course-step h3 {
+    margin: 5px 0 7px;
+    font-size: 1.05rem;
+    line-height: 1.2;
+}
+
+.course-step p {
+    margin: 0;
+    color: #b9c8df;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.course-progress {
+    height: 4px;
+    margin: 10px 0;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.course-progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--course-accent), var(--course-accent-two));
+    transition: width 300ms ease;
+}
+
+.course-step-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.course-step-actions button {
+    min-height: 34px;
+    padding: 7px 11px;
+    font-size: 0.78rem;
+}
+
+.course-step-actions button:disabled {
+    opacity: 0.38;
+    cursor: default;
+}
+
+.course-step-actions .course-next {
+    border-color: var(--course-accent);
+    background: linear-gradient(135deg, rgba(105, 216, 255, 0.22), rgba(167, 139, 250, 0.18));
+}
+
+.course-home-link {
+    position: fixed;
+    right: 24px;
+    bottom: 226px;
+    z-index: 1199;
+    display: none;
+    padding: 9px 13px;
+    border: 1px solid rgba(105, 216, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(7, 10, 28, 0.88);
+    color: #edf8ff;
+    text-decoration: none;
+    font: 700 0.76rem "Segoe UI", sans-serif;
+    backdrop-filter: blur(12px);
+}
+
+.cosmo-course-dock:not(.is-minimized) ~ .course-home-link {
+    display: block;
+}
+
+.course-start-button {
+    border: 1px solid rgba(105, 216, 255, 0.48) !important;
+    background: linear-gradient(135deg, #69d8ff, #8d72ef) !important;
+    color: #06101f !important;
+}
+
+.course-quiz-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 24px;
+    border: 1px solid rgba(105, 216, 255, 0.3);
+    border-radius: 18px;
+    background: linear-gradient(130deg, rgba(105, 216, 255, 0.1), rgba(167, 139, 250, 0.1));
+    color: #edf8ff;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.course-quiz-kicker {
+    color: var(--course-accent);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.course-quiz-link h2 {
+    margin: 5px 0;
+    font-size: 1.3rem;
+}
+
+.course-quiz-link p {
+    margin: 0;
+    color: #b9c8df;
+}
+
+.course-quiz-button {
+    flex: 0 0 auto;
+    padding: 12px 18px;
+    border: 1px solid var(--course-accent);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #69d8ff, #a78bfa);
+    color: #06101f;
+    font: 700 0.9rem "Segoe UI", sans-serif;
+    text-decoration: none;
+}
+
+.course-quiz-button:hover,
+.course-quiz-button:focus-visible {
+    box-shadow: 0 0 20px rgba(105, 216, 255, 0.38);
+}
+
+@media (max-width: 600px) {
+    .cosmo-course-dock {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .course-quiz-link {
+        align-items: flex-start;
+        flex-direction: column;
+        margin: 28px 16px;
+    }
+
+    .course-dock-body {
+        grid-template-columns: 92px 1fr;
+    }
+
+    .course-scene {
+        min-height: 176px;
+    }
+
+    .course-orb {
+        width: 54px;
+        height: 54px;
+    }
+
+    .course-orb::after {
+        left: -20px;
+        width: 94px;
+    }
+
+    .course-home-link {
+        right: 16px;
+        bottom: 218px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .course-orb { animation: none; }
+}

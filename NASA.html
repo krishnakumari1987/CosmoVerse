@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <script src="mission-tracker.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse - NASA's Achievements</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050515;
+    color: #e0e0ff;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 150px, cyan, transparent),
+    radial-gradient(1px 1px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 200px, #ff00ff, transparent);
+
+    background-size: 350px 350px;
+    animation: twinkle 8s linear infinite;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10,10,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,255,255,0.2);
+}
+
+.nav-brand {
+    color: cyan;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #b19cd9;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: cyan;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown summary {
+    color: #b19cd9;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: " ▾";
+    color: cyan;
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown[open] summary {
+    color: cyan;
+}
+
+.nav-links .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 110;
+    display: none;
+    min-width: 150px;
+    padding: 8px;
+    list-style: none;
+    background: rgba(10,10,30,0.96);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+}
+
+.nav-dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.nav-links > li:hover .dropdown-menu,
+.nav-links > li:focus-within .dropdown-menu {
+    display: block;
+}
+
+.nav-links .dropdown-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.nav-links .dropdown-menu li a:hover {
+    background: rgba(0,255,255,0.1);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+.hero h2 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #aaa;
+    letter-spacing: 3px;
+}
+
+/* 3D SUN */
+
+#sun-container {
+    width: 100%;
+    height: 420px;
+    position: relative;
+}
+
+#sun-container canvas {
+    display: block;
+}
+
+/* FACTS SECTION */
+
+.facts-section {
+    max-width: 1000px;
+    margin: 10px auto 100px;
+    padding: 20px;
+}
+
+.facts-title {
+    text-align: center;
+    font-size: 38px;
+    color: #ffb347;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #ff6500 ;
+}
+
+.facts-intro {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.facts-card {
+    background: linear-gradient(180deg, rgba(18, 18, 38, 0.9), rgba(8, 8, 20, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 25px 60px rgba(0,0,0,0.35);
+}
+
+.facts-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.fact-card {
+    background: linear-gradient(180deg, rgba(30, 30, 56, 0.88), rgba(16, 16, 30, 0.9));
+    border: 1px solid rgba(255, 180, 71, 0.2);
+    border-radius: 16px;
+    padding: 20px 18px 18px;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.04), 0 10px 24px rgba(255, 180, 71, 0.12);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(255, 180, 71, 0.16);
+}
+
+.fact-card::before {
+    content: "☀";
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: #ffad33;
+    font-size: 20px;
+}
+
+.fact-card strong {
+    display: block;
+    margin: 0 0 10px 28px;
+    color: #00ffff;
+    font-size: 1.05rem;
+}
+
+.fact-card span {
+    display: block;
+    margin-left: 28px;
+    color: #d5d5ed;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(10,10,30,0.8);
+    color: #777;
+    border-top: 1px solid rgba(0,255,255,0.15);
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    #sun-container {
+        height: 320px;
+    }
+
+    .facts-title {
+        font-size: 29px;
+    }
+}
+.button-wrap {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.space-btn-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.space-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+    color: #050515;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.space-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+}
+
+/* COSMIC TIMELINE */
+
+.hero h1 {
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+}
+
+.hero p {
+    max-width: 760px;
+    line-height: 1.8;
+    letter-spacing: 1.5px;
+}
+
+.timeline-section {
+    width: min(950px, calc(100% - 32px));
+    margin: 0 auto 80px;
+}
+
+.timeline-title,
+.mini-timeline-title {
+    color: #ffb347;
+    text-align: center;
+    font-size: clamp(28px, 4vw, 40px);
+    text-shadow: 0 0 15px rgba(255,101,0,0.65);
+}
+
+.timeline-intro {
+    max-width: 760px;
+    margin: 14px auto 42px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.cosmic-timeline {
+    position: relative;
+    list-style: none;
+    padding: 4px 0 4px 38px;
+}
+
+.cosmic-timeline::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 14px;
+    width: 2px;
+    background: linear-gradient(#fff0b3, #ff8a40, #9b74ff, #00d9ff);
+    box-shadow: 0 0 14px rgba(0,217,255,0.55);
+}
+
+.timeline-event {
+    --event-color: #ffb347;
+    position: relative;
+    margin-bottom: 22px;
+    padding: 24px 26px;
+    background: linear-gradient(135deg, rgba(24,22,47,0.96), rgba(9,9,24,0.94));
+    border: 1px solid rgba(255,180,71,0.22);
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.24);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.timeline-event::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: -30px;
+    width: 14px;
+    height: 14px;
+    border: 3px solid #050515;
+    border-radius: 50%;
+    background: var(--event-color);
+    box-shadow: 0 0 16px var(--event-color);
+}
+
+.timeline-event:hover {
+    transform: translateX(5px);
+    border-color: var(--event-color);
+}
+
+.timeline-date {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--event-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.timeline-event h3 {
+    margin-bottom: 8px;
+    color: #f0edff;
+    font-size: 1.25rem;
+}
+
+.timeline-event p {
+    color: #c4c2d6;
+    line-height: 1.75;
+}
+
+.timeline-note {
+    margin: 24px 0 0;
+    color: #9693ad;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+/* COMPACT 3D TIMELINE */
+
+.mini-timeline {
+    margin: 0 auto 76px;
+    padding: 28px 20px 34px;
+    width: min(1050px, calc(100% - 32px));
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(20,19,43,0.88), rgba(7,7,22,0.92));
+    border: 1px solid rgba(0,217,255,0.2);
+    border-radius: 24px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.32), inset 0 0 28px rgba(91,84,255,0.08);
+}
+
+.mini-timeline-title {
+    color: #8feaff;
+    font-size: clamp(22px, 3vw, 30px);
+    text-shadow: 0 0 15px rgba(0,217,255,0.55);
+}
+
+.mini-timeline-caption {
+    margin: 9px 0 28px;
+    color: #9693ad;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.mini-track-scroll {
+    overflow-x: auto;
+    padding: 12px 4px 20px;
+    scrollbar-color: #56528f #111125;
+}
+
+.mini-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(110px, 1fr));
+    min-width: 620px;
+    list-style: none;
+    perspective: 700px;
+    transform: rotateX(18deg);
+}
+
+.mini-track::before {
+    content: "";
+    position: absolute;
+    top: 23px;
+    left: 10%;
+    right: 10%;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #ffb347, #ff6a62, #a887ff, #54c7ff);
+    box-shadow: 0 0 18px rgba(125,132,255,0.65), 0 8px 12px rgba(0,0,0,0.7);
+    transform: translateZ(-18px);
+}
+
+.mini-track li {
+    --node-color: #ffb347;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+}
+
+.mini-track li:nth-child(2) { --node-color: #ff796c; }
+.mini-track li:nth-child(3) { --node-color: #ad91ff; }
+.mini-track li:nth-child(4) { --node-color: #63c9ff; }
+.mini-track li:nth-child(5) { --node-color: #d7efff; }
+
+.mini-node {
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #fff, var(--node-color) 35%, #15152c 100%);
+    box-shadow: inset -6px -5px 9px rgba(0,0,0,0.65), 0 0 18px var(--node-color);
+    animation: nodePulse 3s ease-in-out infinite alternate;
+}
+
+.mini-track li:nth-child(even) .mini-node {
+    animation-delay: -1.5s;
+}
+
+.mini-stage {
+    color: #e4e1f7;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.mini-date {
+    color: #9c99b7;
+    font-size: 0.76rem;
+}
+
+@keyframes nodePulse {
+    from { transform: translateZ(0) scale(0.94); }
+    to { transform: translateZ(16px) scale(1.08); }
+}
+
+@media (max-width: 650px) {
+    .timeline-section {
+        width: calc(100% - 24px);
+    }
+
+    .timeline-event {
+        padding: 20px 18px;
+    }
+
+    .timeline-event::before {
+        left: -30px;
+    }
+
+    .mini-timeline {
+        width: calc(100% - 24px);
+        padding: 24px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.nav-links a.active {
+    color: cyan;
+}
+
+.hero h1 {
+    color: #8feaff;
+    text-shadow: 0 0 25px rgba(0,217,255,0.65);
+}
+
+.hero p {
+    max-width: 760px;
+    line-height: 1.8;
+    letter-spacing: 1.5px;
+}
+
+.evidence-section,
+.multiverse-section {
+    width: min(1050px, calc(100% - 32px));
+    margin: 0 auto 70px;
+}
+
+.evidence-grid,
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.evidence-card,
+.model-card {
+    padding: 22px;
+    background: linear-gradient(160deg, rgba(22,22,47,0.96), rgba(8,8,24,0.96));
+    border: 1px solid rgba(0,217,255,0.18);
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.25);
+}
+
+.evidence-card h3,
+.model-card h3 {
+    margin-bottom: 10px;
+    color: #8feaff;
+    font-size: 1.2rem;
+}
+
+.evidence-card p,
+.model-card p {
+    color: #c4c2d6;
+    line-height: 1.75;
+}
+
+.status-banner {
+    margin: 0 auto 38px;
+    padding: 23px 26px;
+    max-width: 900px;
+    color: #f0edff;
+    background: linear-gradient(135deg, rgba(36,31,66,0.96), rgba(9,9,24,0.96));
+    border: 1px solid rgba(255,179,71,0.42);
+    border-left: 4px solid #ffb347;
+    border-radius: 14px;
+    line-height: 1.8;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.24);
+}
+
+.status-banner strong {
+    color: #ffd18a;
+}
+
+.evidence-section .timeline-intro,
+.multiverse-section .timeline-intro {
+    margin-bottom: 30px;
+}
+
+.multiverse-section .timeline-title {
+    color: #c5a7ff;
+    text-shadow: 0 0 15px rgba(165,125,255,0.55);
+}
+
+.model-card {
+    border-color: rgba(165,125,255,0.22);
+}
+
+.model-card h3 {
+    color: #c5a7ff;
+}
+
+.science-note {
+    margin-top: 24px;
+    padding: 18px 20px;
+    color: #bdb9d2;
+    background: rgba(165,125,255,0.07);
+    border: 1px solid rgba(165,125,255,0.2);
+    border-radius: 14px;
+    line-height: 1.75;
+}
+
+.sources {
+    width: min(1050px, calc(100% - 32px));
+    margin: 0 auto 70px;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.sources h2 {
+    margin-bottom: 12px;
+    color: #8feaff;
+}
+
+.sources ul {
+    padding-left: 22px;
+}
+
+.sources a {
+    color: #8feaff;
+}
+
+@media (max-width: 650px) {
+    .status-banner {
+        padding: 19px;
+    }
+
+    .evidence-section,
+    .multiverse-section,
+    .sources {
+        width: calc(100% - 24px);
+    }
+}
+    .nasa-hero {
+        text-align: center;
+        padding: 60px 20px 30px;
+    }
+
+    .nasa-hero .eyebrow {
+        display: inline-block;
+        margin-bottom: 18px;
+        padding: 8px 16px;
+        border: 1px solid rgba(143,234,255,0.3);
+        border-radius: 999px;
+        background: rgba(143,234,255,0.07);
+        color: #8feaff;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 12px;
+    }
+
+    .nasa-hero h1 {
+        font-size: clamp(32px, 6vw, 72px);
+        color: #8feaff;
+        text-shadow: 0 0 25px rgba(0,217,255,0.65);
+        margin-bottom: 18px;
+    }
+
+    .nasa-hero p {
+        max-width: 820px;
+        margin: 0 auto;
+        color: #d5d5ed;
+        line-height: 1.8;
+        font-size: 1.08rem;
+    }
+
+    .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .hero-tags span {
+        padding: 8px 15px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: #cfeaff;
+        font-size: 0.8rem;
+    }
+
+    .stats-grid {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto 70px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+    }
+
+    .stat-box {
+        padding: 22px 18px;
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(18,18,38,0.9), rgba(9,9,24,0.94));
+        border: 1px solid rgba(143,234,255,0.18);
+        text-align: center;
+        box-shadow: 0 18px 38px rgba(0,0,0,0.2);
+    }
+
+    .stat-box .value {
+        display: block;
+        font-size: clamp(28px, 4vw, 42px);
+        color: #ffb347;
+        font-weight: 800;
+    }
+
+    .stat-box .label {
+        margin-top: 8px;
+        color: #d8d7ec;
+        line-height: 1.6;
+        font-size: 0.96rem;
+    }
+
+    .nasa-content {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+    }
+
+    .content-section {
+        margin-bottom: 80px;
+    }
+
+    .section-heading {
+        margin-bottom: 24px;
+        text-align: center;
+        font-size: clamp(28px, 4vw, 42px);
+        color: #ffb347;
+        text-shadow: 0 0 18px rgba(255,101,0,0.7);
+    }
+
+    .feature-grid,
+    .discovery-grid,
+    .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+    }
+
+    .feature-card,
+    .discovery-card,
+    .photo-card {
+        position: relative;
+        background: linear-gradient(180deg, rgba(25,25,49,0.96), rgba(8,8,22,0.96));
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 18px 35px rgba(0,0,0,0.28);
+    }
+
+    .feature-card {
+        padding: 22px 18px 18px;
+    }
+
+    .feature-card::before,
+    .discovery-card::before {
+        content: "✦";
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        color: #8feaff;
+        font-size: 1.2rem;
+    }
+
+    .feature-card h3,
+    .discovery-card h3 {
+        margin: 0 0 12px 28px;
+        color: #8feaff;
+        font-size: 1.15rem;
+    }
+
+    .feature-card p,
+    .discovery-card p {
+        margin-left: 28px;
+        color: #d4d1e8;
+        line-height: 1.8;
+    }
+
+    .photo-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .photo-card figcaption {
+        padding: 14px 16px 18px;
+        color: #d8d8f8;
+        line-height: 1.7;
+    }
+
+    .timeline-section {
+        width: min(1000px, calc(100% - 32px));
+        margin: 0 auto 80px;
+    }
+
+    .timeline-box {
+        padding: 18px 0 0;
+    }
+
+    .mission-list {
+        list-style: none;
+        padding-left: 28px;
+        border-left: 2px solid rgba(143,234,255,0.28);
+        margin-top: 10px;
+    }
+
+    .mission-item {
+        position: relative;
+        margin-bottom: 22px;
+        padding: 18px 18px 18px 20px;
+        background: linear-gradient(135deg, rgba(18,18,40,0.96), rgba(8,8,22,0.94));
+        border: 1px solid rgba(255,180,71,0.2);
+        border-radius: 16px;
+        box-shadow: 0 14px 35px rgba(0,0,0,0.22);
+    }
+
+    .mission-item::before {
+        content: "";
+        position: absolute;
+        top: 24px;
+        left: -35px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #ffb347;
+        box-shadow: 0 0 16px rgba(255,179,71,0.8);
+    }
+
+    .mission-item strong {
+        display: block;
+        margin-bottom: 7px;
+        color: #ffb347;
+        letter-spacing: 1px;
+    }
+
+    .mission-item h3 {
+        margin-bottom: 8px;
+        color: #eff6ff;
+        font-size: 1.15rem;
+    }
+
+    .mission-item p {
+        color: #d9d7ea;
+        line-height: 1.75;
+    }
+
+    .callout {
+        width: min(1000px, calc(100% - 32px));
+        margin: 0 auto 80px;
+        padding: 24px 26px;
+        border-radius: 18px;
+        border: 1px solid rgba(143,234,255,0.25);
+        background: linear-gradient(135deg, rgba(25,25,50,0.94), rgba(10,10,26,0.96));
+        color: #dfeaf7;
+        line-height: 1.8;
+    }
+
+    .callout strong {
+        color: #8feaff;
+    }
+
+    .source-note {
+        width: min(1000px, calc(100% - 32px));
+        margin: 0 auto 80px;
+        color: #b9bad1;
+        line-height: 1.8;
+    }
+
+    .source-note a {
+        color: #8feaff;
+    }
+
+    @media (max-width: 650px) {
+        .nasa-hero {
+            padding-top: 44px;
+        }
+
+        .feature-card h3,
+        .discovery-card h3 {
+            margin-left: 20px;
+        }
+
+        .feature-card p,
+        .discovery-card p {
+            margin-left: 20px;
+        }
+    }
+    /* Space Button */
+        .space-btn {
+            background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+            color: #050515;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .space-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+        }
+
+            .agency-logo {
+                width: clamp(130px, 20vw, 176px);
+                margin: 0 auto 18px;
+                animation: agency-logo-float 4s ease-in-out infinite;
+                filter: drop-shadow(0 0 18px rgba(0,217,255,0.28));
+            }
+
+            .agency-logo svg {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+
+            .agency-logo .logo-orbit {
+                transform-origin: 110px 72px;
+                animation: agency-logo-orbit 12s linear infinite;
+            }
+
+            @keyframes agency-logo-float {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-8px); }
+            }
+
+            @keyframes agency-logo-orbit {
+                to { transform: rotate(360deg); }
+            }
+    </style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="nebula"></div>
+
+    <nav>
+        <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+        <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Solar System</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Solar System.html">Sun ☀️</a></li>
+                        <li><a href="Planets.html">Planets 🌎</a></li>
+                        <li><a href="Moons.html">Moons 🌕</a></li>
+                        <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Achievements</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="ISRO.html">ISRO</a></li>
+                        <li><a class="active" href="NASA.html">NASA</a></li>
+                        <li><a href="NASA Mission.html">NASA Missions</a></li>
+                        <li><a href="CNSA.html">CNSA</a></li>
+                        <li><a href="Roscosmos.html">Roscosmos</a></li>
+                        <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                        <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                        <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Cosmic Bodies</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Stars.html">Stars</a></li>
+                        <li><a href="Nebula.html">Nebulae</a></li>
+                        <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                        <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                        <li><a href="Asteroids.html">Asteroids</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Theories</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                        <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                        <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                        <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                        <li><a href="Antimatter.html">Antimatter</a></li>
+                        <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                        <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                        <li><a href="String Theory.html">String Theory</a></li>
+                        <li><a href="Rocket Science.html">Rocket Science</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Paradoxes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                    </ul>
+                </details>
+            </li>
+            <li>
+               <details class="nav-dropdown">
+                   <summary>Black Holes</summary>
+                   <ul class="dropdown-menu">
+                       <li><a href="Black Hole.html">Black Holes</a></li>
+                       <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                       <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+                   </ul>
+               </details>
+            </li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+
+    <main>
+        <section class="nasa-hero">
+            <div class="eyebrow">USA's Space Agency</div>
+            <div class="agency-logo" aria-hidden="true">
+                <svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <clipPath id="nasa-logo-disc">
+                            <circle cx="110" cy="70" r="55"/>
+                        </clipPath>
+                    </defs>
+                    <circle cx="110" cy="70" r="55" fill="#0b3d91" stroke="#8feaff" stroke-width="2"/>
+                    <g clip-path="url(#nasa-logo-disc)">
+                        <g fill="#fff">
+                            <circle cx="73" cy="43" r="2"/><circle cx="92" cy="28" r="1.5"/>
+                            <circle cx="145" cy="37" r="2"/><circle cx="157" cy="67" r="1.5"/>
+                            <circle cx="80" cy="90" r="1.5"/><circle cx="136" cy="100" r="2"/>
+                        </g>
+                        <text x="110" y="84" fill="#fff" font-size="35" font-weight="800" font-style="italic" text-anchor="middle">NASA</text>
+                        <path class="logo-orbit" d="M51 88Q107 9 174 58Q118 44 68 103" fill="none" stroke="#fc3d21" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+            <h1>NASA</h1>
+            <p>
+                NASA, the National Aeronautics and Space Administration, has transformed our understanding of the universe.
+                From landing humans on the Moon to discovering distant planets, building telescopes that peer into deep space,
+                and studying Earth as a living system, NASA continues to push the boundaries of science, engineering, and imagination.
+            </p>
+            <a href="nasa-explorer.html" class="space-btn-link">
+                <button class="space-btn" type="button">Explore the NASA Mission Atlas 🚀</button>
+            </a>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-box">
+                <span class="value">1958</span>
+                <div class="label">Founded as a national space agency</div>
+            </div>
+            <div class="stat-box">
+                <span class="value">12</span>
+                <div class="label">Astronauts walked on the Moon during Apollo</div>
+            </div>
+            <div class="stat-box">
+                <span class="value">6</span>
+                <div class="label">Human missions to the International Space Station</div>
+            </div>
+            <div class="stat-box">
+                <span class="value">25+</span>
+                <div class="label">Major missions exploring solar system worlds</div>
+            </div>
+        </section>
+
+        <div class="nasa-content">
+            <section class="content-section">
+                <h2 class="section-heading">NASA's Major Achievements</h2>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h3>Moon Landings</h3>
+                        <p>NASA's Apollo program enabled humanity to land on the Moon, with Apollo 11 in 1969 becoming the greatest milestone in human spaceflight history.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Spacecraft Exploration</h3>
+                        <p>NASA missions like Voyager, Mars rovers, and New Horizons transformed our knowledge of the planets, moons, comets, and outer solar system.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Hubble & James Webb</h3>
+                        <p>Hubble unveiled the universe's age and deep structure, while James Webb is uncovering the earliest galaxies and the chemistry of distant worlds.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Earth Observation</h3>
+                        <p>Programs like Landsat and Earth-observing satellites help track climate, weather, deforestation, ocean health, and natural disasters.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2 class="section-heading">What NASA Has Discovered About Space</h2>
+                <div class="discovery-grid">
+                    <article class="discovery-card">
+                        <h3>Planetary Systems</h3>
+                        <p>NASA has discovered thousands of exoplanets, including planets in habitable zones where liquid water might exist.</p>
+                    </article>
+                    <article class="discovery-card">
+                        <h3>Black Holes & Neutron Stars</h3>
+                        <p>Observations from Chandra, Hubble, and LIGO-related research have expanded understanding of black holes, pulsars, and extreme gravity.</p>
+                    </article>
+                    <article class="discovery-card">
+                        <h3>Origins of the Universe</h3>
+                        <p>NASA missions and observatories have refined the age of the universe and provided evidence about cosmic expansion and dark energy.</p>
+                    </article>
+                    <article class="discovery-card">
+                        <h3>Life Beyond Earth</h3>
+                        <p>NASA studies Mars, Europa, Enceladus, and exoplanets to evaluate where life may have existed or could now exist.</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <section class="timeline-section">
+            <h2 class="section-heading">Major NASA Missions and Milestones</h2>
+            <div class="timeline-box">
+                <ul class="mission-list">
+                    <li class="mission-item">
+                        <strong>1958</strong>
+                        <h3>NASA Established</h3>
+                        <p>The agency was created in response to the space race and to organize the nation's civil space efforts.</p>
+                    </li>
+                    <li class="mission-item">
+                        <strong>1961–1969</strong>
+                        <h3>Mercury, Gemini, and Apollo</h3>
+                        <p>These programs developed the technology and human skills needed to send astronauts safely to the Moon and return them home.</p>
+                    </li>
+                    <li class="mission-item">
+                        <strong>1969</strong>
+                        <h3>Apollo 11</h3>
+                        <p>Neil Armstrong and Buzz Aldrin walked on the Moon, proving that humans could explore another world.</p>
+                    </li>
+                    <li class="mission-item">
+                        <strong>1975</strong>
+                        <h3>APOLLO-SOYUZ</h3>
+                        <p>NASA collaborated with the Soviet Union in a historic joint mission that symbolized cooperation in space exploration.</p>
+                    </li>
+                    <li class="mission-item">
+                        <strong>1977</strong>
+                        <h3>Voyager Program</h3>
+                        <p>Voyager 1 and 2 explored the outer planets and continue to travel beyond the solar system as humanity's farthest spacecraft.</p>
+                    </li>
+                    <li class="mission-item">
+                        <strong>1990</strong>
+                        <h3>Hubble Space Telescope</h3>
+                        <p>Hubble transformed astronomy by capturing breathtaking images and revealing distant galaxies, star-forming regions, and nebulae.</p>
+                    </li>
+                    <li class="mission-item">
+                        <strong>2004–Present</strong>
+                        <h3>Mars Exploration Rovers</h3>
+                        <p>Spirit, Opportunity, Curiosity, and Perseverance have studied the red planet's geology, climate, and potential for past life.</p>
+                    </li>
+                    <li class="mission-item">
+                        <strong>2012</strong>
+                        <h3>Curiosity Landing on Mars</h3>
+                        <p>Curiosity discovered evidence of ancient lakes and chemical conditions that may once have supported microbial life.</p>
+                    </li>
+                    <li class="mission-item">
+                        <strong>2021</strong>
+                        <h3>James Webb Space Telescope</h3>
+                        <p>Webb is revealing the first galaxies after the Big Bang, the chemistry of exoplanets, and the birth of stars and planetary systems.</p>
+                    </li>
+                    <li class="mission-item">
+                        <strong>2024–Present</strong>
+                        <h3>Artemis Program</h3>
+                        <p>NASA is preparing a sustained human return to the Moon, with the long-term goal of building a lasting presence and preparing for future Mars missions.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="nasa-content">
+            <section class="content-section">
+                <h2 class="section-heading">Official NASA Image Gallery</h2>
+                <div class="photo-grid">
+                    <figure class="photo-card">
+                        <img src="https://images-assets.nasa.gov/image/iss042e013683/iss042e013683~orig.jpg" alt="International Space Station in orbit" loading="lazy">
+                        <figcaption>International Space Station orbiting Earth, a living laboratory in space.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg" alt="Jupiter and storm systems" loading="lazy">
+                        <figcaption>Earth viewed from orbit, demonstrating the planet's beauty and interconnected climate systems.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="https://images-assets.nasa.gov/image/PIA23111/PIA23111~orig.jpg" alt="Mars surface landscape" loading="lazy">
+                        <figcaption>Mars exploration images reveal rocky terrain, ancient river valleys, and possible past water activity.</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001930/GSFC_20171208_Archive_e001930~orig.jpg" alt="Earth from space" loading="lazy">
+                        <figcaption>Jupiter's cloud bands and storms show the complexity of giant planets in our solar system.</figcaption>
+                    </figure>
+                </div>
+            </section>
+        </div>
+
+        <div class="callout">
+            <strong>NASA's legacy:</strong> It has not only explored space but also transformed life on Earth through technology, communication satellites, weather forecasting, medical advances, and computing innovations that grew from the space age.
+        </div>
+
+        <div class="source-note">
+            NASA's work continues to inspire global scientific progress. It brings together engineering, mathematics, astronomy, biology, and robotics to answer one of humanity's oldest questions: what lies beyond our planet, and how can we learn from it?
+        </div>
+    </main>
+
+    <footer>
+        Copyright © 2026 CosmoVerse. All rights reserved. Explore NASA's achievements in science and exploration.
+    </footer>
+</body>
+</html>

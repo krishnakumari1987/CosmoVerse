@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Travel through changing universes and place portals to reach the exit.">
+    <title>CosmoVerse | Multiverse Portal Puzzle</title>
+    <link rel="stylesheet" href="portal.css">
+    <script src="portal.js" defer></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <p>Parallel Worlds Lab</p>
+        </header>
+        <section class="layout">
+            <aside class="mission-panel">
+                <p class="eyebrow">Universe breach · MP-12</p>
+                <h1>Multiverse<br><em>Portal Puzzle</em></h1>
+                <p class="intro">Open linked portals, use the active universe's physics, and guide the explorer to the exit in each timeline.</p>
+                <div class="stats">
+                    <div><span>Universe</span><strong id="level">1 / 4</strong></div>
+                    <div><span>Moves</span><strong id="moves">0</strong></div>
+                </div>
+                <div class="physics-card">
+                    <span id="physicsIcon">◈</span>
+                    <div><small>Active physics</small><strong id="physicsName">Mirror Gravity</strong></div>
+                </div>
+                <p id="missionStatus" class="mission-status" aria-live="polite">Choose a path for the explorer.</p>
+                <button id="restartButton" type="button">Reset universe</button>
+            </aside>
+            <section class="world-panel" aria-label="Multiverse puzzle grid">
+                <div class="world-heading"><div><p class="eyebrow" id="worldCode">REALITY A-01</p><h2 id="worldName">Mirror Earth</h2></div><span id="portalCount">2 PORTALS</span></div>
+                <div class="grid" id="grid" aria-label="Puzzle map"></div>
+                <div class="legend"><span><i class="explorer"></i>Explorer</span><span><i class="portal"></i>Portal</span><span><i class="exit"></i>Exit</span></div>
+            </section>
+        </section>
+    </main>
+    <p class="copyright">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

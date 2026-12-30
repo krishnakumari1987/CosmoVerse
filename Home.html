@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <script src="mission-tracker.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse - Solar System Odyssey</title>
+    <style>
+        /* CSS Reset & Space Theme Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #050515;
+            color: #e0e0ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        /* Animated Starry Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #00ffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ff00ff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.7;
+            z-index: -1;
+            animation: twinkle 5s infinite linear;
+        }
+
+        @keyframes twinkle {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-200px); }
+        }
+
+        /* Glowing Nebula Effect */
+        .nebula {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 0, 130, 0.15) 0%, rgba(5, 5, 21, 0) 60%);
+            z-index: -2;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(10, 10, 30, 0.6);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li a {
+            color: #b19cd9;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active-link {
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown summary {
+            color: #b19cd9;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .nav-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .nav-dropdown summary::after {
+            content: " ▾";
+            color: #00ffff;
+        }
+
+        .nav-dropdown summary:hover,
+        .nav-dropdown[open] summary {
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        .nav-links .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            z-index: 110;
+            display: none;
+            min-width: 150px;
+            padding: 8px;
+            list-style: none;
+            background: rgba(10, 10, 30, 0.96);
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-dropdown[open] .dropdown-menu {
+            display: block;
+        }
+
+        .nav-links > li:hover .dropdown-menu,
+        .nav-links > li:focus-within .dropdown-menu {
+            display: block;
+        }
+
+        .nav-links .dropdown-menu li a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-links .dropdown-menu li a:hover {
+            background: rgba(0, 255, 255, 0.1);
+        }
+
+        /* Main Content Structure */
+        main {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Content Card Styling */
+        .card {
+            background: rgba(15, 15, 35, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(0, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #d0d0ff;
+        }
+
+        /* Space Button */
+        .space-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+            color: #050515;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .space-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+        }
+
+        main {
+            max-width: 1100px;
+        }
+
+        .welcome-card {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(34px, 5vw, 64px);
+            text-align: left;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 88% 18%, rgba(123, 109, 255, 0.18), transparent 22rem),
+                linear-gradient(145deg, rgba(20, 22, 54, 0.96), rgba(9, 10, 31, 0.94));
+        }
+
+        .welcome-card::before {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            right: -150px;
+            bottom: -210px;
+            content: "";
+            border: 1px solid rgba(0, 255, 255, 0.12);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 35px rgba(0, 255, 255, 0.025),
+                0 0 0 75px rgba(123, 109, 255, 0.018);
+        }
+
+        .welcome-eyebrow {
+            margin: 0 0 12px;
+            color: #9d93ff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        .welcome-card h2 {
+            max-width: 760px;
+            margin: 0 0 14px;
+            font-size: clamp(2.6rem, 6vw, 5.2rem);
+            line-height: 0.98;
+            letter-spacing: -0.055em;
+        }
+
+        .welcome-card > p {
+            max-width: 720px;
+            margin: 20px 0 28px;
+            font-size: clamp(1rem, 2vw, 1.12rem);
+            line-height: 1.75;
+        }
+
+        .site-search {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 0 26px;
+            text-align: left;
+        }
+
+        .site-search label {
+            display: block;
+            margin-bottom: 9px;
+            color: #dfe2f4;
+            font-size: 0.9rem;
+            font-weight: 750;
+        }
+
+        .site-search-row {
+            display: flex;
+            gap: 9px;
+        }
+
+        .site-search input {
+            flex: 1;
+            min-width: 0;
+            min-height: 48px;
+            padding: 0 14px;
+            border: 1px solid rgba(112, 230, 239, 0.35);
+            border-radius: 9px;
+            outline: none;
+            background: rgba(5, 8, 25, 0.8);
+            color: #f4f3ff;
+            font: inherit;
+        }
+
+        .site-search input:focus {
+            border-color: #70e6ef;
+            box-shadow: 0 0 0 3px rgba(112, 230, 239, 0.12);
+        }
+
+        .site-search button {
+            min-width: 100px;
+            border: 0;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #70e6ef, #8d86ff);
+            color: #080817;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .site-search-status {
+            min-height: 1.2em;
+            margin: 8px 0 0;
+            color: #9da5c4;
+            font-size: 0.82rem;
+        }
+
+        .site-search-results {
+            max-height: 240px;
+            overflow-y: auto;
+            margin: 8px 0 0;
+            padding: 6px;
+            border: 1px solid rgba(112, 230, 239, 0.22);
+            border-radius: 10px;
+            background: rgba(7, 9, 27, 0.98);
+            list-style: none;
+        }
+
+        .site-search-results[hidden] {
+            display: none;
+        }
+
+        .site-search-results a {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 10px 12px;
+            border-radius: 7px;
+            color: #e8eaff;
+            text-decoration: none;
+        }
+
+        .site-search-results a:hover,
+        .site-search-results a:focus-visible {
+            outline: none;
+            background: rgba(112, 230, 239, 0.1);
+        }
+
+        .site-search-results small {
+            flex: none;
+            color: #70e6ef;
+        }
+
+        .welcome-primary-actions,
+        .game-launchers {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 12px;
+        }
+
+        .welcome-primary-actions {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-bottom: 28px;
+        }
+
+        .welcome-primary-actions .space-btn,
+        .game-launchers .space-btn {
+            width: 100%;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0;
+            padding: 0 18px;
+            border: 1px solid rgba(0, 255, 255, 0.16);
+            border-radius: 10px;
+            text-align: left;
+            text-decoration: none;
+        }
+
+        .welcome-primary-actions .featured-action {
+            border: 0;
+            background: linear-gradient(135deg, #70e6ef, #8d86ff);
+        }
+
+        .welcome-primary-actions .secondary-action {
+            background: rgba(255, 255, 255, 0.045);
+            color: #e8eaff;
+            box-shadow: none;
+        }
+
+        .welcome-primary-actions .surprise-action {
+            background: rgba(157, 147, 255, 0.12);
+            color: #e8eaff;
+            box-shadow: none;
+        }
+
+        .exploration-dashboard {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(180px, 0.85fr);
+            grid-template-areas:
+                "continue progress"
+                "daily progress";
+            gap: 12px;
+            margin: 0 0 28px;
+        }
+
+        .journey-card {
+            display: block;
+            min-width: 0;
+            padding: 18px 20px;
+            border: 1px solid rgba(143, 234, 255, 0.18);
+            border-radius: 16px;
+            background:
+                linear-gradient(135deg, rgba(143, 234, 255, 0.07), rgba(157, 147, 255, 0.04)),
+                rgba(255, 255, 255, 0.025);
+            color: #f1f0ff;
+            text-decoration: none;
+        }
+
+        .continue-card { grid-area: continue; }
+
+        .daily-card {
+            grid-area: daily;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .progress-card {
+            grid-area: progress;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .journey-card:hover,
+        .journey-card:focus-visible {
+            border-color: rgba(143, 234, 255, 0.48);
+            outline: none;
+            transform: translateY(-2px);
+        }
+
+        .journey-kicker {
+            display: block;
+            margin-bottom: 7px;
+            color: #aaa0ff;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .journey-card strong {
+            display: block;
+            font-size: 1rem;
+        }
+
+        .journey-card p {
+            margin: 7px 0 0;
+            color: #bbbcd4;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .journey-arrow {
+            color: #8feaff;
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .daily-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid rgba(143, 234, 255, 0.28);
+            border-radius: 50%;
+            background: rgba(143, 234, 255, 0.08);
+            font-size: 1.15rem;
+        }
+
+        .progress-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .progress-value {
+            color: #8feaff;
+            font-size: 2rem;
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+
+        .progress-value small {
+            color: #aaaac5;
+            font-size: 0.78rem;
+            letter-spacing: 0;
+        }
+
+        .journey-progress {
+            width: 100%;
+            height: 8px;
+            margin: 18px 0 10px;
+            overflow: hidden;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            accent-color: #8feaff;
+        }
+
+        .journey-progress::-webkit-progress-bar {
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .journey-progress::-webkit-progress-value {
+            border-radius: 999px;
+            background: linear-gradient(90deg, #70e6ef, #9d93ff);
+            box-shadow: 0 0 14px rgba(112, 230, 239, 0.5);
+        }
+
+        .journey-progress::-moz-progress-bar {
+            border-radius: 999px;
+            background: linear-gradient(90deg, #70e6ef, #9d93ff);
+        }
+
+        .mystery-feature {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 16px;
+            margin: 0 0 28px;
+            padding: 18px 20px;
+            border: 1px solid rgba(143, 234, 255, 0.24);
+            border-radius: 16px;
+            background: linear-gradient(110deg, rgba(50, 67, 117, 0.42), rgba(17, 18, 45, 0.76));
+            text-decoration: none;
+            transition: border-color 180ms ease, transform 180ms ease;
+        }
+
+        .mystery-feature:hover,
+        .mystery-feature:focus-visible {
+            transform: translateY(-2px);
+            border-color: #8feaff;
+            outline: none;
+        }
+
+        .mystery-feature-icon {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            border: 1px solid rgba(143, 234, 255, 0.32);
+            border-radius: 50%;
+            background: rgba(143, 234, 255, 0.08);
+            font-size: 1.35rem;
+        }
+
+        .mystery-feature-copy small,
+        .mystery-feature-copy strong,
+        .mystery-feature-copy span {
+            display: block;
+        }
+
+        .mystery-feature-copy small {
+            margin-bottom: 4px;
+            color: #aaa0ff;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .mystery-feature-copy strong {
+            color: #f0edff;
+            font-size: 1.02rem;
+        }
+
+        .mystery-feature-copy span {
+            margin-top: 4px;
+            color: #bdbbd4;
+            font-size: 0.83rem;
+            line-height: 1.5;
+        }
+
+        .mystery-feature-cta {
+            padding: 10px 14px;
+            border: 1px solid rgba(143, 234, 255, 0.32);
+            border-radius: 999px;
+            color: #8feaff;
+            font-size: 0.8rem;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .mystery-flashcards {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            margin: -10px 0 28px;
+        }
+
+        .mystery-flashcard {
+            min-height: 132px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid rgba(143, 234, 255, 0.16);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.035);
+            text-decoration: none;
+            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+        }
+
+        .mystery-flashcard:hover,
+        .mystery-flashcard:focus-visible {
+            transform: translateY(-3px);
+            border-color: rgba(143, 234, 255, 0.55);
+            background: rgba(143, 234, 255, 0.07);
+            outline: none;
+        }
+
+        .mystery-flashcard small {
+            color: #9d93ff;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .mystery-flashcard strong {
+            color: #eff0ff;
+            font-size: 0.88rem;
+            line-height: 1.35;
+        }
+
+        .mystery-flashcard span {
+            color: #8feaff;
+            font-size: 0.72rem;
+            font-weight: 750;
+        }
+
+        .launch-label {
+            display: block;
+            margin: 0 0 10px;
+            color: #858aa9;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .more-label {
+            margin-top: 24px;
+        }
+
+        .game-launchers {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .game-launchers .space-btn {
+            height: 74px;
+            align-items: flex-end;
+            background: rgba(255, 255, 255, 0.035);
+            color: #dfe2f4;
+            box-shadow: none;
+            line-height: 1.15;
+        }
+
+        .game-launchers .space-btn span {
+            color: #000000;
+            font-size: 1.15rem;
+        }
+
+        .game-launchers .space-btn,
+        .game-launchers .space-btn span,
+        .game-launchers .space-btn strong {
+            color: #000000 !important;
+        }
+
+        .more-launchers {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .more-launchers .space-btn {
+            min-height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 0;
+            padding: 10px 14px;
+            border: 1px solid rgba(164, 170, 220, 0.16);
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.025);
+            color: #c9cbe0;
+            font-size: 0.82rem;
+            text-align: left;
+            text-decoration: none;
+            box-shadow: none;
+        }
+
+        .more-launchers .space-btn:hover {
+            border-color: rgba(0, 255, 255, 0.4);
+            color: #fff;
+        }
+
+        .welcome-card .space-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 255, 255, 0.12);
+        }
+
+        @media (max-width: 760px) {
+            main {
+                width: calc(100% - 24px);
+                margin: 22px auto;
+                padding: 0;
+            }
+
+            .welcome-card {
+                padding: 30px 22px;
+                border-radius: 18px;
+            }
+
+            .welcome-card h2 {
+                font-size: clamp(2.35rem, 12vw, 3.5rem);
+            }
+
+            .welcome-card > p {
+                line-height: 1.55;
+            }
+
+            .welcome-primary-actions,
+            .game-launchers {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .exploration-dashboard {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "continue"
+                    "daily"
+                    "progress";
+            }
+
+            .daily-card {
+                grid-template-columns: auto 1fr;
+            }
+
+            .daily-card .journey-arrow {
+                grid-column: 1 / -1;
+            }
+
+            .mystery-feature {
+                grid-template-columns: auto 1fr;
+                gap: 12px;
+                padding: 16px;
+            }
+
+            .mystery-feature-cta {
+                grid-column: 1 / -1;
+                text-align: center;
+            }
+
+            .mystery-flashcards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .mystery-flashcard:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .more-launchers {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-primary-actions .space-btn,
+            .game-launchers .space-btn {
+                height: 58px;
+                padding: 0 12px;
+                font-size: 0.78rem;
+            }
+
+            .game-launchers .space-btn {
+                align-items: center;
+            }
+        }
+
+        /* View Management Classes */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #6c757d;
+            font-size: 0.9rem;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+    <script src="site-content.js" defer></script>
+    <script src="site-search.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+
+    <!-- Background Space Elements -->
+    <div class="stars"></div>
+    <div class="nebula"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-brand" onclick="switchPage('home')">🌌 CosmoVerse</div>
+        <ul class="nav-links">
+            <li><a class="active" href="Home.html">Home</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Solar System</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="solar-system-map.html">Interactive Solar System Map 🪐</a></li>
+                        <li><a href="Solar System.html">Sun ☀️</a></li>
+                        <li><a href="Planets.html">Planets 🌎</a></li>
+                        <li><a href="Moons.html">Moons 🌕</a></li>
+                        <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Achievements</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="ISRO.html">ISRO</a></li>
+                        <li><a href="NASA.html">NASA</a></li>
+                        <li><a href="CNSA.html">CNSA</a></li>
+                        <li><a href="Roscosmos.html">Roscosmos</a></li>
+                        <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                        <li><a href="NASA Mission.html">NASA Missions</a></li>
+                        <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                        <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Cosmic Bodies</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Stars.html">Stars</a></li>
+                        <li><a href="Nebula.html">Nebulae</a></li>
+                        <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                        <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                        <li><a href="Asteroids.html">Asteroids</a></li>
+                        <li><a href="signature-feature.html">Constellation Navigation ✦</a></li>
+                        <li><a href="cosmic-explorer.html">Cosmic Scale Explorer 🔭</a></li>
+                        <li><a href="cosmic-basics.html">Cosmic Basics: Strings to Solar System</a></li>
+                        <li><a href="cosmic-passport.html">Cosmic Passport 🚀</a></li>
+                        <li><a href="progression-system.html">Explorer Progression ⚡</a></li>
+                        <li><a href="learning-paths.html">Learning Paths 🧭</a></li>
+                        <li><a href="explorer-roles.html">Explorer Roles 🎭</a></li>
+                        <li><a href="cosmo-log.html">Cosmo Log 📓</a></li>
+                        <li><a href="signature-lab.html">Mission Route Builder ✦</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+               <details class="nav-dropdown">
+                   <summary>Black Holes</summary>
+                   <ul class="dropdown-menu">
+                       <li><a href="Black Hole.html">Black Holes</a></li>
+                       <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                       <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+                   </ul>
+               </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Theories</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                        <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                        <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                        <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                        <li><a href="cosmic-evidence-lab.html">Cosmic Evidence Lab 🧪</a></li>
+                        <li><a href="cosmic-mystery.html">Cosmic Mystery Files 🔎</a></li>
+                        <li><a href="Antimatter.html">Antimatter</a></li>
+                        <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                        <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                        <li><a href="String Theory.html">String Theory</a></li>
+                        <li><a href="Rocket Science.html">Rocket Science</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Paradoxes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown simulations-dropdown">
+                    <summary>Simulations</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="asteroids-game.html">Asteroid Drift ☄️</a></li>
+                        <li><a href="memory-game.html">Memory Nebula 🌌</a></li>
+                        <li><a href="reaction-game.html">Signal Pulse ⚡</a></li>
+                        <li><a href="black-hole-rescue.html">Black Hole Rescue 🕳️</a></li>
+                        <li><a href="orbit-architect.html">Orbit Architect 🛰️</a></li>
+                        <li><a href="incursion-protocol.html">Incursion Protocol 🌀</a></li>
+                        <li><a href="mars-landing-challenge.html">Mars Landing Challenge 🚀</a></li>
+                        <li><a href="rover-sample-run.html">Rover Sample Run 🛰️</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home" class="page-view active">
+            <div class="card welcome-card">
+                <p class="welcome-eyebrow">CosmoVerse Mission Control</p>
+                <h2>Welcome to the Cosmos</h2>
+                <p>You have entered the outer bounds of the CosmoVerse digital galaxy. Ahead lies uncharted territory filled with distant nebulae, mysterious black holes, and our very own solar system waiting to be explored.</p>
+                <form class="site-search" id="site-search-form" role="search">
+                    <label for="site-search-input">Find something in the CosmoVerse</label>
+                    <div class="site-search-row">
+                        <input id="site-search-input" type="search" placeholder="Search planets, black holes, games..." autocomplete="off" aria-controls="site-search-results" aria-expanded="false">
+                        <button type="submit">Search</button>
+                    </div>
+                    <p class="site-search-status" id="site-search-status" role="status" aria-live="polite">Search articles, missions, explorers, and games.</p>
+                    <ul class="site-search-results" id="site-search-results" aria-label="Search results" hidden></ul>
+                </form>
+                <div class="welcome-primary-actions">
+                    <a class="space-btn featured-action" href="Big Bang Theory.html">
+                        <span>Start exploring</span>
+                        <strong>🚀</strong>
+                    </a>
+                    <a class="space-btn secondary-action" href="cosmic-explorer.html">
+                        <span>Explore cosmic scales</span>
+                        <strong>🔭</strong>
+                    </a>
+                    <a class="space-btn surprise-action" href="surprise-me.html">
+                        <span>Surprise me</span>
+                        <strong>✨</strong>
+                    </a>
+                </div>
+                <section class="exploration-dashboard" aria-label="Your exploration journey">
+                    <a class="journey-card continue-card" id="continue-card" href="cosmic-passport.html">
+                        <span class="journey-kicker">Continue exploring</span>
+                        <strong id="continue-title">Open your Cosmic Passport</strong>
+                        <p id="continue-description">Choose a mission and keep your exploration journey moving.</p>
+                        <span class="journey-arrow" aria-hidden="true">View mission →</span>
+                    </a>
+                    <a class="journey-card daily-card" id="daily-card" href="cosmic-passport.html">
+                        <span class="daily-icon" id="daily-icon" aria-hidden="true">📅</span>
+                        <span>
+                            <span class="journey-kicker">Today's mission</span>
+                            <strong id="daily-title">Prepare for the next discovery</strong>
+                            <p id="daily-description">Open the mission board to choose today's destination.</p>
+                        </span>
+                        <span class="journey-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="journey-card progress-card" href="cosmic-passport.html">
+                        <div class="progress-card-header">
+                            <span>
+                                <span class="journey-kicker">Total progress</span>
+                                <strong>Cosmic Passport</strong>
+                            </span>
+                            <span class="progress-value"><span id="journey-progress-count">0</span><small> / 17</small></span>
+                        </div>
+                        <progress class="journey-progress" id="journey-progress" max="17" value="0"
+                                  aria-label="Cosmic Passport mission progress"></progress>
+                        <p id="journey-progress-copy">0% explored · Stamp your first mission</p>
+                    </a>
+                </section>
+                <a class="mystery-feature" href="cosmic-mystery.html">
+                    <span class="mystery-feature-icon" aria-hidden="true">🔎</span>
+                    <span class="mystery-feature-copy">
+                        <small>Cosmic Mystery Files · 5 active cases</small>
+                        <strong>Follow the evidence. Challenge the unknown.</strong>
+                        <span>Examine clues, make a scientific call, and review the verdict.</span>
+                    </span>
+                    <span class="mystery-feature-cta">Investigate →</span>
+                </a>
+                <div class="mystery-flashcards" aria-label="Cosmic mystery case files">
+                    <a class="mystery-flashcard" href="cosmic-mystery.html">
+                        <small>Case 01 · Light</small>
+                        <strong>Why is the night sky dark?</strong>
+                        <span>Open case →</span>
+                    </a>
+                    <a class="mystery-flashcard" href="cosmic-mystery.html">
+                        <small>Case 02 · Expansion</small>
+                        <strong>Why do expansion measurements disagree?</strong>
+                        <span>Open case →</span>
+                    </a>
+                    <a class="mystery-flashcard" href="cosmic-mystery.html">
+                        <small>Case 03 · Climate</small>
+                        <strong>How did early Earth stay warm?</strong>
+                        <span>Open case →</span>
+                    </a>
+                    <a class="mystery-flashcard" href="cosmic-mystery.html">
+                        <small>Case 04 · Quantum</small>
+                        <strong>Does a black hole erase information?</strong>
+                        <span>Open case →</span>
+                    </a>
+                    <a class="mystery-flashcard" href="cosmic-mystery.html">
+                        <small>Case 05 · Particles</small>
+                        <strong>Where do extreme cosmic rays come from?</strong>
+                        <span>Open case →</span>
+                    </a>
+                    <a class="mystery-flashcard progression-flashcard" href="progression-system.html">
+                        <small>Explorer Progress · XP</small>
+                        <strong>Build your cosmic rank</strong>
+                        <span>View progression →</span>
+                    </a>
+                </div>
+                <span class="launch-label">Simulations</span>
+                <div class="game-launchers">
+                    <a class="space-btn" href="asteroids-game.html">
+                        <span>Asteroid Drift</span>
+                        <strong>☄️</strong>
+                    </a>
+                    <a class="space-btn" href="memory-game.html">
+                        <span>Memory Nebula</span>
+                        <strong>🌌</strong>
+                    </a>
+                    <a class="space-btn" href="reaction-game.html">
+                        <span>Signal Pulse</span>
+                        <strong>⚡</strong>
+                    </a>
+                    <a class="space-btn" href="black-hole-rescue.html">
+                        <span>Black Hole Rescue</span>
+                        <strong>🕳️</strong>
+                    </a>
+                    <a class="space-btn" href="orbit-architect.html">
+                        <span>Orbit Architect</span>
+                        <strong>🛰️</strong>
+                    </a>
+                    <a class="space-btn" href="incursion-protocol.html">
+                        <span>Incursion Protocol</span>
+                        <strong>🌀</strong>
+                    </a>
+                    <a class="space-btn" href="mars-landing-challenge.html">
+                        <span>Mars Landing Challenge</span>
+                        <strong>🚀</strong>
+                    </a>
+                    <a class="space-btn" href="rover-sample-run.html">
+                        <span>Rover Sample Run</span>
+                        <strong>🛰️</strong>
+                    </a>
+                </div>
+                <span class="launch-label more-label">Explore more</span>
+                <div class="more-launchers">
+                    <a class="space-btn" href="cosmic-basics.html">
+                        <span>Cosmic Basics: From Strings to the Solar System</span>
+                        <strong>→</strong>
+                    </a>
+                    <a class="space-btn" href="cosmic-passport.html">
+                        <span>Open Cosmic Passport</span>
+                        <strong>🚀</strong>
+                    </a>
+                    <a class="space-btn" href="cosmic-evidence-lab.html">
+                        <span>Cosmic Evidence Lab</span>
+                        <strong>🧪</strong>
+                    </a>
+                    <a class="space-btn" href="cosmic-mystery.html">
+                        <span>Solve a Cosmic Mystery</span>
+                        <strong>🔎</strong>
+                    </a>
+                    <a class="space-btn" href="cosmic-evidence-lab.html#evidence-trail">
+                        <span>Follow an Evidence Trail</span>
+                        <strong>→</strong>
+                    </a>
+                    <a class="space-btn" href="solar-system-map.html">
+                        <span>Interactive Solar System Map</span>
+                        <strong>🪐</strong>
+                    </a>
+                    <a class="space-btn course-start-button" href="cosmic-basics.html">
+                        <span>Start the Guided 3D Lesson Journey</span>
+                        <strong>🎓</strong>
+                    </a>
+                </div>
+            </div>
+        </div>
+    <footer>
+        Copyright © 2026 CosmoVerse. All rights reserved.
+    </footer>
+
+    <script>
+            (function () {
+                const missions = [
+                    { id: "solar-map", title: "Chart the Solar System", icon: "🪐", href: "solar-system-map.html", description: "Map the planets and trace their positions in space." },
+                    { id: "scale-basics", title: "Trace the scale ladder", icon: "📏", href: "cosmic-basics.html", description: "Travel from tiny particles to the Solar System." },
+                    { id: "cosmic-explorer", title: "Explore cosmic neighborhoods", icon: "🔭", href: "cosmic-explorer.html", description: "Compare objects across the vastness of the universe." },
+                    { id: "star-study", title: "Meet the stars", icon: "⭐", href: "Stars.html", description: "Learn how stars form, shine, and evolve." },
+                    { id: "exoplanet-hunt", title: "Hunt for other worlds", icon: "🪐", href: "Exo-Planets.html", description: "Discover planets orbiting stars beyond our Sun." },
+                    { id: "black-hole", title: "Investigate a black hole", icon: "🕳️", href: "Black Hole.html", description: "Explore event horizons and extreme gravity." },
+                    { id: "black-hole-bomb", title: "Follow the trapped wave", icon: "🌀", href: "Black Hole Bomb.html", description: "Examine the black-hole-bomb thought experiment." },
+                    { id: "big-bang", title: "Trace cosmic beginnings", icon: "🌌", href: "Big Bang Theory.html", description: "Follow the evidence behind cosmic expansion." },
+                    { id: "sun-study", title: "Study our home star", icon: "☀️", href: "Solar System.html", description: "Explore the Sun's structure and activity." },
+                    { id: "planet-survey", title: "Compare the planets", icon: "🪐", href: "Planets.html", description: "Survey the worlds that orbit our star." },
+                    { id: "moon-explorer", title: "Explore moons", icon: "🌙", href: "Moons.html", description: "Meet the natural satellites of the Solar System." },
+                    { id: "nebula-hunter", title: "Find a stellar nursery", icon: "🌫️", href: "Nebula.html", description: "Discover clouds where stars are born." },
+                    { id: "asteroid-tracker", title: "Track rocky leftovers", icon: "☄️", href: "Asteroids.html", description: "Learn what asteroids reveal about early space." },
+                    { id: "dwarf-worlds", title: "Meet the dwarf planets", icon: "🔭", href: "Dwarf Planet.html", description: "Explore worlds such as Pluto and Ceres." },
+                    { id: "inflation-investigator", title: "Investigate cosmic inflation", icon: "✨", href: "Cosmic Inflation.html", description: "Test an idea about the universe's earliest moments." },
+                    { id: "antimatter-explorer", title: "Explore antimatter", icon: "⚛️", href: "Antimatter.html", description: "Compare matter with its opposite particle partner." },
+                    { id: "evidence-lab", title: "Judge the cosmic evidence", icon: "🔬", href: "cosmic-evidence-lab.html", description: "Separate observations, evidence, and hypotheses." }
+                ];
+
+                function getCompletedMissions() {
+                    try {
+                        const saved = JSON.parse(localStorage.getItem("cosmoverse.cosmicPassport.v1") || "{}");
+                        return new Set(Array.isArray(saved.completed) ? saved.completed : []);
+                    } catch (error) {
+                        return new Set();
+                    }
+                }
+
+                function renderJourney() {
+                    const completed = getCompletedMissions();
+                    const count = missions.filter(function (mission) {
+                        return completed.has(mission.id);
+                    }).length;
+                    const percent = Math.round((count / missions.length) * 100);
+
+                    const progressCount = document.getElementById("journey-progress-count");
+                    const progress = document.getElementById("journey-progress");
+                    const progressCopy = document.getElementById("journey-progress-copy");
+                    progressCount.textContent = String(count);
+                    progress.value = count;
+                    progress.max = missions.length;
+                    progress.setAttribute("aria-valuetext", count + " of " + missions.length + " missions stamped");
+                    progressCopy.textContent = percent + "% explored · " +
+                        (count === missions.length ? "Universe Surveyor achieved" : "Stamp the next mission");
+
+                    const nextMission = missions.find(function (mission) {
+                        return !completed.has(mission.id);
+                    }) || missions[missions.length - 1];
+                    const continueCard = document.getElementById("continue-card");
+                    const continueTitle = document.getElementById("continue-title");
+                    const continueDescription = document.getElementById("continue-description");
+                    continueCard.href = nextMission.href;
+                    continueTitle.textContent = nextMission.title;
+                    continueDescription.textContent = nextMission.description;
+
+                    const today = new Date();
+                    const dateSeed = today.getFullYear() * 372 + (today.getMonth() + 1) * 31 + today.getDate();
+                    const availableMissions = missions.filter(function (mission) {
+                        return !completed.has(mission.id);
+                    });
+                    const missionPool = availableMissions.length ? availableMissions : missions;
+                    const dailyMission = missionPool[dateSeed % missionPool.length];
+                    const dailyCard = document.getElementById("daily-card");
+                    document.getElementById("daily-icon").textContent = completed.has(dailyMission.id) ? "✓" : dailyMission.icon;
+                    document.getElementById("daily-title").textContent = dailyMission.title;
+                    document.getElementById("daily-description").textContent = completed.has(dailyMission.id)
+                        ? "Complete · Today's mission is stamped in your passport."
+                        : "Complete this lesson and pass its quiz to stamp the mission.";
+                    dailyCard.href = dailyMission.href;
+                }
+
+                renderJourney();
+                window.addEventListener("storage", function (event) {
+                    if (event.key === "cosmoverse.cosmicPassport.v1") renderJourney();
+                });
+                window.addEventListener("cosmoverse:badge-earned", renderJourney);
+            })();
+
+        // JavaScript function to switch pages and manage active menu underlines
+        function switchPage(pageId) {
+            // Hide all page views
+            const pages = document.querySelectorAll('.page-view');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page view
+            document.getElementById(pageId).classList.add('active');
+
+            // Update active navigation link styles
+            const links = document.querySelectorAll('.nav-links a');
+            links.forEach(link => link.classList.remove('active-link'));
+            
+            const activeLink = document.getElementById('link-' + pageId);
+            if (activeLink) {
+                activeLink.classList.add('active-link');
+            }
+
+            // Smooth scroll back to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

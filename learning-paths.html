@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse | Learning Paths</title>
+    <style>
+        :root { color-scheme: dark; --bg:#050515; --cyan:#8feaff; --violet:#b09cff; --line:rgba(143,234,255,.18); }
+        * { box-sizing:border-box; } body { margin:0; min-height:100vh; font-family:"Segoe UI",Arial,sans-serif; color:#eeeefe; background:radial-gradient(circle at 20% 10%,#17143d,transparent 32rem),var(--bg); }
+        a { color:inherit; } .topbar { display:flex; justify-content:space-between; padding:18px clamp(20px,5vw,70px); border-bottom:1px solid var(--line); }
+        .brand { color:var(--cyan); font-weight:800; text-decoration:none; } main { width:min(1120px,calc(100% - 36px)); margin:auto; }
+        .intro { text-align:center; max-width:760px; margin:auto; padding:64px 0 34px; } .eyebrow { color:var(--violet); letter-spacing:.16em; text-transform:uppercase; font-size:.75rem; }
+        h1 { margin:8px 0 12px; font-size:clamp(2.4rem,7vw,5rem); } .intro p:last-child { color:#aaaac5; line-height:1.7; }
+        .paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; } .path { min-height:330px; padding:24px; border:1px solid var(--line); border-radius:20px; background:rgba(15,17,39,.88); }
+        .path-number { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:#1b1a43; color:var(--cyan); } .path h2 { margin:18px 0 8px; } .path p { color:#aaaac5; line-height:1.6; }
+        .steps { list-style:none; margin:18px 0; padding:0; } .steps li { display:flex; align-items:center; gap:8px; margin:9px 0; }
+        .steps a { color:#cfdcff; text-decoration:none; } .steps a:hover { color:var(--cyan); } .done { color:#91efca; } .path button { width:100%; margin-top:8px; padding:11px; border:1px solid var(--line); border-radius:10px; color:#eeeefe; background:#15183a; cursor:pointer; }
+        footer { text-align:center; color:#9da5c4; padding:35px 12px; } @media(max-width:850px){.paths{grid-template-columns:1fr}.intro{padding-top:44px}}
+    </style>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="topbar"><a class="brand" href="Home.html">CosmoVerse</a><a href="Home.html">Return home</a></header>
+    <main>
+        <section class="intro"><p class="eyebrow">Connected learning journeys</p><h1>Choose a Cosmic Path</h1><p>Follow a topic through evidence, interaction, and a final mission.</p></section>
+        <section class="paths" id="paths"></section>
+    </main>
+    <footer>Copyright © 2026 CosmoVerse</footer>
+    <script>
+        const paths = [
+            {id:"gravity",title:"Gravity Architect",icon:"◉",intro:"Discover gravity by moving from theory to mission.",steps:[["Learn gravity","Theory Of Reletivity.html"],["Explore black holes","Black Hole.html"],["Rescue a probe","black-hole-rescue.html"]]},
+            {id:"worlds",title:"World Builder",icon:"◎",intro:"Compare worlds, then design a path across one.",steps:[["Explore planets","Planets.html"],["Study the solar map","solar-system-map.html"],["Land on Mars","mars-landing-challenge.html"]]},
+            {id:"universe",title:"Cosmic Detective",icon:"✦",intro:"Turn clues into explanations at cosmic scale.",steps:[["Inspect the Big Bang","Big Bang Theory.html"],["Sort the evidence","cosmic-evidence-lab.html"],["Solve a mystery","cosmic-mystery.html"]]}
+        ];
+        const saved = JSON.parse(localStorage.getItem("cosmoVerseLearningPaths") || "{}");
+        const grid = document.getElementById("paths");
+        grid.innerHTML = paths.map((path,index) => {
+            const complete = saved[path.id] || [];
+            return `<article class="path"><span class="path-number">${path.icon}</span><h2>${path.title}</h2><p>${path.intro}</p><ol class="steps">${path.steps.map((step,i)=>`<li class="${complete.includes(i)?"done":""}"><span>${complete.includes(i)?"✓":i+1}</span><a href="${step[1]}" data-path="${path.id}" data-step="${i}">${step[0]}</a></li>`).join("")}</ol><button type="button" data-reset="${path.id}">${complete.length===3?"Restart path":"Reset this path"}</button></article>`;
+        }).join("");
+        grid.addEventListener("click",event => {
+            const link = event.target.closest("a[data-path]");
+            if(link){const id=link.dataset.path,step=Number(link.dataset.step); saved[id]=[...(saved[id]||[])]; if(!saved[id].includes(step))saved[id].push(step); localStorage.setItem("cosmoVerseLearningPaths",JSON.stringify(saved));}
+            const reset=event.target.closest("button[data-reset]");
+            if(reset){delete saved[reset.dataset.reset];localStorage.setItem("cosmoVerseLearningPaths",JSON.stringify(saved));location.reload();}
+        });
+    </script>
+</body>
+</html>

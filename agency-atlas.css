@@ -1,0 +1,54 @@
+@import url("isro-explorer.css");
+
+body[data-agency="nasa"] {
+    --saffron: #77b8ff;
+    --cyan: #9beaff;
+}
+
+body[data-agency="cnsa"] {
+    --saffron: #ff777d;
+    --cyan: #ffd27b;
+}
+
+body[data-agency="roscosmos"] {
+    --saffron: #c4a4ff;
+    --cyan: #86d4ff;
+}
+
+body[data-agency="nasa"] h1 { text-shadow: 0 0 35px rgba(80, 153, 255, 0.3); }
+body[data-agency="cnsa"] h1 { text-shadow: 0 0 35px rgba(222, 58, 69, 0.3); }
+body[data-agency="roscosmos"] h1 { text-shadow: 0 0 35px rgba(134, 212, 255, 0.3); }
+
+.route-visual[data-destination="deep"] .route-target,
+.route-visual[data-destination="orbit"] .route-target,
+.route-visual[data-destination="venus"] .route-target,
+.route-visual[data-destination="asteroid"] .route-target {
+    top: 28%;
+    right: 17%;
+}
+
+.route-visual[data-destination="deep"] .route-target {
+    width: 52px;
+    background: radial-gradient(circle, #fff 0 3%, #c2b9ff 22%, rgba(120, 136, 255, 0.4) 50%, transparent 73%);
+    box-shadow: 0 0 32px rgba(162, 162, 255, 0.62);
+}
+
+.route-visual[data-destination="orbit"] .route-target {
+    width: 32px;
+    background: radial-gradient(circle, #fff4c8 0 12%, #84d8ff 38%, #5d82c1 68%, transparent 75%);
+}
+
+.route-visual[data-destination="venus"] .route-target {
+    width: 56px;
+    background: radial-gradient(circle at 34% 30%, #fff0ba, #e5a667 50%, #785176 82%);
+}
+
+.route-visual[data-destination="asteroid"] .route-target {
+    width: 46px;
+    border-radius: 42% 58% 48% 52%;
+    background: radial-gradient(circle at 30% 30%, #d2d2c8, #71778e 58%, #30394f);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .route-path path { animation: none; }
+}

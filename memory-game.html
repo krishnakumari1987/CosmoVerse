@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse | Memory Nebula</title>
+    <link rel="stylesheet" href="memory.css">
+    <script src="memory.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <main class="shell">
+        <header>
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+        </header>
+        <section class="game-layout">
+            <aside>
+                <p class="eyebrow">Cosmic training</p>
+                <h1>Memory<br><em>Nebula</em></h1>
+                <p class="intro">Find every matching pair among the stars. Fewer moves earn a stronger signal.</p>
+                <div class="stats">
+                    <div><span>Moves</span><strong id="moves">00</strong></div>
+                    <div><span>Matches</span><strong id="matches">0 / 8</strong></div>
+                </div>
+                <button id="restart" type="button">Shuffle again</button>
+            </aside>
+            <div class="board-wrap">
+                <div id="board" class="board" aria-label="Memory card board"></div>
+                <div id="result" class="result" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

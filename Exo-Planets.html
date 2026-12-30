@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosmoVerse - Exoplanets</title>
+    <script src="mission-tracker.js" data-mission-id="exoplanet-hunt" defer></script>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050515;
+    color: #e0e0ff;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 150px, cyan, transparent),
+    radial-gradient(1px 1px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 200px, #ff00ff, transparent);
+
+    background-size: 350px 350px;
+    animation: twinkle 8s linear infinite;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10,10,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,255,255,0.2);
+}
+
+.nav-brand {
+    color: cyan;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #b19cd9;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: cyan;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown summary {
+    color: #b19cd9;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: " ▾";
+    color: cyan;
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown[open] summary {
+    color: cyan;
+}
+
+.nav-links .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 110;
+    display: none;
+    min-width: 150px;
+    padding: 8px;
+    list-style: none;
+    background: rgba(10,10,30,0.96);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+}
+
+.nav-dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.nav-links > li:hover .dropdown-menu,
+.nav-links > li:focus-within .dropdown-menu {
+    display: block;
+}
+
+.nav-links .dropdown-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.nav-links .dropdown-menu li a:hover {
+    background: rgba(0,255,255,0.1);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+.hero h2 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    letter-spacing: 8px;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #aaa;
+    letter-spacing: 3px;
+}
+
+/* 3D SUN */
+
+#sun-container {
+    width: 100%;
+    height: 420px;
+    position: relative;
+}
+
+#sun-container canvas {
+    display: block;
+}
+
+/* FACTS SECTION */
+
+.facts-section {
+    max-width: 1000px;
+    margin: 10px auto 100px;
+    padding: 20px;
+}
+
+.facts-title {
+    text-align: center;
+    font-size: 38px;
+    color: #ffb347;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #ff6500 ;
+}
+
+.facts-intro {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.facts-card {
+    background: linear-gradient(180deg, rgba(18, 18, 38, 0.9), rgba(8, 8, 20, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 25px 60px rgba(0,0,0,0.35);
+}
+
+.facts-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.fact-card {
+    background: linear-gradient(180deg, rgba(30, 30, 56, 0.88), rgba(16, 16, 30, 0.9));
+    border: 1px solid rgba(255, 180, 71, 0.2);
+    border-radius: 16px;
+    padding: 20px 18px 18px;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.04), 0 10px 24px rgba(255, 180, 71, 0.12);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(255, 180, 71, 0.16);
+}
+
+.fact-card::before {
+    content: "☀";
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: #ffad33;
+    font-size: 20px;
+}
+
+.fact-card strong {
+    display: block;
+    margin: 0 0 10px 28px;
+    color: #00ffff;
+    font-size: 1.05rem;
+}
+
+.fact-card span {
+    display: block;
+    margin-left: 28px;
+    color: #d5d5ed;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(10,10,30,0.8);
+    color: #777;
+    border-top: 1px solid rgba(0,255,255,0.15);
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    #sun-container {
+        height: 320px;
+    }
+
+    .facts-title {
+        font-size: 29px;
+    }
+}
+.button-wrap {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.space-btn-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.space-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+    color: #050515;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.space-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+}
+
+/* COSMIC TIMELINE */
+
+.hero h1 {
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+}
+
+.hero p {
+    max-width: 760px;
+    line-height: 1.8;
+    letter-spacing: 1.5px;
+}
+
+.timeline-section {
+    width: min(950px, calc(100% - 32px));
+    margin: 0 auto 80px;
+}
+
+.timeline-title,
+.mini-timeline-title {
+    color: #ffb347;
+    text-align: center;
+    font-size: clamp(28px, 4vw, 40px);
+    text-shadow: 0 0 15px rgba(255,101,0,0.65);
+}
+
+.timeline-intro {
+    max-width: 760px;
+    margin: 14px auto 42px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.cosmic-timeline {
+    position: relative;
+    list-style: none;
+    padding: 4px 0 4px 38px;
+}
+
+.cosmic-timeline::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 14px;
+    width: 2px;
+    background: linear-gradient(#fff0b3, #ff8a40, #9b74ff, #00d9ff);
+    box-shadow: 0 0 14px rgba(0,217,255,0.55);
+}
+
+.timeline-event {
+    --event-color: #ffb347;
+    position: relative;
+    margin-bottom: 22px;
+    padding: 24px 26px;
+    background: linear-gradient(135deg, rgba(24,22,47,0.96), rgba(9,9,24,0.94));
+    border: 1px solid rgba(255,180,71,0.22);
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.24);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.timeline-event::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: -30px;
+    width: 14px;
+    height: 14px;
+    border: 3px solid #050515;
+    border-radius: 50%;
+    background: var(--event-color);
+    box-shadow: 0 0 16px var(--event-color);
+}
+
+.timeline-event:hover {
+    transform: translateX(5px);
+    border-color: var(--event-color);
+}
+
+.timeline-date {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--event-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.timeline-event h3 {
+    margin-bottom: 8px;
+    color: #f0edff;
+    font-size: 1.25rem;
+}
+
+.timeline-event p {
+    color: #c4c2d6;
+    line-height: 1.75;
+}
+
+.timeline-note {
+    margin: 24px 0 0;
+    color: #9693ad;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+/* COMPACT 3D TIMELINE */
+
+.mini-timeline {
+    margin: 0 auto 76px;
+    padding: 28px 20px 34px;
+    width: min(1050px, calc(100% - 32px));
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(20,19,43,0.88), rgba(7,7,22,0.92));
+    border: 1px solid rgba(0,217,255,0.2);
+    border-radius: 24px;
+    box-shadow: 0 20px 55px rgba(0,0,0,0.32), inset 0 0 28px rgba(91,84,255,0.08);
+}
+
+.mini-timeline-title {
+    color: #8feaff;
+    font-size: clamp(22px, 3vw, 30px);
+    text-shadow: 0 0 15px rgba(0,217,255,0.55);
+}
+
+.mini-timeline-caption {
+    margin: 9px 0 28px;
+    color: #9693ad;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.mini-track-scroll {
+    overflow-x: auto;
+    padding: 12px 4px 20px;
+    scrollbar-color: #56528f #111125;
+}
+
+.mini-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(110px, 1fr));
+    min-width: 620px;
+    list-style: none;
+    perspective: 700px;
+    transform: rotateX(18deg);
+}
+
+.mini-track::before {
+    content: "";
+    position: absolute;
+    top: 23px;
+    left: 10%;
+    right: 10%;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #ffb347, #ff6a62, #a887ff, #54c7ff);
+    box-shadow: 0 0 18px rgba(125,132,255,0.65), 0 8px 12px rgba(0,0,0,0.7);
+    transform: translateZ(-18px);
+}
+
+.mini-track li {
+    --node-color: #ffb347;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+}
+
+.mini-track li:nth-child(2) { --node-color: #ff796c; }
+.mini-track li:nth-child(3) { --node-color: #ad91ff; }
+.mini-track li:nth-child(4) { --node-color: #63c9ff; }
+.mini-track li:nth-child(5) { --node-color: #d7efff; }
+
+.mini-node {
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #fff, var(--node-color) 35%, #15152c 100%);
+    box-shadow: inset -6px -5px 9px rgba(0,0,0,0.65), 0 0 18px var(--node-color);
+    animation: nodePulse 3s ease-in-out infinite alternate;
+}
+
+.mini-track li:nth-child(even) .mini-node {
+    animation-delay: -1.5s;
+}
+
+.mini-stage {
+    color: #e4e1f7;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.mini-date {
+    color: #9c99b7;
+    font-size: 0.76rem;
+}
+
+@keyframes nodePulse {
+    from { transform: translateZ(0) scale(0.94); }
+    to { transform: translateZ(16px) scale(1.08); }
+}
+
+@media (max-width: 650px) {
+    .timeline-section {
+        width: calc(100% - 24px);
+    }
+
+    .timeline-event {
+        padding: 20px 18px;
+    }
+
+    .timeline-event::before {
+        left: -30px;
+    }
+
+    .mini-timeline {
+        width: calc(100% - 24px);
+        padding: 24px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.nav-links a.active {
+    color: cyan;
+}
+
+.hero h1 {
+    color: #8feaff;
+    text-shadow: 0 0 25px rgba(0,217,255,0.65);
+}
+
+.hero p {
+    max-width: 760px;
+    line-height: 1.8;
+    letter-spacing: 1.5px;
+}
+
+.evidence-section,
+.multiverse-section {
+    width: min(1050px, calc(100% - 32px));
+    margin: 0 auto 70px;
+}
+
+.evidence-grid,
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.evidence-card,
+.model-card {
+    padding: 22px;
+    background: linear-gradient(160deg, rgba(22,22,47,0.96), rgba(8,8,24,0.96));
+    border: 1px solid rgba(0,217,255,0.18);
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.25);
+}
+
+.evidence-card h3,
+.model-card h3 {
+    margin-bottom: 10px;
+    color: #8feaff;
+    font-size: 1.2rem;
+}
+
+.evidence-card p,
+.model-card p {
+    color: #c4c2d6;
+    line-height: 1.75;
+}
+
+.status-banner {
+    margin: 0 auto 38px;
+    padding: 23px 26px;
+    max-width: 900px;
+    color: #f0edff;
+    background: linear-gradient(135deg, rgba(36,31,66,0.96), rgba(9,9,24,0.96));
+    border: 1px solid rgba(255,179,71,0.42);
+    border-left: 4px solid #ffb347;
+    border-radius: 14px;
+    line-height: 1.8;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.24);
+}
+
+.status-banner strong {
+    color: #ffd18a;
+}
+
+.evidence-section .timeline-intro,
+.multiverse-section .timeline-intro {
+    margin-bottom: 30px;
+}
+
+.multiverse-section .timeline-title {
+    color: #c5a7ff;
+    text-shadow: 0 0 15px rgba(165,125,255,0.55);
+}
+
+.model-card {
+    border-color: rgba(165,125,255,0.22);
+}
+
+.model-card h3 {
+    color: #c5a7ff;
+}
+
+.science-note {
+    margin-top: 24px;
+    padding: 18px 20px;
+    color: #bdb9d2;
+    background: rgba(165,125,255,0.07);
+    border: 1px solid rgba(165,125,255,0.2);
+    border-radius: 14px;
+    line-height: 1.75;
+}
+
+.sources {
+    width: min(1050px, calc(100% - 32px));
+    margin: 0 auto 70px;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.sources h2 {
+    margin-bottom: 12px;
+    color: #8feaff;
+}
+
+.sources ul {
+    padding-left: 22px;
+}
+
+.sources a {
+    color: #8feaff;
+}
+
+.isro-hero {
+    padding-top: 60px;
+    padding-bottom: 14px;
+}
+
+.hero-badge {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 8px 18px;
+    border: 1px solid rgba(143, 234, 255, 0.28);
+    border-radius: 999px;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #8feaff;
+    background: rgba(143, 234, 255, 0.08);
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.hero-stats div {
+    min-width: 150px;
+    padding: 18px 20px;
+    border: 1px solid rgba(143, 234, 255, 0.18);
+    border-radius: 16px;
+    background: rgba(11, 15, 34, 0.8);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.hero-stats strong {
+    display: block;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    color: #ffbf69;
+}
+
+.hero-stats span {
+    color: #d9d5ec;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+}
+
+.section-shell {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto 70px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.section-heading h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #ffbf69;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 0 18px rgba(255,191,105,0.5);
+}
+
+.section-heading p {
+    color: #b7b6d1;
+    line-height: 1.8;
+    max-width: 760px;
+    margin: 14px auto 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.gallery-card {
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(18,18,38,0.96), rgba(9,9,22,0.96));
+    border: 1px solid rgba(143, 234, 255, 0.18);
+    box-shadow: 0 18px 38px rgba(0,0,0,0.25);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid rgba(143, 234, 255, 0.1);
+}
+
+.gallery-card figcaption {
+    padding: 14px 16px 18px;
+    color: #d9d5ec;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.achievement-card {
+    padding: 20px 18px 18px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(25,25,46,0.96), rgba(10,10,24,0.96));
+    border: 1px solid rgba(255,191,105,0.18);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+}
+
+.pill {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255,191,105,0.12);
+    border: 1px solid rgba(255,191,105,0.25);
+    color: #ffbf69;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.achievement-card h3 {
+    margin-bottom: 10px;
+    color: #8feaff;
+    font-size: 1.14rem;
+}
+
+.achievement-card p {
+    color: #d4d0ee;
+    line-height: 1.8;
+}
+
+.info-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.info-panel,
+.detail-card {
+    padding: 22px 20px;
+    border: 1px solid rgba(143, 234, 255, 0.18);
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(20,20,40,0.96), rgba(9,9,22,0.96));
+    box-shadow: 0 14px 30px rgba(0,0,0,0.2);
+}
+
+.info-panel h3,
+.detail-card h3 {
+    margin-bottom: 10px;
+    color: #8feaff;
+    font-size: 1.12rem;
+}
+
+.info-panel p,
+.detail-card p {
+    color: #d8d4ee;
+    line-height: 1.8;
+}
+
+.mission-list {
+    display: grid;
+    gap: 16px;
+}
+
+.mission-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(24,24,43,0.96), rgba(10,10,25,0.96));
+    border: 1px solid rgba(143, 234, 255, 0.18);
+}
+
+.mission-year {
+    display: inline-block;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(143, 234, 255, 0.08);
+    border: 1px solid rgba(143, 234, 255, 0.22);
+    font-weight: 700;
+    color: #ffbf69;
+    text-align: center;
+}
+
+.mission-item h3 {
+    color: #f1edff;
+    margin-bottom: 6px;
+}
+
+.mission-item p {
+    color: #d3d0ef;
+    line-height: 1.8;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+@media (max-width: 650px) {
+    .status-banner {
+        padding: 19px;
+    }
+
+    .evidence-section,
+    .multiverse-section,
+    .sources,
+    .section-shell {
+        width: calc(100% - 24px);
+    }
+
+    .mission-item {
+        grid-template-columns: 1fr;
+    }
+}
+/* Space Button */
+        .space-btn {
+            background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+            color: #050515;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .space-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+            background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+        }
+
+        .agency-logo {
+            width: clamp(130px, 20vw, 176px);
+            margin: 0 auto 18px;
+            animation: agency-logo-float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(0,217,255,0.28));
+        }
+
+        .agency-logo svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .agency-logo .logo-orbit {
+            transform-origin: 110px 72px;
+            animation: agency-logo-orbit 12s linear infinite;
+        }
+
+        @keyframes agency-logo-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes agency-logo-orbit {
+            to { transform: rotate(360deg); }
+        }
+
+        /* EXOPLANET PAGE CONTENT */
+
+        .hero {
+            min-height: 90vh;
+            padding: 50px 20px;
+        }
+
+        .hero h1 {
+            color: #ffb347;
+            text-shadow: 0 0 25px #ff6500;
+            letter-spacing: 8px;
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #d2d0e5;
+            letter-spacing: 0.04em;
+        }
+
+        main {
+            width: 100%;
+        }
+
+        .section {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto 70px;
+            padding: 38px;
+            border: 1px solid rgba(143,234,255,0.16);
+            border-radius: 22px;
+            background: linear-gradient(155deg, rgba(23,20,39,0.96), rgba(9,9,24,0.96));
+            box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+        }
+
+        .section > h2 {
+            margin-bottom: 12px;
+            color: #ffbf69;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            text-align: center;
+            letter-spacing: 0.06em;
+            text-shadow: 0 0 18px rgba(255,191,105,0.42);
+        }
+
+        .section-intro {
+            max-width: 780px;
+            margin: 0 auto 26px;
+            color: #b7b6d1;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .grid,
+        .number-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .card,
+        .number {
+            padding: 20px;
+            border: 1px solid rgba(143,234,255,0.16);
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(27,27,54,0.92), rgba(12,12,29,0.96));
+            box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover,
+        .number:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,255,255,0.38);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #8feaff;
+        }
+
+        .card p {
+            color: #d5d5ed;
+            line-height: 1.7;
+        }
+
+        .number {
+            text-align: center;
+        }
+
+        .number strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffbf69;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+        }
+
+        .number span {
+            color: #d9d5ec;
+        }
+
+        .reading-list {
+            max-width: 780px;
+            margin: 0 auto;
+            padding-left: 22px;
+            color: #d5d5ed;
+            line-height: 2;
+        }
+
+        .reading-list a {
+            color: #8feaff;
+        }
+
+        @media (max-width: 650px) {
+            .hero {
+                min-height: 420px;
+                padding: 50px 18px;
+            }
+
+            .section {
+                width: calc(100% - 24px);
+                margin-bottom: 24px;
+                padding: 24px 18px;
+            }
+
+            .grid,
+            .number-strip {
+                grid-template-columns: 1fr;
+            }
+        }
+</style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+
+    <!-- Background Space Elements -->
+    <div class="stars"></div>
+    <div class="nebula"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+        <ul class="nav-links">
+            <li><a href="Home.html">Home</a></li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Solar System</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Solar System.html">Sun ☀️</a></li>
+                        <li><a href="Planets.html">Planets 🌎</a></li>
+                        <li><a href="Moons.html">Moons 🌕</a></li>
+                        <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Achievements</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="ISRO.html">ISRO</a></li>
+                        <li><a href="NASA.html">NASA</a></li>
+                        <li><a href="CNSA.html">CNSA</a></li>
+                        <li><a href="Roscosmos.html">Roscosmos</a></li>
+                        <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                        <li><a href="NASA Mission.html">NASA Missions</a></li>
+                        <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                        <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Cosmic Bodies</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Stars.html">Stars</a></li>
+                        <li><a href="Nebula.html">Nebulae</a></li>
+                        <li><a class="active" href="Exo-Planets.html" aria-current="page">Exoplanets</a></li>
+                        <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                        <li><a href="Asteroids.html">Asteroids</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Theories</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                        <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                        <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                        <li><a href="String Theory.html">String Theory</a></li>
+                        <li><a href="Rocket Science.html">Rocket Science</a></li>
+                        <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                        <li><a href="Antimatter.html">Antimatter</a></li>
+                        <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                        <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details class="nav-dropdown">
+                    <summary>Paradoxes</summary>
+                    <ul class="dropdown-menu">
+                        <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                    </ul>
+                </details>
+            </li>
+            <li>
+               <details class="nav-dropdown">
+                   <summary>Black Holes</summary>
+                   <ul class="dropdown-menu">
+                       <li><a href="Black Hole.html">Black Holes</a></li>
+                       <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                       <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+                   </ul>
+               </details>
+            </li>
+            <li><a href="About Us.html">About Us</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+
+    <main>
+        <header class="hero">
+            <h1>EXOPLANETS</h1>
+            <p>
+                An exoplanet is a planet that orbits a star outside our Solar System.
+                Thousands have now been confirmed, revealing worlds with many different sizes,
+                compositions, temperatures, and orbital systems.
+            </p>
+        </header>
+
+        <section class="section">
+            <h2>Confirmed Worlds</h2>
+            <p class="section-intro">Exoplanet counts change as observations are confirmed. Figures below are approximate and reflect the rapidly growing catalog.</p>
+            <div class="number-strip">
+                <div class="number"><strong>5,000+</strong><span>confirmed exoplanets</span></div>
+                <div class="number"><strong>4,000+</strong><span>planetary systems</span></div>
+                <div class="number"><strong>10,000+</strong><span>additional candidates</span></div>
+                <div class="number"><strong>1</strong><span>planetary system we call home</span></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>What Is an Exoplanet?</h2>
+            <p class="section-intro">
+                The term includes planets orbiting ordinary stars, red dwarfs, binary stars,
+                and even the remnants of stars. Some worlds are tightly bound to their star,
+                while rogue planets may travel through space without a host.
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <h3>General definition</h3>
+                    <p>A confirmed exoplanet is a planetary-mass object outside the Solar System whose existence is supported by observation or strong, repeatable evidence.</p>
+                </article>
+                <article class="card">
+                    <h3>Orbital period</h3>
+                    <p>This is the time a planet takes to complete one trip around its star. It can range from hours for ultra-short-period worlds to centuries or more.</p>
+                </article>
+                <article class="card">
+                    <h3>Planet radius and mass</h3>
+                    <p>Radius is measured through size, while mass is usually estimated from gravity or density. Both measurements help classify a planet.</p>
+                </article>
+                <article class="card">
+                    <h3>Rogue planets</h3>
+                    <p>Rogue planets do not orbit a star. They are hard to find and may have been expelled from forming systems or formed independently.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Rogue Planets</h2>
+            <p class="section-intro">
+                A rogue planet, also called a free-floating or interstellar planet, does not orbit a star.
+                It travels through the galaxy on its own or in a binary system with another free-floating object.
+                These worlds are extremely difficult to detect because they produce little visible light.
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Core definition</h3>
+                    <p>A rogue planet is an object with planetary mass that is not gravitationally bound to a star. It may be floating alone or moving through a star cluster or the Milky Way.</p>
+                </article>
+                <article class="card">
+                    <h3>Origin: formation in a star system</h3>
+                    <p>Gravitational interactions with another planet, a passing star, or a developing multiple-star system can eject a planet into interstellar space.</p>
+                </article>
+                <article class="card">
+                    <h3>Origin: direct formation</h3>
+                    <p>Some rogue planets may form inside a collapsing gas cloud and never acquire a bound host star, much as a low-mass star forms.</p>
+                </article>
+                <article class="card">
+                    <h3>Origin: a star system's destruction</h3>
+                    <p>A planet can be left free after a star dies or a binary system is disrupted. In these cases, the planet may survive for a very long time.</p>
+                </article>
+                <article class="card">
+                    <h3>How common might they be?</h3>
+                    <p>Microlensing surveys suggest that free-floating worlds could be numerous. Estimates vary, and observing just a few cannot give a precise number across the galaxy.</p>
+                </article>
+                <article class="card">
+                    <h3>They are not shining planets</h3>
+                    <p>Most rogue planets do not shine like stars. Many remain as warm, dim, or cold bodies that mainly emit infrared radiation from leftover heat or internal energy.</p>
+                </article>
+                <article class="card">
+                    <h3>Surface conditions</h3>
+                    <p>Without a star, a surface can become extremely cold. Temperatures could be similar to the outer Solar System unless there is strong internal heat or an insulating atmosphere.</p>
+                </article>
+                <article class="card">
+                    <h3>Subsurface oceans</h3>
+                    <p>A rogue planet or moon could retain liquid water beneath an icy crust. Internal heating from radioactive elements or tidal forces could keep it warm.</p>
+                </article>
+                <article class="card">
+                    <h3>Atmospheres</h3>
+                    <p>Hydrogen-rich atmospheres may insulate heat and remain thick for billions of years. Thin atmospheres could freeze or escape into space.</p>
+                </article>
+                <article class="card">
+                    <h3>Detection: microlensing</h3>
+                    <p>A rogue planet can pass in front of a distant star and briefly magnify its light. The planet's mass may be estimated from the shape and duration of the event.</p>
+                </article>
+                <article class="card">
+                    <h3>Detection: direct infrared imaging</h3>
+                    <p>Young rogue planets remain warmer than older ones and can be detected as faint infrared objects in nearby star-forming regions or space surveys.</p>
+                </article>
+                <article class="card">
+                    <h3>Detection: radio and optical surveys</h3>
+                    <p>Future wide-field observatories may detect unusual nearby objects, but radio emission is unlikely unless the planet has a powerful magnetic field or moon interactions.</p>
+                </article>
+                <article class="card">
+                    <h3>Size is not always known</h3>
+                    <p>Microlensing can reveal mass, but infrared observations alone may leave ambiguity between a planetary-mass object and a very low-mass brown dwarf.</p>
+                </article>
+                <article class="card">
+                    <h3>Possibility of moons</h3>
+                    <p>An ejected planet may retain moons. Distant moons could remain bound if the ejection did not cause a powerful disruption.</p>
+                </article>
+                <article class="card">
+                    <h3>Binary rogue worlds</h3>
+                    <p>Some free-floating planetary-mass objects may pair together. Other unusual systems could contain two planets or a planet and a brown dwarf orbiting each other.</p>
+                </article>
+                <article class="card">
+                    <h3>Habitability is uncertain</h3>
+                    <p>A rogue planet is unlikely to have liquid surface water without sunlight, but subsurface oceans could remain habitable if geologic heat is sufficient.</p>
+                </article>
+                <article class="card">
+                    <h3>Life without starlight</h3>
+                    <p>Life would probably depend on internal heat and chemistry rather than photosynthesis. Hydrothermal ecosystems on Earth show that sunlight is not always required.</p>
+                </article>
+                <article class="card">
+                    <h3>Speed and orbit</h3>
+                    <p>Rogue planets move with the galaxy and can have highly variable velocities. Their paths are controlled mainly by the Milky Way's gravity and encounters with stars.</p>
+                </article>
+                <article class="card">
+                    <h3>Why they matter</h3>
+                    <p>They reveal planetary formation and violent gravitational interactions. They may also help estimate how many planets are expelled during the life of a star system.</p>
+                </article>
+                <article class="card">
+                    <h3>Not every dim object is rogue</h3>
+                    <p>A brown dwarf can be free-floating and resemble a large planet. Astronomers distinguish objects using mass, formation history, and spectral properties where possible.</p>
+                </article>
+                <article class="card">
+                    <h3>Misconception: they are always newly ejected</h3>
+                    <p>Rogue planets can be ancient. They may travel alone for billions of years after formation or ejection.</p>
+                </article>
+                <article class="card">
+                    <h3>Misconception: they are easy to see</h3>
+                    <p>Far away, a cold rogue planet has very little reflected light and is not bright enough for routine telescopic imaging.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Major Types of Exoplanets</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3>Gas giants</h3>
+                    <p>Large planets dominated by hydrogen and helium, like Jupiter and Saturn. Many discovered gas giants orbit extremely close to their stars.</p>
+                </article>
+                <article class="card">
+                    <h3>Hot Jupiters</h3>
+                    <p>Jupiter-sized worlds with very short orbits and extremely high temperatures. They were among the earliest exoplanets discovered.</p>
+                </article>
+                <article class="card">
+                    <h3>Super-Earths</h3>
+                    <p>Rocky or mixed-composition planets larger than Earth but smaller than Neptune. Their exact geology and atmospheres vary widely.</p>
+                </article>
+                <article class="card">
+                    <h3>Mini-Neptunes</h3>
+                    <p>Intermediate worlds smaller than Neptune but with thick gas envelopes. They may have rocky cores beneath deep atmospheres.</p>
+                </article>
+                <article class="card">
+                    <h3>Ocean worlds</h3>
+                    <p>Possible planets containing vast oceans or thick ice layers. Surface oceans and subsurface oceans are both scientifically important.</p>
+                </article>
+                <article class="card">
+                    <h3>Terrestrial worlds</h3>
+                    <p>Rocky planets similar to Earth or Mars in broad composition. They range from barren to potentially water-rich and temperate.</p>
+                </article>
+                <article class="card">
+                    <h3>Ultra-short-period planets</h3>
+                    <p>Worlds that orbit their star in less than a day. Their surfaces can be melted or stripped by intense stellar radiation.</p>
+                </article>
+                <article class="card">
+                    <h3>Puffy planets</h3>
+                    <p>Low-density giants that can be warm and greatly inflated. Their large atmospheres make them useful targets for spectroscopy.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>How Exoplanets Are Discovered</h2>
+            <p class="section-intro">
+                Directly seeing a planet is difficult because its star is usually much brighter.
+                Astronomers therefore use repeated measurements that reveal a planet indirectly.
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Transit method</h3>
+                    <p>A planet crossing in front of its star causes a small, periodic dip in brightness. Transits reveal size, orbit, and atmospheric signals.</p>
+                </article>
+                <article class="card">
+                    <h3>Radial velocity</h3>
+                    <p>A planet's gravity makes its star wobble slightly. Measuring shifts in the star's spectrum reveals the planet's minimum mass and orbit.</p>
+                </article>
+                <article class="card">
+                    <h3>Direct imaging</h3>
+                    <p>Powerful telescopes block or suppress starlight to photograph young or widely separated planets. It is difficult but highly informative.</p>
+                </article>
+                <article class="card">
+                    <h3>Gravitational microlensing</h3>
+                    <p>A foreground star acts as a gravitational lens. A planet can produce a short additional brightening in the distant source light.</p>
+                </article>
+                <article class="card">
+                    <h3>Astrometry</h3>
+                    <p>Precise measurements track a star moving back and forth across the sky as a planet pulls on it. The method is best for certain nearby or massive systems.</p>
+                </article>
+                <article class="card">
+                    <h3>Pulsar timing</h3>
+                    <p>Changes in the timing of signals from a pulsar reveal an orbiting planet's pull. This unusual method found some of the first known exoplanets.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>The Habitable Zone</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3>Not a guarantee of life</h3>
+                    <p>The habitable zone is the range where liquid surface water could potentially exist, assuming a suitable atmosphere. It does not prove habitability.</p>
+                </article>
+                <article class="card">
+                    <h3>Depends on the star</h3>
+                    <p>A hot, luminous star has a more distant habitable zone than a cool red dwarf. The star's spectrum also affects atmospheric chemistry.</p>
+                </article>
+                <article class="card">
+                    <h3>Atmosphere matters</h3>
+                    <p>A planet can lose heat or trap too much heat depending on greenhouse gases, clouds, pressure, and its magnetic environment.</p>
+                </article>
+                <article class="card">
+                    <h3>Tidal locking</h3>
+                    <p>Close-orbiting planets may keep the same face toward their star. They can still have a temperate zone if winds and oceans distribute heat.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Notable Exoplanets</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3>51 Pegasi b</h3>
+                    <p>The first confirmed exoplanet around a Sun-like star, announced in 1995. It revealed the surprising existence of a hot Jupiter.</p>
+                </article>
+                <article class="card">
+                    <h3>Proxima Centauri b</h3>
+                    <p>A nearby terrestrial-sized candidate world orbiting within the habitable-zone region of our closest stellar neighbor.</p>
+                </article>
+                <article class="card">
+                    <h3>TRAPPIST-1 planets</h3>
+                    <p>A compact system of seven Earth-sized planets around an ultracool dwarf star. Several receive comparable conditions to the Solar System planets.</p>
+                </article>
+                <article class="card">
+                    <h3>Kepler-186f</h3>
+                    <p>An Earth-sized planet found near the outer part of its star's habitable zone. It demonstrates that Earth-size worlds exist in temperate orbits.</p>
+                </article>
+                <article class="card">
+                    <h3>TOI-700 d</h3>
+                    <p>A temperate Earth-sized planet discovered by the TESS mission. Follow-up observations help determine whether it has an atmosphere.</p>
+                </article>
+                <article class="card">
+                    <h3>HR 8799 planets</h3>
+                    <p>A set of giant planets directly imaged around a young star. Their system allows astronomers to compare planetary formation and evolution.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Atmospheres and Biosignatures</h2>
+            <p class="section-intro">
+                Studying starlight passing through or reflecting from an atmosphere can reveal gases,
+                clouds, and temperature patterns. No single gas proves that life exists.
+            </p>
+            <div class="grid">
+                <article class="card">
+                    <h3>Transmission spectroscopy</h3>
+                    <p>During a transit, some star light passes through the planet's atmosphere. Molecules absorb different wavelengths, creating a spectrum.</p>
+                </article>
+                <article class="card">
+                    <h3>Emission and reflection</h3>
+                    <p>The planet's own thermal emission or reflected starlight can show temperature, clouds, and chemical features.</p>
+                </article>
+                <article class="card">
+                    <h3>Possible biosignatures</h3>
+                    <p>Gases such as oxygen, methane, or ozone may be hints of life, but geological or atmospheric processes can also produce them.</p>
+                </article>
+                <article class="card">
+                    <h3>Technosignatures</h3>
+                    <p>Possible evidence of technology may include unusual energy use or narrowband radio signals. They remain unconfirmed and require extraordinary care.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>How Planetary Systems Form</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3>Protoplanetary disk</h3>
+                    <p>A young star forms inside a disk of gas and dust. That disk supplies the raw material for planets.</p>
+                </article>
+                <article class="card">
+                    <h3>Dust grains grow</h3>
+                    <p>Small grains collide and stick, eventually becoming pebbles, rocks, and planetary embryos.</p>
+                </article>
+                <article class="card">
+                    <h3>Core accretion</h3>
+                    <p>Solid cores can attract thick gas envelopes, especially when large cores form before the disk dissipates.</p>
+                </article>
+                <article class="card">
+                    <h3>Migration</h3>
+                    <p>Interactions with the disk or neighboring planets can move worlds inward or outward after formation.</p>
+                </article>
+                <article class="card">
+                    <h3>Scattering and collisions</h3>
+                    <p>Planetary encounters can eject worlds, create eccentric orbits, or lead to giant impacts that alter atmospheres and compositions.</p>
+                </article>
+                <article class="card">
+                    <h3>Late evolution</h3>
+                    <p>Volcanoes, impacts, stellar radiation, water loss, and climate processes continue shaping planets for billions of years.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Important Space Missions and Surveys</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3>Kepler</h3>
+                    <p>Monitored a large field of stars and transformed exoplanet science by finding thousands of transiting candidates and planetary systems.</p>
+                </article>
+                <article class="card">
+                    <h3>TESS</h3>
+                    <p>Uses wide-angle cameras to search nearly the entire sky for transiting planets around relatively nearby and bright stars.</p>
+                </article>
+                <article class="card">
+                    <h3>Hubble and Spitzer</h3>
+                    <p>Provided major atmospheric measurements, direct observations, and follow-up studies of exoplanets and their host stars.</p>
+                </article>
+                <article class="card">
+                    <h3>James Webb Space Telescope</h3>
+                    <p>Studies exoplanet spectra, temperatures, and atmospheric compositions using infrared instruments.</p>
+                </article>
+                <article class="card">
+                    <h3>Ground-based observatories</h3>
+                    <p>Large telescopes measure radial velocities, image planets, and verify candidate worlds with independent observations.</p>
+                </article>
+                <article class="card">
+                    <h3>Future missions</h3>
+                    <p>Proposed telescopes and instruments aim to image Earth-like planets, block starlight more precisely, and search for atmospheric signs of habitability.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Common Misconceptions</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3>An exoplanet is not automatically Earth-like</h3>
+                    <p>Most confirmed exoplanets have properties unlike Earth, including extreme heat, giant sizes, or unusual orbital periods.</p>
+                </article>
+                <article class="card">
+                    <h3>Habitable does not mean inhabited</h3>
+                    <p>A planet in the habitable zone may have suitable temperature conditions but no known life or even a favorable atmosphere.</p>
+                </article>
+                <article class="card">
+                    <h3>Candidate is not confirmation</h3>
+                    <p>A transit or wobble can produce a planet candidate. Independent checks and models are used before it becomes a confirmed exoplanet.</p>
+                </article>
+                <article class="card">
+                    <h3>We rarely have surface images</h3>
+                    <p>Most exoplanet knowledge comes from light curves and spectra, not direct pictures of oceans, continents, or life.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Questions Scientists Are Exploring</h2>
+            <div class="grid">
+                <article class="card">
+                    <h3>How common are Earth-sized worlds?</h3>
+                    <p>Surveys are measuring frequencies of small planets around stars of different sizes and ages.</p>
+                </article>
+                <article class="card">
+                    <h3>What creates the difference between Super-Earths and Mini-Neptunes?</h3>
+                    <p>Scientists study whether rocky planets lose gas or whether they begin with large envelopes.</p>
+                </article>
+                <article class="card">
+                    <h3>Which worlds have atmospheres?</h3>
+                    <p>Stellar activity can strip atmospheres, while volcanism and impacts may create or replace them.</p>
+                </article>
+                <article class="card">
+                    <h3>How often does life exist?</h3>
+                    <p>Finding one inhabited world would be a major result, but the search requires careful proof, independent evidence, and many false-positive checks.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Further Reading</h2>
+            <ul class="reading-list">
+                <li><a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener noreferrer">NASA Exoplanet Exploration</a> - missions, discoveries, and educational resources</li>
+                <li><a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener noreferrer">NASA Exoplanet Archive</a> - confirmed planets and observational data</li>
+                <li><a href="https://exoplanets.nasa.gov/search-for-life/" target="_blank" rel="noopener noreferrer">NASA: Search for Life</a> - habitability and biosignatures</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright © 2026 CosmoVerse. All rights reserved. Exoplanet catalogs and mission discoveries continue to grow.</p>
+    </footer>
+</body>
+</html>
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CosmoVerse | Explorer Roles</title>
+    <style>
+        :root{color-scheme:dark;--bg:#050515;--cyan:#8feaff;--violet:#b09cff;--line:rgba(143,234,255,.18)}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Segoe UI",Arial,sans-serif;color:#eeeefe;background:radial-gradient(circle at 75% 10%,rgba(112,82,188,.22),transparent 32rem),var(--bg)}a{color:inherit}.topbar{display:flex;justify-content:space-between;padding:18px clamp(20px,5vw,70px);border-bottom:1px solid var(--line)}.brand{color:var(--cyan);font-weight:800;text-decoration:none}main{width:min(1120px,calc(100% - 36px));margin:auto}.intro{text-align:center;max-width:760px;margin:auto;padding:64px 0 34px}.eyebrow{color:var(--violet);letter-spacing:.16em;text-transform:uppercase;font-size:.75rem}h1{margin:8px 0 12px;font-size:clamp(2.4rem,7vw,5rem)}.intro p:last-child{color:#aaaac5}.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.role{border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(15,17,39,.88);cursor:pointer}.role.selected{border-color:var(--cyan);box-shadow:0 0 25px rgba(143,234,255,.12)}.role-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#19183e;font-size:1.5rem}.role h2{font-size:1.2rem}.role p{color:#aaaac5;line-height:1.55}.recommendations{margin-top:28px;padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(15,17,39,.75)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cards a{padding:16px;border-radius:12px;background:#111432;text-decoration:none;border:1px solid transparent}.cards a:hover{border-color:var(--cyan)}footer{text-align:center;color:#9da5c4;padding:35px 12px}@media(max-width:850px){.roles{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}@media(max-width:480px){.roles{grid-template-columns:1fr}}
+    </style>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="topbar"><a class="brand" href="Home.html">CosmoVerse</a><a href="Home.html">Return home</a></header>
+    <main>
+        <section class="intro"><p class="eyebrow">Personalized crew profile</p><h1>Choose Your Mission Role</h1><p>The experience adapts to how you prefer to explore.</p></section>
+        <section class="roles" id="roles"></section>
+        <section class="recommendations"><p class="eyebrow">Recommended next missions</p><h2 id="recommend-title">Explorer briefing</h2><div class="cards" id="recommendations"></div></section>
+    </main>
+    <footer>Progress saved on this device</footer>
+    <script>
+        const roles={
+            explorer:{icon:"✦",title:"Space Explorer",copy:"Follow destinations and uncover cosmic stories.",recs:[["Constellation Navigation","signature-feature.html"],["Cosmic Scale Explorer","cosmic-explorer.html"],["Rogue Planet Atlas","rogue-planet-atlas.html"]]},
+            engineer:{icon:"⌁",title:"Mission Engineer",copy:"Plan flight paths, fuel, and spacecraft systems.",recs:[["Orbit Architect","orbit-architect.html"],["Mars Landing Challenge","mars-landing-challenge.html"],["Rover Sample Run","rover-sample-run.html"]]},
+            astronomer:{icon:"◉",title:"Astronomer",copy:"Observe evidence and investigate the universe.",recs:[["Cosmic Evidence Lab","cosmic-evidence-lab.html"],["Cosmic Mystery Files","cosmic-mystery.html"],["Hubble Tension","Hubble Tension.html"]]},
+            scientist:{icon:"△",title:"Planetary Scientist",copy:"Compare worlds and interpret geological clues.",recs:[["Solar System Map","solar-system-map.html"],["Moons","Moons.html"],["Rover Sample Run","rover-sample-run.html"]]}
+        };
+        let selected=localStorage.getItem("cosmoVerseExplorerRole")||"explorer";
+        const roleGrid=document.getElementById("roles");
+        roleGrid.innerHTML=Object.entries(roles).map(([id,role])=>`<article class="role ${id===selected?"selected":""}" role="button" tabindex="0" data-role="${id}"><span class="role-icon">${role.icon}</span><h2>${role.title}</h2><p>${role.copy}</p></article>`).join("");
+        function render(){const role=roles[selected];document.querySelectorAll(".role").forEach(el=>el.classList.toggle("selected",el.dataset.role===selected));document.getElementById("recommend-title").textContent=role.title+" briefing";document.getElementById("recommendations").innerHTML=role.recs.map(([title,url])=>`<a href="${url}">${title}<br><small>Open mission →</small></a>`).join("");localStorage.setItem("cosmoVerseExplorerRole",selected);}
+        roleGrid.addEventListener("click",event=>{const el=event.target.closest("[data-role]");if(el){selected=el.dataset.role;render();}});
+        roleGrid.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){const el=event.target.closest("[data-role]");if(el){selected=el.dataset.role;render();event.preventDefault();}}});
+        render();
+    </script>
+</body>
+</html>

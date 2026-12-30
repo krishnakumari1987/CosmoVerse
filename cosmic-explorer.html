@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Travel through cosmic scales, from the Moon to the observable universe.">
+    <title>CosmoVerse | Cosmic Scale Explorer</title>
+    <link rel="stylesheet" href="cosmic-explorer.css">
+    <script src="cosmic-explorer.js" defer></script>
+    <script src="mission-tracker.js" data-mission-id="cosmic-explorer" defer></script>
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <nav aria-label="Main navigation">
+            <a href="Home.html">Home</a>
+            <a class="current-link" href="cosmic-explorer.html" aria-current="page">Cosmic Explorer</a>
+                    <a href="paradoxes.html">Paradoxes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">A journey through scale</p>
+            <h1 id="page-title">Cosmic Scale Explorer</h1>
+            <p class="intro-copy">
+                Move from familiar worlds to distances so vast they cross galaxies. Each stop reveals a real scale,
+                a quick fact, and a comparison you can explore.
+            </p>
+        </section>
+
+        <section class="explorer" aria-label="Interactive cosmic scale explorer">
+            <div class="cosmic-scene" id="cosmic-scene" data-scene="moon">
+                <div class="scene-stars" aria-hidden="true"></div>
+                <div class="scene-grid" aria-hidden="true"></div>
+                <div class="scene-orbit orbit-one" aria-hidden="true"></div>
+                <div class="scene-orbit orbit-two" aria-hidden="true"></div>
+                <div class="visual-object moon" aria-hidden="true"></div>
+                <div class="visual-object earth" aria-hidden="true"></div>
+                <div class="visual-object jupiter" aria-hidden="true"></div>
+                <div class="visual-object sun" aria-hidden="true"></div>
+                <div class="visual-object solar-system" aria-hidden="true"></div>
+                <div class="visual-object alpha-centauri" aria-hidden="true"></div>
+                <div class="visual-object milky-way" aria-hidden="true"></div>
+                <div class="visual-object observable-universe" aria-hidden="true"></div>
+                <div class="scene-caption">Illustration only · not to scale</div>
+                <div class="scene-coordinate" id="scene-coordinate">01 / 08</div>
+            </div>
+
+            <div class="scale-card">
+                <p class="stop-label" id="stop-label">STOP 01 · EARTH'S NEIGHBORHOOD</p>
+                <h2 id="scale-name">The Moon</h2>
+                <p class="scale-measure" id="scale-measure">Diameter · about 3,475 km</p>
+                <p class="scale-description" id="scale-description">
+                    Earth's natural companion is the first step beyond our home world. Its diameter is about 27% of Earth's.
+                </p>
+                <div class="earth-comparison">
+                    <span class="comparison-label">Compared with Earth</span>
+                    <output id="earth-ratio" aria-live="polite">0.27× Earth's diameter</output>
+                </div>
+
+                <div class="range-control">
+                    <label for="scale-slider">Travel through cosmic scales</label>
+                    <input id="scale-slider" type="range" min="0" max="7" step="1" value="0"
+                           aria-describedby="range-help" aria-valuetext="The Moon">
+                    <div class="range-endpoints" aria-hidden="true">
+                        <span>Nearby</span>
+                        <span>Cosmic</span>
+                    </div>
+                    <p class="range-help" id="range-help">
+                        Stops are spaced by order of magnitude; the visual does not represent a linear distance.
+                    </p>
+                </div>
+
+                <div class="step-controls">
+                    <button class="step-button secondary" id="previous-stop" type="button" disabled>← Previous</button>
+                    <button class="step-button" id="next-stop" type="button">Next stop →</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="compare-panel" aria-labelledby="compare-title">
+            <div>
+                <p class="eyebrow">Put the numbers side by side</p>
+                <h2 id="compare-title">Compare two scales</h2>
+                <p class="compare-copy">
+                    Measurements may describe an object's diameter or a distance between objects. The comparison uses the
+                    lengths shown above, with Earth’s diameter as a familiar reference.
+                </p>
+            </div>
+            <div class="compare-controls">
+                <label>
+                    First scale
+                    <select id="compare-first"></select>
+                </label>
+                <span class="compare-vs" aria-hidden="true">vs</span>
+                <label>
+                    Second scale
+                    <select id="compare-second"></select>
+                </label>
+                <output class="compare-result" id="compare-result" aria-live="polite"></output>
+            </div>
+        </section>
+
+        <aside class="scale-note">
+            <strong>Scale note:</strong> The Solar System's edge depends on what boundary is being measured. Here, its
+            approximate span is the diameter of Neptune's orbit. The observable universe is about 93 billion light-years
+            across; this does not mean the universe itself ends there.
+        </aside>
+    </main>
+
+    <footer>
+        <p>Made for curious minds · <a href="Home.html">Back to CosmoVerse</a></p>
+        <p class="sources">
+            Further reading:
+            <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener noreferrer">NASA Moon facts</a> ·
+            <a href="https://science.nasa.gov/solar-system/" target="_blank" rel="noopener noreferrer">NASA Solar System</a> ·
+            <a href="https://science.nasa.gov/universe/" target="_blank" rel="noopener noreferrer">NASA Universe</a>
+        </p>
+    </footer>
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>
+

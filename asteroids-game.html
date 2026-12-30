@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#090817">
+    <title>CosmoVerse | Asteroid Drift</title>
+    <link rel="stylesheet" href="asteroids.css">
+    <script src="asteroids.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <main class="game-shell">
+        <header class="game-header">
+            <a class="brand" href="Home.html" aria-label="Return to CosmoVerse home">
+                <span class="brand-mark">CV</span>
+                <span>CosmoVerse</span>
+            </a>
+            <div class="mission-status">
+                <span class="status-dot"></span>
+                <span>Mission 07</span>
+            </div>
+        </header>
+
+        <section class="game-layout" aria-label="Asteroid Drift arcade game">
+            <aside class="side-panel">
+                <p class="eyebrow">Deep space survival</p>
+                <h1>Asteroid<br><span>Drift</span></h1>
+
+                <div class="stats" aria-live="polite">
+                    <div class="stat">
+                        <span class="stat-label">Score</span>
+                        <strong id="score">000000</strong>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Best</span>
+                        <strong id="best">000000</strong>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Level</span>
+                        <strong id="level">01</strong>
+                    </div>
+                </div>
+
+                <div class="lives" aria-label="Lives remaining">
+                    <span class="stat-label">Hull integrity</span>
+                    <div id="lives" class="life-icons">
+                        <i></i><i></i><i></i>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <p class="control-title">Flight controls</p>
+                    <div class="control-row">
+                        <span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+                        <span>Steer / thrust</span>
+                    </div>
+                    <div class="control-row">
+                        <kbd class="wide-key">Space</kbd>
+                        <span>Fire laser</span>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="arena-wrap">
+                <canvas id="gameCanvas" aria-label="Asteroid Drift game arena"></canvas>
+
+                <div id="startOverlay" class="overlay">
+                    <div class="overlay-card">
+                        <p class="eyebrow" id="overlayEyebrow">Flight ready</p>
+                        <h2 id="overlayTitle">Enter the drift</h2>
+                        <p id="overlayCopy">Destroy asteroids. Protect the hull. Survive as long as possible.</p>
+                        <button id="startButton" type="button">Launch mission <span>→</span></button>
+                    </div>
+                </div>
+
+                <div class="mobile-controls" aria-label="Touch controls">
+                    <div class="touch-pad">
+                        <button type="button" data-key="left" aria-label="Turn left">←</button>
+                        <button type="button" data-key="up" aria-label="Thrust">↑</button>
+                        <button type="button" data-key="right" aria-label="Turn right">→</button>
+                    </div>
+                    <button class="touch-fire" type="button" data-key="fire" aria-label="Fire laser">Fire</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solve astronomy puzzles to escape a damaged spacecraft in CosmoVerse.">
+    <title>CosmoVerse | Cosmic Escape Room</title>
+    <link rel="stylesheet" href="escape.css">
+    <script src="escape.js" defer></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <div class="oxygen"><span>O₂</span><strong id="oxygen">100%</strong></div>
+        </header>
+        <section class="layout">
+            <aside class="mission-panel">
+                <p class="eyebrow">Emergency mission · CER-09</p>
+                <h1>Cosmic<br><em>Escape Room</em></h1>
+                <p class="intro">Your ship is stranded beyond Mars. Restore the navigation, life support, and escape systems before oxygen reaches zero.</p>
+                <div class="oxygen-track"><span id="oxygenBar"></span></div>
+                <div class="stations" id="stations"></div>
+                <p id="missionStatus" class="mission-status" aria-live="polite">Begin by examining the damaged console.</p>
+                <button id="restartButton" type="button">Restart mission</button>
+            </aside>
+            <section class="console" aria-label="Damaged ship console">
+                <div class="console-heading">
+                    <div><p class="eyebrow" id="roomNumber">LOCK 1 OF 5</p><h2 id="roomTitle">Navigation Lock</h2></div>
+                    <span class="warning" id="warning">SIGNAL LOST</span>
+                </div>
+                <div class="terminal">
+                    <div class="terminal-head"><span>●</span><span>●</span><span>●</span><strong>MISSION COMPUTER</strong></div>
+                    <p id="puzzleText" class="puzzle-text"></p>
+                    <div id="clueGrid" class="clue-grid"></div>
+                    <div class="answer-row">
+                        <input id="answerInput" type="text" autocomplete="off" aria-label="Puzzle answer" placeholder="Enter code">
+                        <button id="submitAnswer" type="button">Submit</button>
+                    </div>
+                    <p id="feedback" class="feedback" aria-live="polite"></p>
+                </div>
+            </section>
+        </section>
+    </main>
+    <p class="copyright">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stop two colliding Earths by timing containment pulses in this multiverse incursion game.">
+    <title>CosmoVerse | Incursion Protocol</title>
+    <link rel="stylesheet" href="incursion.css">
+    <script src="incursion.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <span class="mission-tag">INC-01 · EARTH COLLISION</span>
+    </header>
+    <main>
+        <section class="intro">
+            <p class="eyebrow">Multiverse emergency · Mission control</p>
+            <h1>Stop the Incursion</h1>
+            <p>A second Earth has breached into our reality. The two planets are on a collision course. Time your containment pulses to push them apart and seal the breach.</p>
+        </section>
+        <section class="mission">
+            <aside class="control-panel">
+                <p class="eyebrow">Collision response</p>
+                <h2>Stabilize the breach</h2>
+                <p class="challenge">The green alignment window changes position each sweep. Land three pulses before impact.</p>
+                <div class="readout"><span>Containment pulses</span><strong id="pulse-count">0 / 3</strong></div>
+                <div class="readout"><span>Collision risk</span><strong id="risk-value">0%</strong></div>
+                <progress id="risk-bar" class="risk-bar" max="100" value="0" aria-label="Earth collision risk"></progress>
+                <div class="readout"><span>Incursion speed</span><strong id="incursion-speed">100%</strong></div>
+                <div class="readout"><span>Shield charge</span><strong id="shield-value">100%</strong></div>
+                <progress id="shield-bar" max="100" value="100" aria-label="Containment shield charge"></progress>
+                <p class="signal-label">Pulse alignment <span id="alignment-status">Track the moving window</span></p>
+                <div class="signal-track" role="img" aria-label="Moving timing signal. Fire when the signal reaches the green zone.">
+                    <span class="safe-zone"></span>
+                    <span class="signal-cursor" id="signal-cursor"></span>
+                </div>
+                <button class="pulse-button" id="fire-pulse" type="button">Fire containment pulse <kbd>Space</kbd></button>
+                <p id="mission-status" class="mission-status" role="status" aria-live="polite">Earths are converging. Wait for the green alignment window.</p>
+                <button class="restart" id="restart" type="button">Restart mission</button>
+            </aside>
+            <div class="visual-panel">
+                <canvas id="collision-map" width="900" height="540" aria-label="Earth 616 and Earth 828 converge into Battle World, where an original cosmic sovereign appears above it in star-forged armor."></canvas>
+                <div class="legend"><span><i class="earth-key"></i> Earth 616</span><span><i class="echo-key"></i> Earth 828</span><span><i class="rift-key"></i> Reality breach</span></div>
+            </div>
+        </section>
+        <p class="science-note">This is a fictional multiverse scenario. The Earths and containment technology are visual storytelling, not predictions about real physics.</p>
+    </main>
+</body>
+</html>

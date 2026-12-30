@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Investigate exoplanet data and identify worlds that could support life.">
+    <title>CosmoVerse | Exoplanet Detective</title>
+    <link rel="stylesheet" href="detective.css">
+    <script src="detective.js" defer></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <p>Exoplanet Field Office</p>
+        </header>
+        <section class="layout">
+            <aside class="case-panel">
+                <p class="eyebrow">Case file <span id="caseNumber">01</span></p>
+                <h1>Exoplanet<br><em>Detective</em></h1>
+                <p id="caseBrief" class="brief"></p>
+                <div class="stats">
+                    <div><span>Resolved</span><strong id="resolved">0 / 4</strong></div>
+                    <div><span>Accuracy</span><strong id="accuracy">—</strong></div>
+                </div>
+                <p id="status" class="status" aria-live="polite">Review the observations and name the planet.</p>
+                <button id="nextButton" type="button" hidden>Next case →</button>
+            </aside>
+            <section class="desk" aria-label="Exoplanet evidence desk">
+                <div class="planet-stage">
+                    <div class="planet" id="planet"><span id="planetRing"></span></div>
+                    <div class="scan-line"></div>
+                    <span class="sector">TARGET SECTOR 7G</span>
+                </div>
+                <div class="data-panel">
+                    <div class="heading-row">
+                        <div><p class="eyebrow">Telescope observations</p><h2 id="planetName">Analyzing target...</h2></div>
+                        <span id="classification" class="classification">UNRESOLVED</span>
+                    </div>
+                    <div class="readings" id="readings"></div>
+                    <div class="question-block">
+                        <h3 id="question">Which conclusion fits the evidence?</h3>
+                        <div id="answers" class="answers"></div>
+                        <p id="feedback" class="feedback" aria-live="polite"></p>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+    <p class="copyright">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

@@ -1,0 +1,1475 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CosmoVerse - The Moons</title>
+<script src="mission-tracker.js" data-mission-id="moon-explorer" defer></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050515;
+    color: #e0e0ff;
+    overflow-x: hidden;
+}
+
+/* STAR BACKGROUND */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 150px, cyan, transparent),
+    radial-gradient(1px 1px at 200px 80px, white, transparent),
+    radial-gradient(2px 2px at 300px 200px, #ff00ff, transparent);
+
+    background-size: 350px 350px;
+    animation: twinkle 8s linear infinite;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10,10,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,255,255,0.2);
+}
+
+.nav-brand {
+    color: cyan;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #b19cd9;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: cyan;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown summary {
+    color: #b19cd9;
+    cursor: pointer;
+    list-style: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.nav-dropdown summary::after {
+    content: " ▾";
+    color: cyan;
+}
+
+.nav-dropdown summary:hover,
+.nav-dropdown[open] summary {
+    color: cyan;
+}
+
+.nav-links .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 110;
+    display: none;
+    min-width: 150px;
+    padding: 8px;
+    list-style: none;
+    background: rgba(10,10,30,0.96);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+}
+
+.nav-dropdown[open] .dropdown-menu {
+    display: block;
+}
+
+.nav-links > li:hover .dropdown-menu,
+.nav-links > li:focus-within .dropdown-menu {
+    display: block;
+}
+
+.nav-links .dropdown-menu li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.nav-links .dropdown-menu li a:hover {
+    background: rgba(0,255,255,0.1);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #ffb347;
+    text-shadow: 0 0 25px #ff6500;
+    text-shadow: 0 0 25px ;
+    letter-spacing: 8px;
+}
+.hero h2 {
+    font-size: clamp(40px, 7vw, 75px);
+    color: #27B4F5;
+    text-shadow: 0 0 25px #287699;
+    letter-spacing: 8px;
+}
+
+#earth-moon-title {
+    scroll-margin-top: 100px;
+}
+
+.hero p {
+    margin-top: 15px;
+    color: #aaa;
+    letter-spacing: 3px;
+}
+
+/* 3D MOON */
+
+#moon-container {
+    width: min(100%, 900px);
+    height: 420px;
+    position: relative;
+}
+
+#moon-container canvas {
+    display: block;
+}
+
+/* FACTS SECTION */
+
+.facts-section {
+    max-width: 1000px;
+    margin: 10px auto 100px;
+    padding: 20px;
+}
+
+.facts-title {
+    text-align: center;
+    font-size: 38px;
+    color: #27B4F5;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #287699 ;
+}
+
+.facts-intro {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.facts-card {
+    background: linear-gradient(180deg, rgba(18, 18, 38, 0.9), rgba(8, 8, 20, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 25px 60px rgba(0,0,0,0.35);
+}
+
+.facts-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.fact-card {
+    background: linear-gradient(180deg, rgba(30, 30, 56, 0.88), rgba(16, 16, 30, 0.9));
+    border: 1px solid rgba(255, 180, 71, 0.2);
+    border-radius: 16px;
+    padding: 20px 18px 18px;
+    box-shadow: inset 0 0 18px rgba(255,255,255,0.04), 0 10px 24px rgba(255, 180, 71, 0.12);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(255, 180, 71, 0.16);
+}
+
+.fact-card::before {
+    content: "🌕";
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: #27B4F5;
+    font-size: 20px;
+}
+
+.fact-card strong {
+    display: block;
+    margin: 0 0 10px 28px;
+    color: #00ffff;
+    font-size: 1.05rem;
+}
+
+.fact-card span {
+    display: block;
+    margin-left: 28px;
+    color: #d5d5ed;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: rgba(10,10,30,0.8);
+    color: #777;
+    border-top: 1px solid rgba(0,255,255,0.15);
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    #moon-container {
+        height: 320px;
+    }
+
+    .facts-title {
+        font-size: 29px;
+    }
+}
+.button-wrap {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.space-btn-link {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.space-btn {
+    background: linear-gradient(135deg, #00ffff 0%, #0077ff 100%);
+    color: #050515;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    letter-spacing: 1px;
+    display: inline-block;
+}
+
+.space-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    background: linear-gradient(135deg, #fff 0%, #00ffff 100%);
+}
+
+/* MAJOR MOONS */
+
+.major-moons {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 20px;
+}
+
+.major-moons-heading {
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.major-moons-heading h2 {
+    color: #27B4F5;
+    font-size: clamp(30px, 5vw, 46px);
+    text-shadow: 0 0 18px rgba(39,180,245,0.65);
+}
+
+.major-moons-heading p {
+    max-width: 760px;
+    margin: 14px auto 0;
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.moon-group {
+    margin-bottom: 48px;
+    scroll-margin-top: 100px;
+}
+
+.moon-page-layout {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 12px;
+    max-width: 1560px;
+    margin: 0 auto;
+}
+
+.moon-content {
+    min-width: 0;
+}
+
+.moon-nav {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 8px;
+    background: rgba(10,10,30,0.88);
+    border: 1px solid rgba(0,255,255,0.25);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+}
+
+.moon-nav a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 10px;
+    color: #b19cd9;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.moon-nav a::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 9px;
+    border: 1px solid cyan;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(0,255,255,0.6);
+}
+
+.moon-nav a:hover,
+.moon-nav a:focus-visible {
+    color: cyan;
+    background: rgba(0,255,255,0.1);
+    outline: none;
+}
+
+.moon-group h3 {
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    color: #b19cd9;
+    font-size: clamp(22px, 3vw, 30px);
+    border-bottom: 1px solid rgba(0,255,255,0.18);
+}
+
+.moon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.moon-card {
+    --moon-color: #9eb5d0;
+    padding: 22px;
+    background: linear-gradient(165deg, rgba(22,22,47,0.96), rgba(8,8,24,0.96));
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    box-shadow: 0 16px 38px rgba(0,0,0,0.28);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.moon-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--moon-color);
+}
+
+.moon-card h4 {
+    color: var(--moon-color);
+    text-align: center;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px var(--moon-color);
+}
+
+.moon-card .moon-subtitle {
+    min-height: 2.6em;
+    margin: 5px 0 14px;
+    color: #aaa;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.moon-3d {
+    width: 142px;
+    height: 142px;
+    position: relative;
+    overflow: hidden;
+    margin: 4px auto 18px;
+    border-radius: 50%;
+    background-color: #777;
+    background-size: 200% 100%;
+    animation: moonSurfaceTurn 28s linear infinite;
+    box-shadow:
+        inset -24px -11px 34px rgba(0,0,0,0.82),
+        inset 9px 0 20px rgba(255,255,255,0.24),
+        0 0 30px color-mix(in srgb, var(--moon-color) 45%, transparent);
+}
+
+.moon-3d::before,
+.moon-3d::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.moon-3d::before {
+    background:
+        radial-gradient(ellipse at 29% 24%, rgba(255,255,255,0.46), transparent 25%),
+        radial-gradient(ellipse at 72% 78%, rgba(0,0,0,0.35), transparent 48%);
+}
+
+.moon-3d::after {
+    background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.18) 49%, transparent 68%);
+    transform: translateX(-120%);
+    animation: moonLightSweep 8s ease-in-out infinite;
+}
+
+.moon-facts {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.moon-facts li {
+    padding: 11px 12px;
+    color: #d5d5ed;
+    background: rgba(255,255,255,0.035);
+    border-left: 2px solid var(--moon-color);
+    border-radius: 0 9px 9px 0;
+    font-size: 0.93rem;
+    line-height: 1.55;
+}
+
+.moon-facts strong {
+    color: #83e7ff;
+}
+
+.moon-card.phobos-card,
+.moon-card.deimos-card,
+.moon-card.hyperion-card {
+    --moon-color: #c99b7c;
+}
+
+.phobos-orb {
+    width: 158px;
+    height: 122px;
+    margin-top: 14px;
+    border-radius: 42% 58% 47% 53% / 55% 44% 56% 45%;
+    background-image:
+        radial-gradient(ellipse at 28% 35%, #b99b84 0 4%, transparent 5%),
+        radial-gradient(ellipse at 66% 63%, #463b36 0 10%, #a28a77 11% 14%, transparent 15%),
+        repeating-linear-gradient(30deg, transparent 0 18px, rgba(48,38,33,0.35) 20px 24px, transparent 28px 40px),
+        linear-gradient(135deg, #d0b39b, #58483e 58%, #b99a82);
+}
+
+.deimos-orb {
+    width: 145px;
+    height: 125px;
+    border-radius: 54% 46% 57% 43% / 48% 58% 42% 52%;
+    background-image:
+        radial-gradient(ellipse at 30% 34%, #d2b69a 0 4%, transparent 5%),
+        radial-gradient(ellipse at 69% 65%, #56463c 0 6%, transparent 7%),
+        repeating-linear-gradient(145deg, transparent 0 20px, rgba(61,46,38,0.27) 22px 24px, transparent 28px 42px),
+        linear-gradient(135deg, #d5b99d, #695549 60%, #ad8e75);
+}
+
+.io-orb {
+    --moon-color: #f3b950;
+    background-image:
+        radial-gradient(ellipse at 31% 32%, #d84b27 0 7%, transparent 8%),
+        radial-gradient(ellipse at 68% 58%, #e74d22 0 9%, #f5d875 10% 14%, transparent 15%),
+        radial-gradient(ellipse at 40% 74%, #b72f25 0 5%, transparent 6%),
+        repeating-linear-gradient(28deg, transparent 0 23px, rgba(255,255,255,0.23) 25px 28px, transparent 32px 48px),
+        linear-gradient(135deg, #fff0a0, #d7a338 55%, #9f5034);
+}
+
+.europa-orb {
+    --moon-color: #d8b48d;
+    background-image:
+        repeating-linear-gradient(115deg, transparent 0 18px, rgba(139,55,47,0.76) 19px 21px, transparent 22px 35px),
+        repeating-linear-gradient(18deg, transparent 0 31px, rgba(220,177,128,0.62) 32px 34px, transparent 36px 52px),
+        radial-gradient(ellipse at 35% 30%, #f3e5c9, #bba78e 58%, #776d65);
+}
+
+.ganymede-orb {
+    --moon-color: #b9a895;
+    background-image:
+        radial-gradient(ellipse at 27% 37%, #c7a582 0 13%, transparent 14%),
+        radial-gradient(ellipse at 70% 63%, #584c45 0 7%, #a99885 8% 12%, transparent 13%),
+        repeating-linear-gradient(35deg, transparent 0 28px, rgba(215,204,186,0.42) 30px 34px, transparent 38px 55px),
+        linear-gradient(130deg, #d4c2aa, #6f6259 60%, #b1a08f);
+}
+
+.callisto-orb {
+    --moon-color: #b59c83;
+    background-image:
+        radial-gradient(ellipse at 26% 32%, #403b38 0 5%, #a7937c 6% 8%, transparent 9%),
+        radial-gradient(ellipse at 68% 61%, #4b423d 0 8%, #a28c75 9% 12%, transparent 13%),
+        repeating-linear-gradient(120deg, transparent 0 17px, rgba(57,49,44,0.27) 19px 21px, transparent 25px 37px),
+        linear-gradient(135deg, #c3ae94, #6a5a4d 60%, #a48d75);
+}
+
+.amalthea-orb {
+    --moon-color: #d98b62;
+    background-image:
+        radial-gradient(ellipse at 35% 36%, #e8b287 0 8%, transparent 9%),
+        radial-gradient(ellipse at 69% 65%, #784b3b 0 12%, #c77b55 13% 17%, transparent 18%),
+        repeating-linear-gradient(35deg, transparent 0 20px, rgba(86,50,37,0.32) 22px 25px, transparent 29px 42px),
+        linear-gradient(135deg, #e1a47d, #714839 60%, #c8815a);
+}
+
+.himalia-orb {
+    --moon-color: #b8a38b;
+    background-image:
+        radial-gradient(ellipse at 28% 35%, #d2bda5 0 5%, transparent 6%),
+        radial-gradient(ellipse at 68% 67%, #53483f 0 8%, #b59c81 9% 12%, transparent 13%),
+        repeating-linear-gradient(150deg, transparent 0 24px, rgba(63,52,44,0.28) 26px 29px, transparent 33px 47px),
+        linear-gradient(135deg, #d0baa0, #66574b 60%, #a99279);
+}
+
+.mimas-orb {
+    --moon-color: #d7d1c6;
+    background-image:
+        radial-gradient(ellipse at 34% 39%, #494a4b 0 11%, #c9c5bb 12% 15%, transparent 16%),
+        radial-gradient(ellipse at 70% 64%, #726f69 0 5%, transparent 6%),
+        repeating-linear-gradient(20deg, transparent 0 27px, rgba(65,64,61,0.24) 29px 31px, transparent 34px 47px),
+        linear-gradient(135deg, #e0ddd4, #827f79 62%, #b8b2a8);
+}
+
+.enceladus-orb {
+    --moon-color: #d9edff;
+    background-image:
+        radial-gradient(ellipse at 32% 30%, #fff 0 5%, transparent 6%),
+        repeating-linear-gradient(145deg, transparent 0 25px, rgba(121,190,224,0.58) 27px 29px, transparent 33px 47px),
+        radial-gradient(ellipse at 70% 70%, #92b8ce, transparent 50%),
+        linear-gradient(130deg, #f8ffff, #a9d2e8 58%, #6e9eb9);
+}
+
+.tethys-orb {
+    --moon-color: #cfdbe1;
+    background-image:
+        radial-gradient(ellipse at 32% 34%, #686c6d 0 12%, #d5d7d4 13% 16%, transparent 17%),
+        radial-gradient(ellipse at 69% 67%, #8a9091 0 5%, transparent 6%),
+        repeating-linear-gradient(35deg, transparent 0 26px, rgba(255,255,255,0.2) 28px 30px, transparent 34px 48px),
+        linear-gradient(135deg, #e9eeee, #8b969a 62%, #c6d0d4);
+}
+
+.dione-orb {
+    --moon-color: #c9d7df;
+    background-image:
+        radial-gradient(ellipse at 28% 32%, #77878d 0 8%, #d1dce0 9% 11%, transparent 12%),
+        repeating-linear-gradient(125deg, transparent 0 30px, rgba(244,248,249,0.5) 32px 35px, transparent 38px 53px),
+        linear-gradient(135deg, #e5ecee, #84949b 60%, #c4d2d7);
+}
+
+.rhea-orb {
+    --moon-color: #d9d4ca;
+    background-image:
+        radial-gradient(ellipse at 27% 39%, #626466 0 7%, #d4d0c8 8% 10%, transparent 11%),
+        radial-gradient(ellipse at 67% 66%, #84817c 0 5%, transparent 6%),
+        repeating-linear-gradient(25deg, transparent 0 29px, rgba(76,75,72,0.22) 31px 33px, transparent 37px 52px),
+        linear-gradient(140deg, #ebe7de, #96928b 62%, #cbc5ba);
+}
+
+.titan-orb {
+    --moon-color: #e4a95c;
+    background-image:
+        radial-gradient(ellipse at 29% 37%, #f0c77e 0 9%, transparent 10%),
+        repeating-linear-gradient(155deg, transparent 0 20px, rgba(118,72,34,0.4) 22px 25px, transparent 28px 43px),
+        radial-gradient(ellipse at 70% 60%, #b87637, transparent 52%),
+        linear-gradient(135deg, #f5d28f, #a96d37 58%, #d9a45f);
+}
+
+.iapetus-orb {
+    --moon-color: #c7a884;
+    background-image:
+        linear-gradient(90deg, #302a29 0 48%, #d9d0c1 51% 100%),
+        radial-gradient(ellipse at 25% 35%, #4b4039 0 8%, transparent 9%),
+        repeating-linear-gradient(20deg, transparent 0 27px, rgba(255,255,255,0.18) 29px 31px, transparent 35px 48px);
+}
+
+.hyperion-orb {
+    width: 146px;
+    height: 132px;
+    border-radius: 47% 53% 42% 58% / 56% 43% 57% 44%;
+    background-image:
+        radial-gradient(ellipse at 29% 35%, #413b36 0 9%, #b6977d 10% 13%, transparent 14%),
+        radial-gradient(ellipse at 71% 64%, #50453e 0 12%, #ba9c83 13% 16%, transparent 17%),
+        repeating-linear-gradient(150deg, transparent 0 21px, rgba(67,54,46,0.33) 23px 26px, transparent 30px 43px),
+        linear-gradient(135deg, #d0b399, #665449 60%, #b59278);
+}
+
+.janus-orb {
+    --moon-color: #c9b9a2;
+    background-image:
+        radial-gradient(ellipse at 29% 35%, #746557 0 7%, #d2c2aa 8% 10%, transparent 11%),
+        radial-gradient(ellipse at 68% 64%, #61554a 0 5%, transparent 6%),
+        repeating-linear-gradient(28deg, transparent 0 22px, rgba(74,61,49,0.3) 24px 27px, transparent 31px 45px),
+        linear-gradient(135deg, #ddcbb1, #716254 60%, #b09a80);
+}
+
+.miranda-orb {
+    --moon-color: #b7c6d1;
+    background-image:
+        radial-gradient(ellipse at 26% 30%, #dce5e8 0 12%, transparent 13%),
+        radial-gradient(ellipse at 70% 70%, #758d9a 0 16%, transparent 17%),
+        repeating-linear-gradient(30deg, transparent 0 24px, rgba(244,249,250,0.43) 26px 29px, transparent 33px 49px),
+        linear-gradient(135deg, #e3eaec, #778b95 60%, #bccbd1);
+}
+
+.ariel-orb {
+    --moon-color: #d5e0dc;
+    background-image:
+        radial-gradient(ellipse at 28% 35%, #edf0e7 0 8%, transparent 9%),
+        repeating-linear-gradient(135deg, transparent 0 26px, rgba(112,134,126,0.58) 28px 31px, transparent 35px 51px),
+        linear-gradient(135deg, #f0f2e9, #88988d 61%, #c5d3c8);
+}
+
+.umbriel-orb {
+    --moon-color: #a6a4a9;
+    background-image:
+        radial-gradient(ellipse at 65% 35%, #e9d8b7 0 7%, #b7a688 8% 11%, transparent 12%),
+        radial-gradient(ellipse at 29% 67%, #45454a 0 8%, transparent 9%),
+        repeating-linear-gradient(30deg, transparent 0 22px, rgba(226,224,218,0.15) 24px 26px, transparent 30px 45px),
+        linear-gradient(135deg, #9d9ba0, #45454b 60%, #85838a);
+}
+
+.titania-orb {
+    --moon-color: #c8b7a5;
+    background-image:
+        radial-gradient(ellipse at 32% 30%, #e2d5c7 0 8%, transparent 9%),
+        repeating-linear-gradient(145deg, transparent 0 27px, rgba(80,67,59,0.48) 29px 33px, transparent 37px 53px),
+        radial-gradient(ellipse at 68% 72%, #a58c77, transparent 53%),
+        linear-gradient(135deg, #dfd1c3, #817264 60%, #b8a390);
+}
+
+.oberon-orb {
+    --moon-color: #bd9d82;
+    background-image:
+        radial-gradient(ellipse at 29% 36%, #55483f 0 7%, #c7a88e 8% 10%, transparent 11%),
+        radial-gradient(ellipse at 71% 63%, #655347 0 5%, transparent 6%),
+        repeating-linear-gradient(35deg, transparent 0 24px, rgba(57,45,38,0.24) 26px 29px, transparent 33px 48px),
+        linear-gradient(135deg, #d1b49a, #6c5a4c 61%, #ad8c73);
+}
+
+.portia-orb {
+    --moon-color: #ad9f91;
+    background-image:
+        radial-gradient(ellipse at 31% 35%, #6f6259 0 7%, #c2b19f 8% 10%, transparent 11%),
+        radial-gradient(ellipse at 69% 66%, #4d4641 0 6%, transparent 7%),
+        repeating-linear-gradient(130deg, transparent 0 19px, rgba(56,48,42,0.29) 21px 24px, transparent 28px 42px),
+        linear-gradient(135deg, #d2c2b0, #67584d 60%, #a89480);
+}
+
+.triton-orb {
+    --moon-color: #d8b8b0;
+    background-image:
+        radial-gradient(ellipse at 31% 36%, #f0e2d8 0 9%, transparent 10%),
+        repeating-linear-gradient(150deg, transparent 0 25px, rgba(197,119,107,0.53) 27px 30px, transparent 34px 49px),
+        radial-gradient(ellipse at 70% 70%, #a06f68, transparent 52%),
+        linear-gradient(135deg, #f2e3db, #a97870 58%, #d1b0a7);
+}
+
+.charon-orb {
+    --moon-color: #c4bcb2;
+    background-image:
+        radial-gradient(ellipse at 69% 27%, #aa5848 0 13%, #d8b9a0 14% 18%, transparent 19%),
+        radial-gradient(ellipse at 30% 63%, #655d59 0 7%, #c9c0b5 8% 10%, transparent 11%),
+        repeating-linear-gradient(25deg, transparent 0 28px, rgba(74,66,61,0.24) 30px 32px, transparent 36px 52px),
+        linear-gradient(135deg, #e2d8cc, #847a72 61%, #c2b5a8);
+}
+
+@keyframes moonSurfaceTurn {
+    from { background-position: 0 center; }
+    to { background-position: 200% center; }
+}
+
+@keyframes moonLightSweep {
+    0%, 25% { transform: translateX(-120%); }
+    65%, 100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (max-width: 650px) {
+    .moon-page-layout {
+        display: block;
+    }
+
+    .moon-nav {
+        position: sticky;
+        top: 112px;
+        left: auto;
+        flex-direction: row;
+        width: calc(100% - 20px);
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+        margin: 10px auto 16px;
+        border-radius: 16px;
+    }
+
+    .moon-nav a {
+        flex: 0 0 auto;
+        padding: 9px 10px;
+    }
+}
+</style>
+    <link rel="stylesheet" href="cosmic-3d.css">
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+
+<body>
+
+<div class="moons"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a class="nav-brand" href="Home.html">🌌 CosmoVerse</a>
+
+    <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Solar System</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Solar System.html">Sun ☀️</a></li>
+                    <li><a href="Planets.html">Planets 🌎</a></li>
+                    <li><a href="Moons.html">Moons 🌕</a></li>
+                    <li><a href="Dwarf Planet.html">Dwarf Planets 🪐</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Achievements</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="ISRO.html">ISRO</a></li>
+                    <li><a href="NASA.html">NASA</a></li>
+                    <li><a href="CNSA.html">CNSA</a></li>
+                    <li><a href="Roscosmos.html">Roscosmos</a></li>
+                    <li><a href="ISRO Mission.html">ISRO Missions</a></li>
+                    <li><a href="NASA Mission.html">NASA Missions</a></li>
+                    <li><a href="CNSA Mission.html">CNSA Missions</a></li>
+                    <li><a href="Roscosmos Mission.html">Roscosmos Missions</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Cosmic Bodies</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Stars.html">Stars</a></li>
+                    <li><a href="Nebula.html">Nebulae</a></li>
+                    <li><a href="Exo-Planets.html">Exoplanets</a></li>
+                    <li><a href="Rogue Planets.html">Rogue Planets</a></li>
+                    <li><a href="Asteroids.html">Asteroids</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Theories</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Big Bang Theory.html">Big Bang Theory</a></li>
+                    <li><a href="Multiverse.html">Universe / Multiverse</a></li>
+                    <li><a href="Theory Of Reletivity.html">Theory of Relativity</a></li>
+                    <li><a href="Cosmic Inflation.html">Cosmic Inflation</a></li>
+                    <li><a href="Antimatter.html">Antimatter</a></li>
+                    <li><a href="Quantum Gravity.html">Quantum Gravity</a></li>
+                    <li><a href="The Lambda_CDM Model.html">Lambda-CDM Model</a></li>
+                    <li><a href="String Theory.html">String Theory</a></li>
+                    <li><a href="Rocket Science.html">Rocket Science</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details class="nav-dropdown">
+                <summary>Paradoxes</summary>
+                <ul class="dropdown-menu">
+                    <li><a href="Vermi Paradox.html">Vermi Paradox 👽</a></li>
+                        <li><a href="olbers-paradox.html">Olbers' Paradox 🌌</a></li>
+                        <li><a href="black-hole-information-paradox.html">Black Hole Information Paradox 🕳️</a></li>
+
+                        <li><a href="Faint Young Sun Paradox.html">Faint Young Sun Paradox ☀️</a></li>
+                        <li><a href="Hubble Tension.html">Hubble Tension 🔭</a></li>
+                        <li><a href="Cosmic Ray Paradox.html">Cosmic Ray Paradox ⚡</a></li>                </ul>
+            </details>
+        </li>
+        <li>
+           <details class="nav-dropdown">
+               <summary>Black Holes</summary>
+               <ul class="dropdown-menu">
+                   <li><a href="Black Hole.html">Black Holes</a></li>
+                   <li><a href="Black Hole Bomb.html">Black Hole Bomb</a></li>
+                   <li><a href="Black Hole Civilization.html">Black Hole Civilizations</a></li>
+               </ul>
+           </details>
+        </li>
+        <li><a href="About Us.html">About Us</a></li>
+    </ul>
+</nav>
+
+<script>
+    document.querySelectorAll(".nav-links > li").forEach(item => {
+        const dropdown = item.querySelector("details.nav-dropdown");
+        if (!dropdown) return;
+        item.addEventListener("mouseenter", () => { dropdown.open = true; });
+        item.addEventListener("mouseleave", () => { dropdown.open = false; });
+    });
+</script>
+
+<div class="moon-page-layout">
+    <aside class="moon-nav" aria-label="Moon groups by planet">
+        <a href="#earth-moon-title">Earth</a>
+        <a href="#mars-moons-title">Mars</a>
+        <a href="#jupiter-moons-title">Jupiter</a>
+        <a href="#saturn-moons-title">Saturn</a>
+        <a href="#uranus-moons-title">Uranus</a>
+        <a href="#neptune-moons-title">Neptune</a>
+        <a href="#pluto-moons-title">Pluto</a>
+    </aside>
+
+    <main class="moon-content">
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h1> 3. THE MOONS</h1>
+
+    <h2 id="earth-moon-title">1. OUR MOON - LUNA</h2>
+
+    <p>EARTH'S MOON · OUR NATURAL SATELLITE</p>
+
+    <div id="moon-container"></div>
+
+</section>
+
+<!-- SUN FACTS SECTION -->
+
+<section class="facts-section">
+
+    <h2 class="facts-title">☀ Amazing Facts About Luna</h2>
+
+    <p class="facts-intro">
+        Luna is more than just a bright light in our night sky.
+        It is a natural satellite that makes life on Earth possible.
+        Let's discover some fascinating facts about it!
+    </p>
+
+    <div class="facts-card">
+
+        <ul class="facts-grid">
+
+            <li class="fact-card">
+                <strong>Age</strong>
+                <span>The Moon is approximately 4.4 billion years old!</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Size</strong>
+                <span>Our Moon, Luna, has a diameter of approximately 3,474 kilometres.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Temperature</strong>
+                <span>Its temperature in day is around 121°C, while in the night reaches -133°C.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>The Name Confusion</strong>
+                <span>Even though our Moon is scientifically called Luna, most of us still call it as "Moon".</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Distance from Earth</strong>
+                <span>It is approximately 384,400 kilometres away from Earth.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>The Dark Side Of The Moon</strong>
+                <span>This is the side of Luna we can't see, it so dark and the temperatures -173°C to -208°C.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Axis</strong>
+                <span>The Moon stabilizes Earth's axial tilt—keeping it steady at roughly 23.5 degrees—by exerting a constant gravitational pull on Earth's equatorial bulge.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Controller of Tides</strong>
+                <span>The moon controls ocean tides primarily through gravitational pull and differential forces.</span>
+            </li>
+
+            <li class="fact-card">
+                <strong>Trial</strong>
+                <span>The Moon actually has a long and invisible trial, and it is made of sodium atoms.</span>
+            </li>
+        </ul>
+
+    </div>
+
+</section>
+
+<section class="major-moons" aria-labelledby="major-moons-title">
+    <header class="major-moons-heading">
+        <h2 id="major-moons-title">Other Major Moons</h2>
+        <p>Explore 25 of the solar system's best-known natural satellites. Each animated 3D-style model has its own surface colors and features, with key facts about the moon and its world.</p>
+    </header>
+
+    <section class="moon-group" aria-labelledby="mars-moons-title">
+        <h3 id="mars-moons-title">Mars</h3>
+        <div class="moon-grid">
+            <article class="moon-card phobos-card">
+                <div class="moon-3d phobos-orb" role="img" aria-label="Animated 3D-style model of irregular, cratered Phobos"></div>
+                <h4>Phobos</h4>
+                <p class="moon-subtitle">Mars's larger, rapidly orbiting moon</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 22 km across.</li>
+                    <li><strong>Orbit:</strong> Circles Mars in about 7 hours 39 minutes, faster than Mars rotates.</li>
+                    <li><strong>Surface:</strong> The large Stickney impact crater dominates its heavily grooved, irregular surface.</li>
+                </ul>
+            </article>
+            <article class="moon-card deimos-card">
+                <div class="moon-3d deimos-orb" role="img" aria-label="Animated 3D-style model of irregular, cratered Deimos"></div>
+                <h4>Deimos</h4>
+                <p class="moon-subtitle">Small, distant companion of Mars</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 12 km across, making it smaller than Phobos.</li>
+                    <li><strong>Orbit:</strong> Takes about 30 hours to orbit Mars and slowly moves outward.</li>
+                    <li><strong>Origin:</strong> Its origin is not settled; it may be a captured object or debris from an impact.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="moon-group" aria-labelledby="jupiter-moons-title">
+        <h3 id="jupiter-moons-title">Jupiter · the Galilean moons</h3>
+        <div class="moon-grid">
+            <article class="moon-card">
+                <div class="moon-3d io-orb" role="img" aria-label="Animated 3D-style model of yellow, volcanic Io"></div>
+                <h4>Io</h4>
+                <p class="moon-subtitle">A world of active volcanoes</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 3,643 km across.</li>
+                    <li><strong>Volcanoes:</strong> Tidal flexing from Jupiter and neighboring moons powers intense volcanism.</li>
+                    <li><strong>Orbit:</strong> Completes an orbit around Jupiter in about 1.77 days.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d europa-orb" role="img" aria-label="Animated 3D-style model of Europa's cracked icy surface"></div>
+                <h4>Europa</h4>
+                <p class="moon-subtitle">An ice-covered moon with a likely global ocean</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 3,122 km across.</li>
+                    <li><strong>Ocean:</strong> Evidence points to a salty liquid-water ocean beneath its icy crust.</li>
+                    <li><strong>Surface:</strong> Long reddish-brown fractures cross its comparatively smooth ice.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d ganymede-orb" role="img" aria-label="Animated 3D-style model of cratered and grooved Ganymede"></div>
+                <h4>Ganymede</h4>
+                <p class="moon-subtitle">The largest moon in the solar system</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 5,268 km across—larger than the planet Mercury.</li>
+                    <li><strong>Magnetic field:</strong> It is the only known moon with its own intrinsic magnetic field.</li>
+                    <li><strong>Interior:</strong> Its layered interior likely includes a deep, salty ocean beneath the ice.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d callisto-orb" role="img" aria-label="Animated 3D-style model of ancient, cratered Callisto"></div>
+                <h4>Callisto</h4>
+                <p class="moon-subtitle">An ancient, heavily cratered world</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 4,821 km across.</li>
+                    <li><strong>Surface:</strong> Its ancient crust is densely covered in impact craters and enormous multi-ring basins.</li>
+                    <li><strong>Interior:</strong> Magnetic measurements suggest a salty ocean may lie beneath its surface.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d amalthea-orb" role="img" aria-label="Animated 3D-style model of reddish, irregular Amalthea"></div>
+                <h4>Amalthea</h4>
+                <p class="moon-subtitle">A small, reddish moon close to Jupiter</p>
+                <ul class="moon-facts">
+                    <li><strong>Shape:</strong> An irregular body about 250 km along its longest dimension.</li>
+                    <li><strong>Jupiter's rings:</strong> Dust from Amalthea contributes to the Amalthea Gossamer ring.</li>
+                    <li><strong>Orbit:</strong> It circles Jupiter in about 12 hours.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d himalia-orb" role="img" aria-label="Animated 3D-style model of irregular Himalia"></div>
+                <h4>Himalia</h4>
+                <p class="moon-subtitle">Jupiter's largest irregular outer moon</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 140 km across.</li>
+                    <li><strong>Orbit:</strong> A distant, prograde orbit takes roughly 250 days to circle Jupiter.</li>
+                    <li><strong>Origin:</strong> Its unusual orbit suggests it may be a captured asteroid or fragment of a larger body.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="moon-group" aria-labelledby="saturn-moons-title">
+        <h3 id="saturn-moons-title">Saturn</h3>
+        <div class="moon-grid">
+            <article class="moon-card">
+                <div class="moon-3d mimas-orb" role="img" aria-label="Animated 3D-style model of cratered Mimas"></div>
+                <h4>Mimas</h4>
+                <p class="moon-subtitle">The small moon marked by Herschel Crater</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 396 km across.</li>
+                    <li><strong>Herschel Crater:</strong> Its giant impact crater gives Mimas a distinctive resemblance to a science-fiction space station.</li>
+                    <li><strong>Orbit:</strong> Circles Saturn in about 22.6 hours.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d enceladus-orb" role="img" aria-label="Animated 3D-style model of bright, icy Enceladus"></div>
+                <h4>Enceladus</h4>
+                <p class="moon-subtitle">An icy moon venting water-rich plumes</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 504 km across.</li>
+                    <li><strong>Active south pole:</strong> Jets erupt from fractures called the tiger stripes and feed Saturn's E ring.</li>
+                    <li><strong>Ocean:</strong> The plumes contain water, salts, and organic compounds, supporting evidence for a global subsurface ocean.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d tethys-orb" role="img" aria-label="Animated 3D-style model of icy Tethys"></div>
+                <h4>Tethys</h4>
+                <p class="moon-subtitle">An ice-rich moon with a vast impact basin</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 1,062 km across.</li>
+                    <li><strong>Odysseus:</strong> Its largest impact crater spans roughly 400 km, a substantial portion of the moon's width.</li>
+                    <li><strong>Orbit:</strong> Circles Saturn in about 1.89 days.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d dione-orb" role="img" aria-label="Animated 3D-style model of fractured, icy Dione"></div>
+                <h4>Dione</h4>
+                <p class="moon-subtitle">A cratered moon with bright ice cliffs</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 1,123 km across.</li>
+                    <li><strong>Wispy terrain:</strong> Bright streaks are icy cliffs and fractures seen prominently on its trailing hemisphere.</li>
+                    <li><strong>Interior:</strong> Gravity data suggest Dione may have a subsurface ocean.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d rhea-orb" role="img" aria-label="Animated 3D-style model of cratered Rhea"></div>
+                <h4>Rhea</h4>
+                <p class="moon-subtitle">Saturn's second-largest moon</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 1,528 km across.</li>
+                    <li><strong>Surface:</strong> Rhea is an icy, heavily cratered world with bright streaks along some fractures.</li>
+                    <li><strong>Thin exosphere:</strong> Spacecraft detected trace oxygen and carbon dioxide around it.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d titan-orb" role="img" aria-label="Animated 3D-style model of hazy orange Titan"></div>
+                <h4>Titan</h4>
+                <p class="moon-subtitle">A world with rivers and lakes of liquid methane</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 5,150 km across, larger than Mercury.</li>
+                    <li><strong>Thick atmosphere:</strong> Its dense atmosphere is mostly nitrogen, with methane clouds and haze.</li>
+                    <li><strong>Surface lakes:</strong> Liquid methane and ethane fill lakes and seas in its cold polar regions.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d iapetus-orb" role="img" aria-label="Animated 3D-style model of Iapetus with contrasting hemispheres"></div>
+                <h4>Iapetus</h4>
+                <p class="moon-subtitle">A two-toned moon with an equatorial ridge</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 1,470 km across.</li>
+                    <li><strong>Two hemispheres:</strong> One side is very dark while the other is much brighter, creating a striking contrast.</li>
+                    <li><strong>Equatorial ridge:</strong> A long mountain-like ridge follows much of its equator.</li>
+                </ul>
+            </article>
+            <article class="moon-card hyperion-card">
+                <div class="moon-3d hyperion-orb" role="img" aria-label="Animated 3D-style model of porous, irregular Hyperion"></div>
+                <h4>Hyperion</h4>
+                <p class="moon-subtitle">A porous moon with a chaotic rotation</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> Roughly 270 km across on average, with an irregular shape.</li>
+                    <li><strong>Porous surface:</strong> Its sponge-like appearance comes from deep craters with dark floors and bright rims.</li>
+                    <li><strong>Tumbling:</strong> Gravitational interactions with Titan make Hyperion's rotation chaotic rather than regular.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d janus-orb" role="img" aria-label="Animated 3D-style model of irregular Janus"></div>
+                <h4>Janus</h4>
+                <p class="moon-subtitle">Saturn's unusual co-orbital moon</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> Roughly 180 km across.</li>
+                    <li><strong>Orbital partner:</strong> Janus shares a nearly identical orbit with Epimetheus; the two swap orbital positions about every four years.</li>
+                    <li><strong>Orbit:</strong> Circles Saturn in about 16.7 hours.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="moon-group" aria-labelledby="uranus-moons-title">
+        <h3 id="uranus-moons-title">Uranus</h3>
+        <div class="moon-grid">
+            <article class="moon-card">
+                <div class="moon-3d miranda-orb" role="img" aria-label="Animated 3D-style model of varied, fractured Miranda"></div>
+                <h4>Miranda</h4>
+                <p class="moon-subtitle">A small moon with dramatic terrain</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 472 km across.</li>
+                    <li><strong>Patchwork surface:</strong> Large regions called coronae have grooves, cliffs, and terrain unlike their surroundings.</li>
+                    <li><strong>Verona Rupes:</strong> Miranda has a towering cliff; its height is estimated at up to about 20 km.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d ariel-orb" role="img" aria-label="Animated 3D-style model of bright, icy Ariel"></div>
+                <h4>Ariel</h4>
+                <p class="moon-subtitle">A bright moon crossed by deep valleys</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 1,158 km across.</li>
+                    <li><strong>Fault valleys:</strong> Long canyons and fractures suggest that the surface was stretched and reshaped.</li>
+                    <li><strong>Surface:</strong> Ariel is among Uranus's brighter major moons and is made largely of water ice mixed with darker material.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d umbriel-orb" role="img" aria-label="Animated 3D-style model of dark, cratered Umbriel"></div>
+                <h4>Umbriel</h4>
+                <p class="moon-subtitle">The darkest of Uranus's large moons</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 1,169 km across.</li>
+                    <li><strong>Ancient terrain:</strong> Its dark surface is heavily cratered and appears to have changed little over a long time.</li>
+                    <li><strong>Wunda Crater:</strong> A bright ring-shaped deposit stands out near the crater's center.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d titania-orb" role="img" aria-label="Animated 3D-style model of faulted Titania"></div>
+                <h4>Titania</h4>
+                <p class="moon-subtitle">The largest moon of Uranus</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 1,578 km across.</li>
+                    <li><strong>Deep canyons:</strong> Large fault valleys cut across its icy crust, evidence of major geological changes.</li>
+                    <li><strong>Orbit:</strong> Circles Uranus in about 8.7 days.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d oberon-orb" role="img" aria-label="Animated 3D-style model of cratered Oberon"></div>
+                <h4>Oberon</h4>
+                <p class="moon-subtitle">A distant, heavily cratered Uranian moon</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 1,523 km across, making it Uranus's second-largest moon.</li>
+                    <li><strong>Surface:</strong> Its ancient, cratered crust includes large impact basins and some reddish deposits.</li>
+                    <li><strong>Orbit:</strong> One orbit around Uranus takes about 13.5 days.</li>
+                </ul>
+            </article>
+            <article class="moon-card">
+                <div class="moon-3d portia-orb" role="img" aria-label="Animated 3D-style model of dark, irregular Portia"></div>
+                <h4>Portia</h4>
+                <p class="moon-subtitle">A small inner moon of Uranus</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 135 km across.</li>
+                    <li><strong>Discovery:</strong> Voyager 2 discovered Portia during its Uranus flyby in 1986.</li>
+                    <li><strong>Orbit:</strong> It circles Uranus in about 12.5 hours and belongs to a family of nearby small moons.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="moon-group" aria-labelledby="neptune-moons-title">
+        <h3 id="neptune-moons-title">Neptune</h3>
+        <div class="moon-grid">
+            <article class="moon-card">
+                <div class="moon-3d triton-orb" role="img" aria-label="Animated 3D-style model of icy Triton"></div>
+                <h4>Triton</h4>
+                <p class="moon-subtitle">A captured world orbiting Neptune backward</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 2,707 km across.</li>
+                    <li><strong>Retrograde orbit:</strong> It travels around Neptune opposite the planet's rotation, suggesting it was captured by Neptune's gravity rather than forming there.</li>
+                    <li><strong>Active surface:</strong> Voyager 2 observed plumes likely driven by sunlight warming nitrogen ice.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="moon-group" aria-labelledby="pluto-moons-title">
+        <h3 id="pluto-moons-title">Pluto</h3>
+        <div class="moon-grid">
+            <article class="moon-card">
+                <div class="moon-3d charon-orb" role="img" aria-label="Animated 3D-style model of Pluto's large moon Charon"></div>
+                <h4>Charon</h4>
+                <p class="moon-subtitle">Pluto's largest moon and its companion world</p>
+                <ul class="moon-facts">
+                    <li><strong>Size:</strong> About 1,212 km across—roughly half Pluto's diameter.</li>
+                    <li><strong>Double dwarf-planet system:</strong> Pluto and Charon orbit a shared point in space that lies outside Pluto.</li>
+                    <li><strong>Same face:</strong> Charon and Pluto are tidally locked, so each always presents nearly the same hemisphere to the other.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+</section>
+<div class="button-wrap">
+            <a href="Dwarf Planet.html" class="space-btn-link">
+                <button class="space-btn">Learn About Dwarf Planets</button>
+            </a>
+    </div>
+</main>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    Copyright © 2026 CosmoVerse. All rights reserved.
+</footer>
+
+<!-- THREE.JS -->
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+}
+</script>
+
+<script type="module">
+
+import * as THREE from 'three';
+
+const container = document.getElementById('moon-container');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(
+    45,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    100
+);
+camera.position.z = 4.7;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+container.appendChild(renderer.domElement);
+
+function createLunarTextures() {
+    const width = 2048;
+    const height = 1024;
+    const colorCanvas = document.createElement('canvas');
+    const bumpCanvas = document.createElement('canvas');
+    colorCanvas.width = bumpCanvas.width = width;
+    colorCanvas.height = bumpCanvas.height = height;
+
+    const ctx = colorCanvas.getContext('2d');
+    const bumpCtx = bumpCanvas.getContext('2d');
+    ctx.fillStyle = '#77766f';
+    ctx.fillRect(0, 0, width, height);
+    bumpCtx.fillStyle = '#808080';
+    bumpCtx.fillRect(0, 0, width, height);
+
+    for (let i = 0; i < 18000; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const radius = Math.random() * 5 + 1;
+        const shade = Math.floor(Math.random() * 70 + 75);
+        ctx.fillStyle = `rgba(${shade},${shade},${shade - 4},${Math.random() * 0.22})`;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    for (let i = 0; i < 35; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const radius = Math.random() * 115 + 35;
+        const maria = ctx.createRadialGradient(x, y, radius * 0.15, x, y, radius);
+        maria.addColorStop(0, 'rgba(48,49,49,0.42)');
+        maria.addColorStop(0.75, 'rgba(61,62,60,0.28)');
+        maria.addColorStop(1, 'rgba(61,62,60,0)');
+        ctx.fillStyle = maria;
+        ctx.beginPath();
+        ctx.ellipse(x, y, radius * (0.8 + Math.random() * 0.5), radius, Math.random() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    for (let i = 0; i < 520; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const radius = Math.random() * 25 + 3;
+        const crater = ctx.createRadialGradient(x, y, radius * 0.12, x, y, radius);
+        crater.addColorStop(0, 'rgba(35,36,36,0.62)');
+        crater.addColorStop(0.56, 'rgba(50,51,50,0.5)');
+        crater.addColorStop(0.76, 'rgba(187,184,174,0.55)');
+        crater.addColorStop(0.9, 'rgba(97,97,93,0.38)');
+        crater.addColorStop(1, 'rgba(97,97,93,0)');
+        ctx.fillStyle = crater;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        const relief = bumpCtx.createRadialGradient(x, y, radius * 0.12, x, y, radius);
+        relief.addColorStop(0, '#555555');
+        relief.addColorStop(0.68, '#666666');
+        relief.addColorStop(0.82, '#c2c2c2');
+        relief.addColorStop(1, '#808080');
+        bumpCtx.fillStyle = relief;
+        bumpCtx.beginPath();
+        bumpCtx.arc(x, y, radius, 0, Math.PI * 2);
+        bumpCtx.fill();
+    }
+
+    const colorTexture = new THREE.CanvasTexture(colorCanvas);
+    colorTexture.colorSpace = THREE.SRGBColorSpace;
+    const bumpTexture = new THREE.CanvasTexture(bumpCanvas);
+    return { colorTexture, bumpTexture };
+}
+
+const { colorTexture, bumpTexture } = createLunarTextures();
+const moon = new THREE.Mesh(
+    new THREE.SphereGeometry(1.45, 128, 128),
+    new THREE.MeshStandardMaterial({
+        map: colorTexture,
+        bumpMap: bumpTexture,
+        bumpScale: 0.075,
+        roughness: 0.96,
+        metalness: 0
+    })
+);
+moon.rotation.z = 0.12;
+scene.add(moon);
+
+scene.add(new THREE.AmbientLight(0xb9c7dc, 0.28));
+const sunlight = new THREE.DirectionalLight(0xfff5e8, 2.7);
+sunlight.position.set(-4, 2.5, 5);
+scene.add(sunlight);
+
+const starGeometry = new THREE.BufferGeometry();
+const starPositions = [];
+for (let i = 0; i < 900; i++) {
+    starPositions.push(
+        (Math.random() - 0.5) * 65,
+        (Math.random() - 0.5) * 40,
+        -Math.random() * 25
+    );
+}
+starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+scene.add(new THREE.Points(
+    starGeometry,
+    new THREE.PointsMaterial({ color: 0xffffff, size: 0.045 })
+));
+
+function animate() {
+    requestAnimationFrame(animate);
+    moon.rotation.y += 0.0012;
+    renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+});
+
+</script>
+
+</body>
+</html>
+

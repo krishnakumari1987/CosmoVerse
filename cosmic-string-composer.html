@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stretch vibrating cosmic strings and compose galaxies in this animated CosmoVerse game.">
+    <title>CosmoVerse | Cosmic String Composer</title>
+    <link rel="stylesheet" href="strings.css">
+    <script src="strings.js" defer></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="Home.html"><span>CV</span> CosmoVerse</a>
+            <p>String Resonance Laboratory</p>
+        </header>
+        <section class="layout">
+            <aside class="mission-panel">
+                <p class="eyebrow">Reality composition · CSC-01</p>
+                <h1>Cosmic String<br><em>Composer</em></h1>
+                <p class="intro">Drag from a bright anchor to another anchor to stretch a string. Long, balanced strings create galaxies.</p>
+                <div class="stats">
+                    <div><span>Galaxies</span><strong id="galaxyCount">0</strong></div>
+                    <div><span>Harmony</span><strong id="harmony">50%</strong></div>
+                </div>
+                <div class="harmony-track"><span id="harmonyBar"></span></div>
+                <p class="control-heading">Composer controls</p>
+                <div class="control-row"><span><kbd>Drag</kbd></span><span>Connect anchors</span></div>
+                <div class="control-row"><span><kbd>R</kbd></span><span>Reset composition</span></div>
+                <p id="missionStatus" class="mission-status" aria-live="polite">Create a resonant string between two anchors.</p>
+                <button id="resonateButton" type="button">Resonate all strings</button>
+            </aside>
+            <section class="arena" aria-label="Cosmic string composition area">
+                <canvas id="stringsCanvas"></canvas>
+                <div class="arena-hud"><span><i></i> VACUUM STATE ACTIVE</span><span id="modeReadout">MODE: STANDARD</span></div>
+                <div class="legend">
+                    <span><i class="anchor"></i>Anchor</span>
+                    <span><i class="string"></i>String</span>
+                    <span><i class="galaxy"></i>Galaxy</span>
+                </div>
+            </section>
+        </section>
+    </main>
+    <p class="copyright">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>

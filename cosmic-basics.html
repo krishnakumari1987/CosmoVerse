@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="cosmo-card-animations.js" defer></script>
+    <script src="cosmic-mouse-trail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore cosmic scales from hypothetical strings and subatomic particles to the Solar System, with measurements in SI units.">
+    <title>CosmoVerse | Cosmic Basics</title>
+    <link rel="stylesheet" href="cosmic-basics.css">
+    <script src="cosmic-basics.js" defer></script>
+    <script src="mission-tracker.js" data-mission-id="scale-basics" defer></script>
+    <link rel="stylesheet" href="cosmo-course.css">
+    <script src="cosmo-course.js" defer></script>
+
+    <link rel="stylesheet" href="cosmo-rogue-palette.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="Home.html">🌌 CosmoVerse</a>
+        <nav aria-label="Main navigation">
+            <a href="Home.html">Home</a>
+            <a href="cosmic-explorer.html">Cosmic Explorer</a>
+                    <a href="paradoxes.html">Paradoxes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">A guided scale model</p>
+            <h1 id="page-title">From Strings to the Solar System</h1>
+            <p class="intro-copy">
+                Zoom outward through 12 building blocks and distance scales. Measurements appear beside each stop;
+                the illustrations are symbolic and not drawn to scale.
+            </p>
+        </section>
+
+        <section class="map-layout" aria-label="Interactive cosmic scale map">
+            <div class="map-panel">
+                <div class="map-toolbar">
+                    <p class="map-caption">Schematic scale map · distances and artwork are not to scale</p>
+                </div>
+
+                <section class="guided-journey" aria-labelledby="journey-heading">
+                    <div class="journey-header">
+                        <div>
+                            <p class="eyebrow">Guided scale journey</p>
+                            <h2 id="journey-heading">Zoom outward from the building blocks of the cosmos</h2>
+                        </div>
+                        <span class="journey-counter" id="journey-counter">Stop 1 of 12</span>
+                    </div>
+                    <p class="journey-stop-title" id="journey-stop-title">Strings</p>
+                    <p class="journey-copy">Move outward with the controls or choose a numbered map marker. Every stop updates the measurement panel.</p>
+                    <progress class="journey-progress" id="journey-progress" max="12" value="1"
+                              aria-label="Cosmic scale journey progress" aria-valuetext="Stop 1 of 12"></progress>
+                    <div class="journey-footer">
+                        <span class="map-hint">Select a numbered marker or scale stop to jump directly.</span>
+                        <div class="journey-actions">
+                            <button class="journey-button" id="previous-stop" type="button" disabled>Previous stop</button>
+                            <button class="journey-button primary" id="next-stop" type="button">Next stop</button>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="zoom-control">
+                    <div class="zoom-heading">
+                        <label for="scale-slider">Zoom out from strings to the Solar System</label>
+                        <output id="zoom-value" for="scale-slider">Strings</output>
+                    </div>
+                    <input id="scale-slider" type="range" min="0" max="11" step="1" value="0"
+                           aria-valuetext="Strings">
+                    <div class="zoom-stops" aria-hidden="true">
+                        <span>Smallest scales</span>
+                        <span>Everyday scale</span>
+                        <span>Solar System</span>
+                    </div>
+                </div>
+
+                <div class="visual-stage" id="visual-stage" data-scene="strings" aria-label="Interactive cosmic scale map">
+                    <div class="starfield" aria-hidden="true"></div>
+                    <div class="map-rings" aria-hidden="true"></div>
+                    <div class="scale-art" aria-hidden="true">
+                        <div class="scale-object object-strings"></div>
+                        <div class="scale-object object-planck"></div>
+                        <div class="scale-object object-quark"></div>
+                        <div class="scale-object object-proton"><i></i></div>
+                        <div class="scale-object object-atom"><i></i><i></i><i></i></div>
+                        <div class="scale-object object-dna"></div>
+                        <div class="scale-object object-human"></div>
+                        <div class="scale-object object-earth"></div>
+                        <div class="scale-object object-distance"><i></i></div>
+                        <div class="scale-object object-sun"></div>
+                        <div class="scale-object object-au"></div>
+                        <div class="scale-object object-solar"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="map-markers" id="map-markers" role="group" aria-label="Select a scale from the map"></div>
+                    <span class="visual-caption">Illustration only · not to scale</span>
+                    <span class="visual-position" id="visual-position">01 / 12</span>
+                    <span class="map-current-label" id="map-current-label" aria-live="polite">STRINGS</span>
+                </div>
+
+                <div class="world-picker" id="scale-picker" role="group" aria-label="Choose a cosmic scale"></div>
+            </div>
+
+            <aside class="world-details" aria-live="polite" aria-atomic="true">
+                <div class="detail-heading">
+                    <span class="world-indicator" id="world-indicator" aria-hidden="true"></span>
+                    <div>
+                        <p class="eyebrow" id="stop-label">THEORETICAL FRONTIER</p>
+                        <h2 id="stop-name">Strings</h2>
+                    </div>
+                </div>
+                <p class="world-summary" id="stop-description">
+                    String theory proposes that fundamental objects may be tiny vibrating strings. No string has been observed, and its length is not known.
+                </p>
+                <dl class="world-facts">
+                    <div>
+                        <dt>Scale measurement</dt>
+                        <dd class="measurement-value" id="stop-measure">Not measured · model-dependent</dd>
+                    </div>
+                    <div>
+                        <dt>In context</dt>
+                        <dd id="science-note">Some models place the string scale near the Planck length, about 1.6 × 10⁻³⁵ m. This is a theoretical reference, not a measured string size.</dd>
+                    </div>
+                </dl>
+                <div class="world-fact">
+                    <span aria-hidden="true">✦</span>
+                    <p id="stop-highlight">No direct evidence for strings currently exists.</p>
+                </div>
+            </aside>
+        </section>
+
+        <p class="source-note">
+            Sizes are approximate and depend on definitions. The Planck length is a theoretical scale; strings are hypothetical;
+            the Solar System stop shows the width of Neptune's orbit, not the farthest reach of the Sun's gravity.
+        </p>
+    </main>
+    <script>
+        document.querySelectorAll(".nav-links > li").forEach(item => {
+            const dropdown = item.querySelector("details.nav-dropdown");
+            if (!dropdown) return;
+            item.addEventListener("mouseenter", () => { dropdown.open = true; });
+            item.addEventListener("mouseleave", () => { dropdown.open = false; });
+        });
+    </script>
+    <p style="margin: 1.5rem auto; padding: 1rem 12px; border-top: 1px solid rgba(164, 170, 220, 0.14); color: #9da5c4; font-size: 0.82rem; text-align: center;">Copyright © 2026 CosmoVerse. All rights reserved.</p>
+</body>
+</html>
+
